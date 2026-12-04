@@ -36,79 +36,214 @@ const chapter1: ChapterData = {
   glossary: [
     {
       term: 'Sampling Distribution',
+      category: 'Probability & Stats',
       plainEnglish:
         'Because your sample is random, any number you compute from it (like $\\bar{X}$ or $S^2$) is itself a random variable! Its sampling distribution shows how that statistic fluctuates across repeated samples of size $n$.',
-      tinyExample: 'For iid draws from $\\mathcal{N}(\\mu, \\sigma^2)$, the sample mean has sampling distribution $\\bar{X} \\sim \\mathcal{N}(\\mu, \\sigma^2/n)$.',
+      whyItExists:
+        'A single sample average is almost never equal to the true population mean $\\mu$; knowing how wildly that estimate wobbles across fresh samples is the only way to attach error bars or test hypotheses.',
+      howItWorks: [
+        '**Parameter vs. Statistic:** Population parameters ($\\mu, \\sigma^2$) are fixed unknown constants, whereas sample statistics ($\\bar{X}, S^2$) vary randomly from sample to sample.',
+        '**Three Pillars:** For i.i.d. Normal samples, $\\bar{X}$ follows Normal, $(n-1)S^2/\\sigma^2$ follows $\\chi^2_{n-1}$, and $(\\bar{X}-\\mu)/(S/\\sqrt{n})$ follows Student-$t_{n-1}$.',
+      ],
+      tinyExample:
+        'For i.i.d. draws $X_1, \\dots, X_n \\sim \\mathcal{N}(\\mu, \\sigma^2)$, the sample mean has exact sampling distribution $\\bar{X} \\sim \\mathcal{N}(\\mu, \\sigma^2/n)$.',
+      howItConnects:
+        'Foundation for Confidence Intervals, Hypothesis Testing (Ch.2), and GATE DA inference PYQs (**2025 Q.36 & Q.54**, **2026 Q.53**).',
+      prerequisiteTerms: ['Random Variable', 'Probability Distribution', 'Independent & Identically Distributed (i.i.d.)'],
     },
     {
       term: 'Sample Mean',
       symbol: '$\\bar{X} = \\frac{1}{n}\\sum_{i=1}^n X_i$',
+      category: 'Probability & Stats',
       plainEnglish:
         'The ordinary average of your $n$ observations. It stays centered right at the true population mean ($E[\\bar{X}] = \\mu$) while squeezing variance down by a factor of $n$ ($\\text{Var}(\\bar{X}) = \\sigma^2/n$).',
-      tinyExample: 'Averaging $n=25$ measurements with $\\sigma = 10$ cuts the standard error to $10/\\sqrt{25} = 2$.',
+      whyItExists:
+        'You rarely see an entire population, so $\\bar{X}$ is the primary unbiased estimator of $\\mu$—and averaging $n$ noisy measurements cancels random errors.',
+      howItWorks: [
+        '**Unbiased Center:** By linearity of expectation, $E[\\bar{X}] = \\frac{1}{n}(n\\mu) = \\mu$ for ANY population distribution with finite mean.',
+        '**Variance Shrinkage ($1/n$):** For i.i.d. draws, $\\text{Var}(\\bar{X}) = \\frac{1}{n^2}(n\\sigma^2) = \\frac{\\sigma^2}{n}$, so larger samples hug $\\mu$ tighter and tighter.',
+        '**Consistency:** By Chebyshev’s inequality, $\\bar{X}$ converges in probability to $\\mu$ as $n \\to \\infty$.',
+      ],
+      tinyExample:
+        'Averaging $n=25$ i.i.d. measurements with $\\sigma = 10$ ($\\sigma^2 = 100$) cuts variance to $100/25 = 4$ and standard error to $10/\\sqrt{25} = 2$.',
+      howItConnects:
+        'Appears in **GATE DA 2025 Q.54**, CLT probability approximations, and every $z$-test / $t$-test in Ch.2.',
+      prerequisiteTerms: ['Sampling Distribution', 'Mean (Expected Value), Variance & Standard Deviation', 'Summation Notation (Sigma)'],
     },
     {
       term: 'Standard Error (SE)',
       symbol: '$\\text{SE}(\\bar{X}) = \\frac{\\sigma}{\\sqrt{n}}$',
+      category: 'Probability & Stats',
       plainEnglish:
         'The standard deviation of a sample statistic (most often $\\bar{X}$). Notice the $\\sqrt{n}$ in the denominator: to cut your standard error in half, you must collect **$4\\times$ as many samples**, not $2\\times$!',
-      tinyExample: 'With $\\sigma = 10$, going from $n=25$ ($\\text{SE}=2$) to $\\text{SE}=1$ requires $n=100$.',
+      whyItExists:
+        'People routinely confuse data spread ($\\sigma$) with estimation uncertainty ($\\sigma/\\sqrt{n}$); Standard Error measures how precise your *estimate* $\\bar{X}$ is rather than how spread out individual points are.',
+      howItWorks: [
+        '**Square-Root Law:** $\\text{SE}(\\bar{X}) = \\sqrt{\\text{Var}(\\bar{X})} = \\frac{\\sigma}{\\sqrt{n}}$ (or $\\frac{S}{\\sqrt{n}}$ when $\\sigma$ is unknown and estimated from data).',
+        '**Quadratic Sample-Size Cost:** Shrinking SE by a factor of $k$ multiplies the required sample size $n$ by $k^2$.',
+      ],
+      tinyExample:
+        'With $\\sigma = 10$, going from $n=25$ ($\\text{SE} = 10/5 = 2$) down to $\\text{SE} = 1$ (half as wide) requires $4 \\times 25 = 100$ samples.',
+      howItConnects:
+        'Directly governs Margin of Error scaling in Confidence Intervals (Ch.2) and cross-validation error bars in ML.',
+      prerequisiteTerms: ['Sample Mean', 'Mean (Expected Value), Variance & Standard Deviation'],
     },
     {
       term: 'Unbiased Estimator & Bessel’s Correction',
       symbol: '$E[S^2] = \\sigma^2$',
+      category: 'Probability & Stats',
       plainEnglish:
         'An estimator is unbiased if its long-run average hits the true parameter dead on. Because $\\bar{X}$ shifts toward your specific sample, dividing squared deviations by $n-1$ (Bessel’s correction) instead of $n$ removes the downward bias.',
-      tinyExample: 'For $\\{2, 4, 6, 8, 10\\}$ ($n=5$), $\\sum(x_i - 6)^2 = 40$, so unbiased $s^2 = \\frac{40}{4} = 10$.',
+      whyItExists:
+        'Naively dividing $\\sum (X_i - \\bar{X})^2$ by $n$ systematically underestimates $\\sigma^2$ by a factor of $\\frac{n-1}{n}$ because $\\bar{X}$ always sits closer to the sample than the true $\\mu$ does.',
+      howItWorks: [
+        '**Exact Decomposition:** $\\sum_{i=1}^n (X_i - \\mu)^2 = \\sum_{i=1}^n (X_i - \\bar{X})^2 + n(\\bar{X} - \\mu)^2$. Taking expectations gives $n\\sigma^2 = E[\\sum(X_i - \\bar{X})^2] + \\sigma^2$, leaving $(n-1)\\sigma^2$!',
+        '**Bessel’s Fix:** Dividing by $n - 1$ makes $S^2 = \\frac{1}{n-1}\\sum_{i=1}^n (X_i - \\bar{X})^2$ satisfy $E[S^2] = \\sigma^2$ exactly.',
+        '**Nonlinear Trap:** Unbiasedness does NOT pass through $\\sqrt{\\cdot}$—by Jensen’s inequality, $E[S] < \\sigma$ slightly!',
+      ],
+      tinyExample:
+        'For $\\{2, 4, 6, 8, 10\\}$ ($n=5, \\bar{x}=6$), $\\sum(x_i - 6)^2 = 40$, so the unbiased sample variance is $s^2 = \\frac{40}{5-1} = 10$ (not $40/5 = 8$).',
+      howItConnects:
+        'Directly tested in **GATE DA 2025 Q.54** and **GATE DA 2026 Q.62** (linking $s^2$ to pairwise differences).',
+      prerequisiteTerms: ['Sample Mean', 'Mean (Expected Value), Variance & Standard Deviation'],
     },
     {
       term: 'Degrees of Freedom (df)',
       symbol: '$\\nu$',
+      category: 'Probability & Stats',
       plainEnglish:
         'The number of independent pieces of information left free to vary after imposing linear constraints. Since sample residuals always obey $\\sum_{i=1}^n (X_i - \\bar{X}) = 0$, the last residual is forced—leaving $n - 1$ free values.',
-      tinyExample: 'In a sample of $n=10$ numbers, once you know $\\bar{x}$ and $9$ residuals, the $10$th is locked in, so $\\text{df} = 9$.',
+      whyItExists:
+        'Every $\\chi^2_\\nu$ and Student-$t_\\nu$ curve changes shape dramatically with $\\nu$; counting degrees of freedom tells you which exact curve governs your test statistic.',
+      howItWorks: [
+        '**Subtraction Rule:** Start with $n$ independent data points (or $k$ categories) and subtract $1$ for every linear constraint or estimated parameter.',
+        '**Sample Variance:** Estimating $\\bar{X}$ enforces $\\sum(X_i - \\bar{X}) = 0$ ($1$ constraint), leaving $\\nu = n - 1$ degrees of freedom.',
+        '**Geometric Meaning:** In $\\mathbb{R}^n$, centering projects the data vector onto the $(n-1)$-dimensional hyperplane $\\mathbf{1}^\\perp$!',
+      ],
+      tinyExample:
+        'In a sample of $n=10$ numbers, once you know $\\bar{x}$ and any $9$ residuals $(x_i - \\bar{x})$, the $10$th residual is automatically forced to make the sum $0$, so $\\text{df} = 9$.',
+      howItConnects:
+        'Unlocks $\\chi^2_{n-1}$, Student-$t_{n-1}$, goodness-of-fit $\\text{df} = k - 1 - m$, and links to the centering matrix trace $n - 1$ in Module 7.',
+      prerequisiteTerms: ['Unbiased Estimator & Bessel’s Correction'],
     },
     {
       term: 'Chi-Square Distribution',
       symbol: '$\\chi^2_k = \\sum_{i=1}^k Z_i^2$',
+      category: 'Probability & Stats',
       plainEnglish:
         'Built by squaring and adding $k$ independent Standard Normal draws. It is always non-negative, right-skewed, additive across independent pieces, with mean $k$ and variance $2k$.',
-      tinyExample: 'For $Z \\sim \\mathcal{N}(0,1)$, $Z^2 \\sim \\chi^2_1$ has mean $1$ and variance $2(1) = 2$.',
+      whyItExists:
+        'Whenever you sum squared Gaussian errors (sample variance, OLS residual sum of squares, or goodness-of-fit counts), the resulting random variable follows a $\\chi^2$ law.',
+      howItWorks: [
+        '**Moments to Memorize:** For $V \\sim \\chi^2_k$, $E[V] = k$ and $\\text{Var}(V) = 2k$ (since $E[Z^2] = 1$ and $\\text{Var}(Z^2) = E[Z^4] - 1 = 3 - 1 = 2$).',
+        '**Additivity:** If $U \\sim \\chi^2_{k_1}$ and $V \\sim \\chi^2_{k_2}$ are independent, then $U + V \\sim \\chi^2_{k_1 + k_2}$.',
+        '**Support & Shape:** Lives strictly on $[0, \\infty)$, right-skewed for small $k$, and becomes approximately Normal $\\mathcal{N}(k, 2k)$ for large $k$ by CLT.',
+      ],
+      tinyExample:
+        'For a single $Z \\sim \\mathcal{N}(0,1)$, $Z^2 \\sim \\chi^2_1$ has mean $1$ and variance $2(1) = 2$; summing $4$ independent $Z_i^2$ gives $\\chi^2_4$ with mean $4$ and variance $8$.',
+      howItConnects:
+        'Directly tested in **GATE DA 2025 Q.36** and **GATE DA 2026 Q.53**, and builds both Student-$t$ and Pearson’s $\\chi^2$ test.',
+      prerequisiteTerms: ['Normal (Gaussian) Bell Curve & Standard Normal Φ(z)', 'Independent & Identically Distributed (i.i.d.)', 'Degrees of Freedom (df)'],
     },
     {
       term: 'Cochran’s Variance Split',
       symbol: '$\\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}$',
+      category: 'Probability & Stats',
       plainEnglish:
         'In a Normal sample, $\\bar{X}$ and $S^2$ are completely independent, and scaling $(n-1)S^2$ by $\\sigma^2$ gives an exact $\\chi^2_{n-1}$ variable—the foundation of both variance intervals and the $t$-test!',
-      tinyExample: 'For $n=5$ draws from $\\mathcal{N}(0, 4)$, $\\sum(X_i - \\bar{X})^2 / 4 \\sim \\chi^2_4$, so $E[\\sum(X_i - \\bar{X})^2] = 16$.',
+      whyItExists:
+        'You might expect $\\bar{X}$ and $S^2$ to be tangled since $S^2$ uses $\\bar{X}$ inside its formula; Cochran’s theorem proves they split cleanly into independent pieces in Gaussian samples.',
+      howItWorks: [
+        '**Exact Distribution:** For i.i.d. $X_i \\sim \\mathcal{N}(\\mu, \\sigma^2)$, $\\frac{\\sum_{i=1}^n (X_i - \\bar{X})^2}{\\sigma^2} = \\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}$ (losing $1$ df to $\\bar{X}$).',
+        '**Independence Miracle:** $\\bar{X}$ and $S^2$ are statistically independent (a property unique to Normal populations!), which lets us stack them into a Student-$t$ ratio.',
+        '**Variance of $S^2$:** Immediately yields $\\text{Var}(S^2) = \\frac{2\\sigma^4}{n-1}$ since $\\text{Var}(\\chi^2_{n-1}) = 2(n-1)$.',
+      ],
+      tinyExample:
+        'For $n=5$ i.i.d. draws from $\\mathcal{N}(0, 4)$ ($\\sigma^2 = 4$), $\\sum(X_i - \\bar{X})^2 / 4 \\sim \\chi^2_4$, so $E[\\sum(X_i - \\bar{X})^2] = 4 \\times 4 = 16$.',
+      howItConnects:
+        'Directly powers **GATE DA 2026 Q.53** and derives the exact $t_{n-1}$ pivotal quantity for Ch.2.',
+      prerequisiteTerms: ['Chi-Square Distribution', 'Unbiased Estimator & Bessel’s Correction', 'Degrees of Freedom (df)'],
     },
     {
       term: 'Student-$t$ Distribution',
       symbol: '$T = \\frac{Z}{\\sqrt{V/\\nu}} \\sim t_\\nu$',
+      category: 'Probability & Stats',
       plainEnglish:
         'A symmetric bell curve centered at $0$ that arises when you replace unknown $\\sigma$ with noisy sample $S$. That extra noise in the denominator gives $t_\\nu$ **fatter tails** and a **lower peak** than $\\mathcal{N}(0,1)$, approaching $\\mathcal{N}(0,1)$ as $\\nu \\to \\infty$.',
-      tinyExample: 'For $T \\sim t_6$, $E[T] = 0$ and $\\text{Var}(T) = \\frac{6}{6-2} = 1.5 > 1$.',
+      whyItExists:
+        'In real experiments you almost never know the true population standard deviation $\\sigma$; plugging in sample $S$ adds extra uncertainty that makes Standard Normal critical values too narrow.',
+      howItWorks: [
+        '**Exact Recipe:** Divide $Z \\sim \\mathcal{N}(0,1)$ by $\\sqrt{V/\\nu}$ where $V \\sim \\chi^2_\\nu$ is **independent** of $Z$.',
+        '**Mean & Variance Thresholds:** $E[T] = 0$ exists iff $\\nu > 1$; $\\text{Var}(T) = \\frac{\\nu}{\\nu - 2} > 1$ exists iff $\\nu > 2$.',
+        '**Large-$\\nu$ Limit:** As $\\nu \\to \\infty$, $V/\\nu \\to 1$ and $t_\\nu$ converges smoothly to $\\mathcal{N}(0,1)$.',
+      ],
+      tinyExample:
+        'For $T \\sim t_6$, $E[T] = 0$ and $\\text{Var}(T) = \\frac{6}{6-2} = 1.5 > 1$, confirming heavier tails than $\\mathcal{N}(0,1)$.',
+      howItConnects:
+        'Tested in **GATE DA 2026 Q.28** (moments/tails vs. Normal) and powers every $t$-interval and $t$-test in Ch.2.',
+      prerequisiteTerms: ['Normal (Gaussian) Bell Curve & Standard Normal Φ(z)', 'Chi-Square Distribution', 'Degrees of Freedom (df)'],
     },
     {
       term: 'Cauchy Distribution ($t_1$)',
       symbol: '$h(x) = \\frac{1}{\\pi(1+x^2)}$',
+      category: 'Probability & Stats',
       plainEnglish:
         'Student-$t$ with just $\\nu = 1$ degree of freedom. Even though it looks like a symmetric bell around $0$, its tails decay so slowly that **neither its mean nor its variance exists**—so CLT does NOT apply to it!',
-      tinyExample: 'Averaging $1000$ iid $t_1$ draws still gives a $t_1$ distribution with zero shrinkage.',
+      whyItExists:
+        'Serves as the #1 statistical counterexample proving that symmetry around $0$ does NOT guarantee $E[X] = 0$, and that averaging more samples does not always reduce noise when tails are too heavy.',
+      howItWorks: [
+        '**Ratio of Two Normals:** If $Z_1, Z_2 \\sim \\mathcal{N}(0,1)$ are independent, then $Z_1 / Z_2 \\sim t_1$ (standard Cauchy).',
+        '**Why Mean Fails:** Integrating $|x| / (1+x^2)$ behaves like $1/|x|$ in the tails, which diverges to $+\\infty$—so $E[X]$ is strictly undefined (even though the median is $0$!).',
+        '**CLT Breakdown:** The sample mean $\\bar{X}_n$ of $n$ i.i.d. Cauchy draws has the exact same Cauchy distribution—zero shrinkage!',
+      ],
+      tinyExample:
+        'Averaging $1{,}000$ i.i.d. $t_1$ draws still follows $t_1$ with wild outlier spikes—never collapsing toward $0$.',
+      howItConnects:
+        'Famous GATE DA MSQ trap (**GATE DA 2026 Q.28**) checking when Student-$t_\\nu$ mean/variance or CLT conditions fail.',
+      prerequisiteTerms: ['Student-$t$ Distribution', 'PDF (Probability Density Function)'],
     },
     {
       term: 'Central Limit Theorem (CLT)',
       symbol: '$\\frac{S_n - n\\mu}{\\sigma\\sqrt{n}} \\xrightarrow{d} \\mathcal{N}(0, 1)$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'The crowning theorem of statistics: take ANY iid random variables with finite mean $\\mu$ and finite variance $\\sigma^2$; once you add enough of them, the standardized sum $S_n$ (or average $\\bar{X}_n$) converges to a Standard Normal bell curve!',
-      tinyExample: 'For $Y \\sim \\text{Bin}(300, 0.25)$ ($\\mu=75, \\sigma=7.5$), $P(60 \\le Y \\le 90) \\approx \\Phi(2) - \\Phi(-2)$.',
+        'The crowning theorem of statistics: take ANY i.i.d. random variables with finite mean $\\mu$ and finite variance $\\sigma^2$; once you add enough of them, the standardized sum $S_n$ (or average $\\bar{X}_n$) converges to a Standard Normal bell curve!',
+      whyItExists:
+        'Real-world measurements are rarely Gaussian on their own (counts, waiting times, binary clicks), yet CLT lets us compute accurate probabilities and confidence intervals for their sums and averages using just $\\Phi(z)$.',
+      howItWorks: [
+        '**Sum Form:** For $S_n = X_1 + \\dots + X_n$, subtract total mean $n\\mu$ and divide by total SD $\\sigma\\sqrt{n}$: $\\frac{S_n - n\\mu}{\\sigma\\sqrt{n}} \\approx \\mathcal{N}(0,1)$.',
+        '**Average Form:** Equivalently for $\\bar{X}_n = S_n/n$, $\\frac{\\bar{X}_n - \\mu}{\\sigma/\\sqrt{n}} \\approx \\mathcal{N}(0,1)$.',
+        '**Two Required Hypotheses:** Variables must be i.i.d. (or weakly dependent) with **finite variance** $\\sigma^2 < \\infty$ (which is why Cauchy fails!).',
+      ],
+      tinyExample:
+        'For $Y \\sim \\text{Bin}(300, 0.25)$ (a sum of $300$ Bernoullis with $\\mu=75, \\sigma=\\sqrt{300\\cdot 0.25\\cdot 0.75}=7.5$), $P(60 \\le Y \\le 90) \\approx \\Phi(2) - \\Phi(-2) \\approx 0.954$.',
+      howItConnects:
+        'Directly cracks **GATE DA 2025 Q.40** (Binomial normal approximation) and **GATE DA 2026 Q.45** (Poisson sum limit $= 0.5$).',
+      prerequisiteTerms: [
+        'Independent & Identically Distributed (i.i.d.)',
+        'Mean (Expected Value), Variance & Standard Deviation',
+        'Normal (Gaussian) Bell Curve & Standard Normal Φ(z)',
+        'Sample Mean',
+      ],
     },
     {
       term: 'Pivotal Quantity',
       symbol: '$\\frac{\\bar{X} - \\mu}{S/\\sqrt{n}} \\sim t_{n-1}$',
+      category: 'Probability & Stats',
       plainEnglish:
         'A clever formula combining data and an unknown parameter $\\mu$ whose sampling distribution does NOT depend on any unknown parameters—letting us solve backward for confidence intervals and hypothesis tests.',
-      tinyExample: 'In a Normal sample, $\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}}$ always follows $t_{n-1}$ regardless of the unknown $\\mu$ and $\\sigma$.',
+      whyItExists:
+        'You cannot look up quantiles of $\\bar{X} \\sim \\mathcal{N}(\\mu, \\sigma^2/n)$ directly when $\\mu$ and $\\sigma$ are unknown; a pivot cancels out all unknown parameters into one universal table curve.',
+      howItWorks: [
+        '**Known-$\\sigma$ Pivot:** $Z = \\frac{\\bar{X} - \\mu}{\\sigma/\\sqrt{n}} \\sim \\mathcal{N}(0,1)$ (distribution has zero unknown parameters).',
+        '**Unknown-$\\sigma$ Pivot:** Replacing $\\sigma$ with $S$ gives $T = \\frac{\\bar{X} - \\mu}{S/\\sqrt{n}} \\sim t_{n-1}$—still completely free of $\\mu$ and $\\sigma$!',
+        '**Inverting Into a CI:** Sandwich the pivot between $\\pm t_{\\alpha/2, n-1}$ and solve algebraically for $\\mu$ to get $\\bar{X} \\pm t_{\\alpha/2, n-1}\\frac{S}{\\sqrt{n}}$.',
+      ],
+      tinyExample:
+        'In a Normal sample of size $n=16$, $\\frac{\\bar{X}-\\mu}{S/4}$ always follows $t_{15}$ regardless of what the unknown true $\\mu$ and $\\sigma$ are.',
+      howItConnects:
+        'Exact mechanical bridge from Ch.1 sampling distributions into Ch.2 Confidence Intervals and $z$/$t$-tests.',
+      prerequisiteTerms: ['Sampling Distribution', 'Cochran’s Variance Split', 'Student-$t$ Distribution'],
     },
   ],
   generatorId: 'clt-prob-gen',
@@ -684,86 +819,223 @@ const chapter2: ChapterData = {
     {
       term: 'Confidence Interval (CI)',
       symbol: '$\\bar{X} \\pm \\text{ME}$',
+      category: 'Probability & Stats',
       plainEnglish:
         'A random net cast around your sample estimate designed to trap the fixed unknown parameter $\\mu$. Saying "$95\\%$ confidence" means your *procedure* catches $\\mu$ in $95\\%$ of repeated samples—NOT that $\\mu$ is jumping around!',
-      tinyExample: 'With $\\bar{x}=50$, $\\sigma=2$, and $n=16$, the $95\\%$ CI is $50 \\pm 1.96(0.5) = [49.02, 50.98]$.',
+      whyItExists:
+        'A single point estimate (like "$84\\%$ accuracy") hides whether it came from $10$ noisy points or $10{,}000$ solid points; a CI communicates both your best guess and its exact uncertainty range.',
+      howItWorks: [
+        '**General Template:** $\\text{Point Estimate} \\pm (\\text{Critical Value}) \\times (\\text{Standard Error})$.',
+        '**Frequentist Trap:** Once you compute concrete numbers like $[49.02, 50.98]$, $\\mu$ is either inside or outside—never say "there is a $95\\%$ probability $\\mu$ lies in $[49.02, 50.98]$".',
+        '**Confidence vs. Width:** Demanding higher confidence (e.g., $99\\%$ instead of $95\\%$) requires a larger critical value, making the interval **wider**.',
+      ],
+      tinyExample:
+        'With $\\bar{x}=50$, known $\\sigma=2$, and $n=16$ ($\\text{SE} = 2/4 = 0.5$), the $95\\%$ $z$-CI is $50 \\pm 1.96(0.5) = [49.02, 50.98]$.',
+      howItConnects:
+        'Prime GATE DA 2027 Sleeping Giant topic (0 marks in 2024–2026) and standard reporting tool for A/B tests and ML benchmarks.',
+      prerequisiteTerms: ['Normal (Gaussian) Bell Curve & Standard Normal Φ(z)', 'Central Limit Theorem (CLT)'],
     },
     {
       term: 'Margin of Error (ME)',
       symbol: '$z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}$',
+      category: 'Probability & Stats',
       plainEnglish:
         'Half the width of a symmetric confidence interval. Because $\\text{ME} \\propto 1/\\sqrt{n}$, shrinking your margin of error by a factor of $k$ always demands **$k^2$ times as many samples**!',
-      tinyExample: 'Cutting a CI width from $8$ down to $2$ ($4\\times$ tighter) requires $4^2 = 16\\times$ more samples.',
+      whyItExists:
+        'Before running an expensive survey or A/B test, you need to calculate the minimum sample size $n$ required to achieve your target precision $\\pm \\text{ME}$.',
+      howItWorks: [
+        '**Three Levers:** ME grows with higher confidence ($z_{\\alpha/2}$), grows with population noise ($\\sigma$), and shrinks slowly with $\\sqrt{n}$.',
+        '**Sample-Size Inversion:** Solving $\\text{ME} \\le E$ gives $n \\ge \\left(\\frac{z_{\\alpha/2}\\sigma}{E}\\right)^2$ (always round **up** to the next integer!).',
+        '**Full Width = $2 \\times \\text{ME}$:** Watch whether a question specifies half-width (ME) or full interval width ($2\\text{ME}$)!',
+      ],
+      tinyExample:
+        'Cutting a CI width from $8$ down to $2$ ($4\\times$ tighter) requires $4^2 = 16\\times$ more samples.',
+      howItConnects:
+        'Classic 1–2 mark NAT archetype for sample-size planning in GATE DA inference and online experimentation.',
+      prerequisiteTerms: ['Confidence Interval (CI)'],
     },
     {
       term: 'Null & Alternative Hypotheses',
       symbol: '$H_0 \\text{ vs. } H_1$',
+      category: 'Probability & Stats',
       plainEnglish:
         'Think of a courtroom trial: $H_0$ is the baseline "status quo / innocent" claim you assume while calculating probabilities, and $H_1$ is the new effect or departure you want strong evidence to prove.',
-      tinyExample: 'Testing whether a coin favors Heads sets $H_0: p = 0.5$ against $H_1: p > 0.5$.',
+      whyItExists:
+        'Random fluctuations always make sample numbers look slightly different from a benchmark; framing $H_0$ vs. $H_1$ gives a disciplined decision rule before you peak at the data.',
+      howItWorks: [
+        '**Null ($H_0$):** Always contains the equality anchor ($=$, $\\le$, or $\\ge$) so you have an exact probability model to compute tail chances under.',
+        '**Alternative ($H_1$):** Specifies the tail direction—two-sided ($\\mu \\neq \\mu_0$), right-tailed ($\\mu > \\mu_0$), or left-tailed ($\\mu < \\mu_0$).',
+        '**Asymmetric Verdict:** You either **reject $H_0$** (strong evidence for $H_1$) or **fail to reject $H_0$**—you never "prove $H_0$ true".',
+      ],
+      tinyExample:
+        'Testing whether a coin is biased toward Heads sets $H_0: p = 0.5$ against the one-sided alternative $H_1: p > 0.5$.',
+      howItConnects:
+        'Starting point of every hypothesis test ($z$-test, $t$-test, $\\chi^2$ test) in GATE DA 2027 and ML model comparison.',
+      prerequisiteTerms: ['Probability Distribution'],
     },
     {
       term: 'Test Statistic',
       symbol: '$Z = \\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}$',
+      category: 'Probability & Stats',
       plainEnglish:
         'A single standardized score measuring how many standard errors your observed data sits away from the null claim $H_0$. The farther from $0$ it lands, the harder $H_0$ is to defend.',
-      tinyExample: 'With $\\bar{x}=54$, $\\mu_0=50$, $\\sigma=10$, and $n=25$, the $z$-statistic is $\\frac{54-50}{10/5} = 2$.',
+      whyItExists:
+        'Raw differences like "$\\bar{x} - \\mu_0 = 4$" mean nothing without knowing sample size and noise; standardizing into a test statistic converts any dataset into a universal surprise meter.',
+      howItWorks: [
+        '**Signal-to-Noise Ratio:** Nearly every parametric test statistic has the shape $\\frac{\\text{Observed Estimate} - \\text{Null Value}}{\\text{Standard Error}}$.',
+        '**Known Null Distribution:** Assuming $H_0$ is true, the test statistic follows a known reference curve ($\\mathcal{N}(0,1)$, $t_{n-1}$, or $\\chi^2_\\nu$), defining the rejection region.',
+      ],
+      tinyExample:
+        'With $\\bar{x}=54$, $\\mu_0=50$, $\\sigma=10$, and $n=25$, the $z$-statistic is $\\frac{54-50}{10/\\sqrt{25}} = \\frac{4}{2} = 2.0$ standard errors above $H_0$.',
+      howItConnects:
+        'Feeds directly into computing $p$-values and comparing against critical thresholds in $z$-, $t$-, and $\\chi^2$-tests.',
+      prerequisiteTerms: ['Null & Alternative Hypotheses', 'Normal (Gaussian) Bell Curve & Standard Normal Φ(z)'],
     },
     {
       term: 'p-value',
       symbol: '$P(\\text{extreme stat} \\mid H_0)$',
+      category: 'Probability & Stats',
       plainEnglish:
         'The chance of seeing data at least as extreme as yours *assuming $H_0$ is true*. Never read it backward as $P(H_0 \\mid \\text{data})$! Whenever $p\\text{-value} \\le \\alpha$, you reject $H_0$.',
-      tinyExample: 'Seeing $\\ge 9$ Heads in $10$ fair flips has $p\\text{-value} = \\frac{11}{1024} \\approx 0.0107 \\le 0.05 \\implies$ reject $H_0$.',
+      whyItExists:
+        'Instead of giving only a rigid yes/no verdict at one fixed cutoff $\\alpha$, the $p$-value reports the exact smallest significance level at which your data would reject $H_0$.',
+      howItWorks: [
+        '**Direction Matters:** For a right-tailed test, $p = P(T \\ge t_{\\text{obs}} \\mid H_0)$; for a **two-sided** test, double the tail area: $p = 2P(T \\ge |t_{\\text{obs}}| \\mid H_0)$.',
+        '**Decision Rule:** Small $p$-value ($p \\le \\alpha$) means your data would be very surprising under $H_0 \\implies$ **Reject $H_0$**.',
+        '**Prosecutor’s Fallacy Trap:** $p$-value is $P(\\text{Data} \\mid H_0)$, NEVER $P(H_0 \\mid \\text{Data})$ (reversing that requires Bayes’ Rule and a prior!).',
+      ],
+      tinyExample:
+        'Seeing $\\ge 9$ Heads in $10$ fair flips has $p\\text{-value} = \\frac{\\binom{10}{9} + \\binom{10}{10}}{2^{10}} = \\frac{11}{1024} \\approx 0.0107 \\le 0.05 \\implies$ reject $H_0$.',
+      howItConnects:
+        'Top conceptual MSQ favorite in statistical inference tests (especially catching the $P(H_0 \\mid \\text{data})$ fallacy).',
+      prerequisiteTerms: ['Null & Alternative Hypotheses', 'Test Statistic', 'Conditional Probability & Bayes’ Rule'],
     },
     {
       term: 'Significance Level & Type I Error',
       symbol: '$\\alpha = P(\\text{Reject } H_0 \\mid H_0)$',
+      category: 'Probability & Stats',
       plainEnglish:
         'A **false alarm**—rejecting $H_0$ when $H_0$ was actually true (like a smoke detector blaring when there is no fire). Setting $\\alpha = 0.05$ caps your false-alarm rate at $5\\%$.',
-      tinyExample: 'Rejecting $H_0: U(0,1)$ when $X > 0.9$ gives Type I error $\\alpha = P_{H_0}(X > 0.9) = 0.10$.',
+      whyItExists:
+        'Because random samples occasionally produce flukes, you must explicitly choose how much false-alarm risk $\\alpha$ you are willing to tolerate before drawing the rejection cutoff.',
+      howItWorks: [
+        '**Computed Strictly Under $H_0$:** Integrate or sum the probability of the rejection region $R$ using the **$H_0$ distribution**: $\\alpha = P(X \\in R \\mid H_0)$.',
+        '**Tradeoff With $\\beta$:** Lowering $\\alpha$ (making it harder to reject $H_0$) shrinks the rejection region, which reduces false alarms but increases missed detections ($\\beta$) at fixed $n$.',
+      ],
+      tinyExample:
+        'Testing $H_0: X \\sim U(0,1)$ with rejection rule "reject if $X > 0.9$" gives exact Type I error $\\alpha = P_{H_0}(X > 0.9) = 0.10$.',
+      howItConnects:
+        'Core calculation for concrete distribution-based hypothesis-testing NATs and ties directly to $1 - \\alpha$ Confidence Intervals.',
+      prerequisiteTerms: ['Null & Alternative Hypotheses', 'Conditional Probability & Bayes’ Rule'],
     },
     {
       term: 'Type II Error',
       symbol: '$\\beta = P(\\text{Fail to reject } H_0 \\mid H_1)$',
+      category: 'Probability & Stats',
       plainEnglish:
         'A **missed detection**—failing to reject $H_0$ even though $H_1$ is truly happening (like a silent smoke alarm during a real fire). Note that $\\alpha$ and $\\beta$ live in different worlds, so $\\alpha + \\beta \\neq 1$!',
-      tinyExample: 'Under $H_1: U(0,2)$ with cutoff $0.9$, $\\beta = P_{H_1}(X \\le 0.9) = 0.9/2 = 0.45$.',
+      whyItExists:
+        'A test that never rejects $H_0$ has $\\alpha = 0$ false alarms yet is completely useless because it misses every real effect ($\\beta = 1$); tracking $\\beta$ guards against underpowered experiments.',
+      howItWorks: [
+        '**Computed Strictly Under $H_1$:** Integrate or sum the probability of the *acceptance* (non-rejection) region $R^c$ using the **$H_1$ distribution**: $\\beta = P(X \\notin R \\mid H_1)$.',
+        '**Not Complementary to $\\alpha$:** Because $\\alpha$ conditions on $H_0$ while $\\beta$ conditions on $H_1$, $\\alpha + \\beta$ does NOT have to equal $1$!',
+      ],
+      tinyExample:
+        'If you fail to reject when $X \\le 0.9$ and the true alternative is $H_1: X \\sim U(0,2)$, then $\\beta = P_{H_1}(X \\le 0.9) = \\frac{0.9}{2} = 0.45$.',
+      howItConnects:
+        'Paired with $\\alpha$ in concrete uniform/exponential/normal testing NATs and defines Statistical Power ($1 - \\beta$).',
+      prerequisiteTerms: ['Null & Alternative Hypotheses', 'Significance Level & Type I Error'],
     },
     {
       term: 'Statistical Power',
       symbol: '$1 - \\beta = P(\\text{Reject } H_0 \\mid H_1)$',
+      category: 'Probability & Stats',
       plainEnglish:
         'Your test’s sensitivity to catch a real effect when $H_1$ is true. Increasing sample size $n$ shrinks standard error and boosts power without raising your false-alarm rate $\\alpha$.',
-      tinyExample: 'If Type II error is $\\beta = 0.45$, then statistical Power is $1 - 0.45 = 0.55$.',
+      whyItExists:
+        'Running an experiment with low power wastes time and money because real improvements get dismissed as "not statistically significant"; power tells you how reliably your test detects true effects.',
+      howItWorks: [
+        '**Complement of $\\beta$:** Inside the $H_1$ world, you either reject or fail to reject $H_0$, so $\\text{Power} = P(X \\in R \\mid H_1) = 1 - \\beta$ ALWAYS.',
+        '**Four Ways Power Rises:** Larger sample size $n$, larger true effect size $|\\mu_1 - \\mu_0|$, smaller population noise $\\sigma$, or looser significance level $\\alpha$.',
+      ],
+      tinyExample:
+        'If Type II error under $H_1: U(0,2)$ is $\\beta = 0.45$, then Statistical Power is $1 - 0.45 = 0.55$ ($55\\%$ chance of catching $H_1$).',
+      howItConnects:
+        'High-yield MSQ concept for GATE DA 2027 ("which changes increase power?") and industry A/B test sizing.',
+      prerequisiteTerms: ['Type II Error', 'Significance Level & Type I Error'],
     },
     {
       term: '$z$-Test vs. $t$-Test',
       symbol: '$Z \\sim \\mathcal{N}(0,1) \\;\\text{vs.}\\; T \\sim t_{n-1}$',
+      category: 'Probability & Stats',
       plainEnglish:
         'Both compute $(\\text{Estimate} - \\text{Null}) / \\text{SE}$. Use the $z$-test when true $\\sigma$ is known (or $n$ is large via CLT), and switch to the heavier-tailed $t_{n-1}$ test when $\\sigma$ is unknown in a small Normal sample.',
-      tinyExample: 'With $n=9$ splits and unknown $\\sigma$ ($s=6\\%$), testing $\\bar{x}=83\\%$ vs $80\\%$ uses $t = 1.5$ with $\\text{df} = 8$.',
+      whyItExists:
+        'Using Normal $z$-cutoffs when $\\sigma$ is estimated from a tiny sample underestimates tail risk and inflates your true false-alarm rate above $\\alpha$.',
+      howItWorks: [
+        '**$z$-Test ($\\sigma$ Known):** $Z = \\frac{\\bar{X} - \\mu_0}{\\sigma/\\sqrt{n}} \\sim \\mathcal{N}(0,1)$; two-sided $5\\%$ cutoff is $\\pm 1.96$.',
+        '**$t$-Test ($\\sigma$ Unknown):** Replace $\\sigma$ with sample $S$: $T = \\frac{\\bar{X} - \\mu_0}{S/\\sqrt{n}} \\sim t_{n-1}$; its critical value is strictly larger than $z_{\\alpha/2}$ (e.g., $2.306$ at $\\text{df}=8, \\alpha=0.05$).',
+      ],
+      tinyExample:
+        'With $n=9$ splits and unknown $\\sigma$ ($s=6\\%$), testing $\\bar{x}=83\\%$ vs $\\mu_0 = 80\\%$ gives $t = \\frac{83-80}{6/\\sqrt{9}} = 1.5$ with $\\text{df} = 8$.',
+      howItConnects:
+        'Decides the exact critical value and degrees of freedom in GATE DA hypothesis-testing problems.',
+      prerequisiteTerms: ['Test Statistic', 'Normal (Gaussian) Bell Curve & Standard Normal Φ(z)', 'Central Limit Theorem (CLT)'],
     },
     {
       term: 'Paired $t$-Test',
       symbol: '$T_{\\text{paired}} = \\frac{\\bar{D}}{S_D/\\sqrt{n}} \\sim t_{n-1}$',
+      category: 'Probability & Stats',
       plainEnglish:
         'When two models or treatments are measured on the **exact same subjects or CV folds**, subtract each pair first ($D_i = X_i - Y_i$) to cancel shared fold noise, then run a 1-sample $t$-test on the differences!',
-      tinyExample: 'Comparing Model A vs. Model B across the same $10$ CV folds uses a paired $t$-test with $\\text{df} = 9$.',
+      whyItExists:
+        'Treating matched before/after or same-fold measurements as two independent groups wastes huge statistical power by failing to cancel subject-to-subject baseline variation.',
+      howItWorks: [
+        '**Step 1 (Difference Each Pair):** Compute $D_i = X_i - Y_i$ for $i = 1, \\dots, n$ matched pairs—collapsing $2n$ correlated numbers into $n$ independent differences.',
+        '**Step 2 (1-Sample $t$-Test):** Test $H_0: \\mu_D = 0$ using $T = \\frac{\\bar{D} - 0}{S_D/\\sqrt{n}}$ with $\\text{df} = n - 1$ (NOT $2n - 2$!).',
+      ],
+      tinyExample:
+        'Comparing Model A vs. Model B across the exact same $n=10$ cross-validation folds uses a paired $t$-test on $D_i = A_i - B_i$ with $\\text{df} = 9$.',
+      howItConnects:
+        'Standard statistical test for comparing two ML classifiers on identical CV folds and classic GATE df trap ($n-1$ vs. $2n-2$).',
+      prerequisiteTerms: ['$z$-Test vs. $t$-Test', 'Test Statistic'],
     },
     {
       term: 'CI–Hypothesis Test Duality',
       symbol: '$\\text{Reject } H_0 \\iff \\mu_0 \\notin [L, U]$',
+      category: 'Probability & Stats',
       plainEnglish:
         'A two-sided level-$\\alpha$ test and a $(1-\\alpha)$ confidence interval always tell the exact same story: $H_0: \\mu = \\mu_0$ is rejected if and only if $\\mu_0$ lies strictly outside the CI.',
-      tinyExample: 'If a $95\\%$ CI for $\\mu$ is $[10.4, 15.6]$, then $\\mu_0 = 10$ lies outside, so reject $H_0: \\mu = 10$ at $\\alpha = 0.05$.',
+      whyItExists:
+        'Lets you answer hypothesis-test decisions instantly from a printed Confidence Interval without recomputing any test statistic or $p$-value.',
+      howItWorks: [
+        '**Exact Algebraic Equivalence:** $|\\frac{\\bar{x} - \\mu_0}{\\text{SE}}| > c_{\\alpha/2} \\iff \\mu_0 \\notin [\\bar{x} - c_{\\alpha/2}\\text{SE},\\; \\bar{x} + c_{\\alpha/2}\\text{SE}]$.',
+        '**Two-Sided Requirement:** A $(1-\\alpha)$ symmetric CI matches a **two-sided** test at level $\\alpha$ (e.g., $95\\%$ CI $\\leftrightarrow$ two-sided $\\alpha = 0.05$).',
+      ],
+      tinyExample:
+        'If a $95\\%$ CI for $\\mu$ is $[10.4, 15.6]$, then $\\mu_0 = 10$ lies outside it (so reject $H_0: \\mu = 10$ at $\\alpha = 0.05$), whereas $\\mu_0 = 12$ lies inside (fail to reject).',
+      howItConnects:
+        'High-speed shortcut for GATE DA MSQs connecting Confidence Intervals and two-sided $p$-values.',
+      prerequisiteTerms: ['Confidence Interval (CI)', 'Null & Alternative Hypotheses', 'Significance Level & Type I Error'],
     },
     {
       term: 'Pearson’s $\\chi^2$ Goodness-of-Fit & Independence',
       symbol: '$\\chi^2_{\\text{stat}} = \\sum \\frac{(O_i - E_i)^2}{E_i}$',
+      category: 'Probability & Stats',
       plainEnglish:
         'Measures how far observed category counts $O_i$ stray from expected counts $E_i$ under $H_0$—always dividing by $E_i$ (never $O_i$!). Goodness-of-fit has $\\text{df} = k - 1 - m$ ($m$ estimated parameters) and an $r \\times c$ table has $\\text{df} = (r-1)(c-1)$.',
-      tinyExample: 'Observed $[30,25,25,20]$ vs expected $25$ each gives $\\chi^2 = \\frac{25+0+0+25}{25} = 2.0$ with $\\text{df} = 3$.',
+      whyItExists:
+        'When your data are categorical counts (die faces, user classes, contingency tables) rather than continuous averages, $z$- and $t$-tests do not apply—Pearson’s $\\chi^2$ tests whether observed counts match a hypothesized distribution or independence.',
+      howItWorks: [
+        '**Formula & Denominator Guard:** Sum $\\frac{(O_i - E_i)^2}{E_i}$ across all bins/cells—always divide by **expected** count $E_i$, and reject $H_0$ only in the **right tail** (large $\\chi^2_{\\text{stat}}$).',
+        '**Goodness-of-Fit df:** For $k$ categories with $m$ parameters estimated from the sample, $\\text{df} = k - 1 - m$ (the $-1$ comes from fixed total $N$).',
+        '**Contingency Table Independence:** Expected cell count is $E_{ij} = \\frac{(\\text{Row } i \\text{ Total})(\\text{Col } j \\text{ Total})}{N}$ with $\\text{df} = (r-1)(c-1)$.',
+      ],
+      tinyExample:
+        'Rolling a 4-sided die $100$ times with observed counts $[30, 25, 25, 20]$ vs. expected $25$ each gives $\\chi^2 = \\frac{25 + 0 + 0 + 25}{25} = 2.0$ with $\\text{df} = 4 - 1 = 3$.',
+      howItConnects:
+        'Key categorical-data test for GATE DA 2027 Sleeping Giant coverage, ML feature selection, and production data-drift detection.',
+      prerequisiteTerms: ['Null & Alternative Hypotheses', 'Test Statistic', 'Summation Notation (Sigma)'],
     },
   ],
   generatorId: 'chi2-t-stat-gen',

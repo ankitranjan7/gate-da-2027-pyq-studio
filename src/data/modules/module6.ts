@@ -38,79 +38,205 @@ export const MODULE_6_CHAPTERS: ChapterData[] = [
       {
         term: 'Vector Space',
         symbol: '$V \\text{ over } \\mathbb{R}$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Think of a vector space as a playground of arrows (or lists of numbers) where you can freely add any two vectors or stretch/flip any vector by a real scalar and never leave the playground.',
-        tinyExample: '$\\mathbb{R}^3$ (all 3-entry column vectors $[x, y, z]^T$) is the classic 3D vector space.',
+        whyItExists:
+          'Data science represents every datapoint, image, or feature column as a list of numbers; defining a vector space guarantees that combining or rescaling those lists obeys clean, predictable algebra in any dimension.',
+        howItWorks: [
+          '**Two Core Operations:** Adding any $u, v \\in V$ stays inside $V$, and scaling $c v$ by any real scalar $c \\in \\mathbb{R}$ stays inside $V$.',
+          '**Mandatory Zero Anchor:** Every vector space contains a unique zero vector $\\mathbf{0}$ (the origin) and an additive inverse $-v$ for every $v$.',
+          '**Standard Setting in GATE DA:** Almost every problem lives inside $\\mathbb{R}^n$ (column vectors of $n$ real numbers) or the space of $m \\times n$ real matrices $\\mathbb{R}^{m\\times n}$.',
+        ],
+        tinyExample:
+          '$\\mathbb{R}^3$ (all 3-entry column vectors $[x, y, z]^T$) is the classic 3D vector space—adding $[1,2,3]^T + [4,0,-1]^T = [5,2,2]^T$ stays in $\\mathbb{R}^3$.',
+        howItConnects:
+          'Provides the ambient stage for every Linear Algebra chapter, PCA subspace, and feature space in Machine Learning.',
+        prerequisiteTerms: ['Vector, Norm & Dot Product'],
       },
       {
         term: 'Subspace',
         symbol: '$W \\le V$',
+        category: 'Linear Algebra',
         plainEnglish:
           'In plain words, a subspace is a smaller flat sheet (a line, plane, hyperplane, or just $\\{0\\}$) living inside a vector space that passes right through the origin and stays closed under adding and scaling.',
-        tinyExample: 'The plane $x + y - z = 0$ passes through $(0,0,0)$ and is a subspace of $\\mathbb{R}^3$.',
+        whyItExists:
+          'Dimensionality reduction (PCA), homogeneous solutions $Ax = 0$, and projections all compress high-dimensional data onto smaller flat spaces that still support linear algebra without breaking.',
+        howItWorks: [
+          '**3-Second Subspace Test:** (1) $\\mathbf{0} \\in W$ (passes through the origin), (2) $u, v \\in W \\implies u + v \\in W$ (closed under addition), and (3) $u \\in W, c \\in \\mathbb{R} \\implies c u \\in W$ (closed under ALL real scalars, including negatives!).',
+          '**Instant Rejectors:** Any constant shift ($x + y = 2$), inequality ($x \\ge 0$), or nonlinear term ($y = x^2$) fails immediately.',
+        ],
+        tinyExample:
+          'The plane $x + y - z = 0$ passes through $(0,0,0)$ and is closed under addition and real scaling, so it is a 2D subspace of $\\mathbb{R}^3$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2024 Q.47** and **GATE DA 2026 Q.22** (subspace slicing a centered ball) and underpins all Four Fundamental Subspaces in Ch.2.',
+        prerequisiteTerms: ['Vector Space'],
       },
       {
         term: 'Affine Space (Shifted Plane)',
         symbol: '$x_0 + W$',
+        category: 'Linear Algebra',
         plainEnglish:
           'An affine space is what you get when you take a subspace and slide it away from the origin by a non-zero offset $x_0$; because it misses $0$, it is NOT a subspace.',
-        tinyExample: 'The shifted plane $x + y - z = 2$ misses $(0,0,0)$, so it is affine, not a subspace.',
+        whyItExists:
+          'Non-homogeneous linear equations $Ax = b$ ($b \\neq 0$) and SVM decision hyperplanes $w^T x + b = 0$ are shifted flat sheets; distinguishing them from subspaces prevents fatal exam blunders.',
+        howItWorks: [
+          '**Structure:** Every point has the form $x_0 + w$ where $x_0$ is one fixed anchor point and $w$ ranges over a true subspace $W$.',
+          '**Why It Fails Subspace Check:** Scaling by $0$ gives $\\mathbf{0} \\notin x_0 + W$ whenever $x_0 \\notin W$, and adding two points doubles the offset ($2x_0 + w_1 + w_2$).',
+        ],
+        tinyExample:
+          'The shifted plane $x + y - z = 2$ misses $(0,0,0)$ (since $0 \\neq 2$), so it is an affine hyperplane, NOT a subspace.',
+        howItConnects:
+          'Explains the geometry of $x = x_p + N(A)$ in Ch.3 and guards against shifted-plane subspace traps like **GATE DA 2024 Q.47**.',
+        prerequisiteTerms: ['Subspace'],
       },
       {
         term: 'Linear Combination',
         symbol: '$\\sum_{i=1}^k c_i v_i$',
+        category: 'Linear Algebra',
         plainEnglish:
           'A linear combination is simply a recipe that mixes vectors $v_1, \\dots, v_k$ by scaling each one by any real weight $c_i$ (positive, negative, or zero) and adding them up.',
-        tinyExample: '$2[1, 0]^T - 3[0, 1]^T = [2, -3]^T$ is a linear combination of the coordinate axes.',
+        whyItExists:
+          'Matrix-vector multiplication $Ax$ is literally a linear combination of the columns of $A$ weighted by the entries of $x$—turning every linear system into a recipe-mixing question.',
+        howItWorks: [
+          '**Symbols Decoded:** $v_1, \\dots, v_k$ are the ingredient vectors and $c_1, \\dots, c_k \\in \\mathbb{R}$ are the scalar mixing weights.',
+          '**Matrix View:** Stacking $v_1, \\dots, v_k$ as columns of $A$ turns $\\sum_{i=1}^k c_i v_i$ into the single product $Ac$.',
+        ],
+        tinyExample:
+          '$2[1, 0]^T - 3[0, 1]^T = [2, -3]^T$ is a linear combination of the standard basis axes with weights $c_1 = 2, c_2 = -3$.',
+        howItConnects:
+          'Foundation for Span, Linear Independence, Column Space $C(A)$, and linear models $\\hat{y} = Xw$.',
+        prerequisiteTerms: ['Vector Space', 'Summation Notation (Sigma)'],
       },
       {
         term: 'Span',
         symbol: '$\\text{span}(v_1, \\dots, v_k)$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Think of the span as the complete map of every destination you can possibly reach by taking all linear combinations of the starting vectors $v_1, \\dots, v_k$.',
-        tinyExample: '$\\text{span}([1,0,0]^T, [0,1,0]^T)$ is the entire $xy$-plane in $\\mathbb{R}^3$.',
+        whyItExists:
+          'Instead of listing infinitely many points in a plane or column space, span lets you describe an entire subspace compactly with just a handful of generator vectors.',
+        howItWorks: [
+          '**Always a Subspace:** For ANY list of vectors $v_1, \\dots, v_k$, their span is automatically a valid subspace (it is the smallest subspace containing all of them).',
+          '**Redundancy Allowed:** Adding a vector that is already a combination of existing ones does NOT enlarge the span.',
+        ],
+        tinyExample:
+          '$\\text{span}([1,0,0]^T, [0,1,0]^T)$ reaches every $[a, b, 0]^T$, which is the entire $xy$-plane in $\\mathbb{R}^3$.',
+        howItConnects:
+          'Defines Column Space $C(A)$ and Row Space $C(A^T)$ in Ch.2 and determines whether $Ax = b$ is solvable in Ch.3.',
+        prerequisiteTerms: ['Linear Combination', 'Subspace'],
       },
       {
         term: 'Subspace Intersection & Union',
         symbol: '$U \\cap W,\\; U \\cup W$',
+        category: 'Linear Algebra',
         plainEnglish:
           'The overlap $U \\cap W$ of two subspaces is always a valid subspace, whereas gluing them together into a union $U \\cup W$ breaks addition unless one sits completely inside the other.',
-        tinyExample: 'The $x$-axis and $y$-axis intersect at $\\{(0,0)\\}$ (a subspace), but their union misses $(1,0)+(0,1)=(1,1)$.',
+        whyItExists:
+          'GATE DA MSQs routinely combine two subspaces with $\\cap$, $\\cup$, or $+$ and ask which results remain subspaces; knowing this rule solves those options in 3 seconds.',
+        howItWorks: [
+          '**Intersection ($U \\cap W$) Is ALWAYS a Subspace:** Vectors belonging to both $U$ and $W$ stay in both when added or scaled.',
+          '**Union ($U \\cup W$) Usually FAILS:** $U \\cup W$ is a subspace if and only if $U \\subseteq W$ or $W \\subseteq U$; otherwise adding one vector from $U$ and one from $W$ jumps outside both.',
+          '**Sum ($U + W$) Is ALWAYS a Subspace:** Taking all sums $\\{u + w : u \\in U, w \\in W\\}$ repairs the union and satisfies $\\dim(U + W) = \\dim U + \\dim W - \\dim(U \\cap W)$.',
+        ],
+        tinyExample:
+          'The $x$-axis and $y$-axis intersect at $\\{(0,0)\\}$ (a subspace), whereas their union misses $(1,0)+(0,1)=(1,1)$.',
+        howItConnects:
+          'Classic GATE DA conceptual MSQ trap (e.g., **GATE DA 2024 Q.47**) and appears in subspace dimension formulas.',
+        prerequisiteTerms: ['Subspace'],
       },
       {
         term: 'Inner Product (Dot Product)',
         symbol: '$u^T v = \\sum_{i=1}^n u_i v_i$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Multiply matching coordinates of two vectors and add them up — this single number measures how much two arrows point in the same direction, and equals $0$ when they meet at $90^\\circ$.',
-        tinyExample: 'For $u = [1, 2]^T$ and $v = [-2, 1]^T$, $u^T v = (1)(-2) + (2)(1) = 0$ (perpendicular).',
+        whyItExists:
+          'Gives high-dimensional spaces $\\mathbb{R}^n$ exact geometry—lengths, angles, cosine similarity, projections, and orthogonality—using nothing more than coordinate multiplication.',
+        howItWorks: [
+          '**Algebraic & Geometric Link:** $u^T v = \\sum_{i=1}^n u_i v_i = \\|u\\|_2 \\|v\\|_2 \\cos\\theta$, where $\\theta$ is the angle between $u$ and $v$.',
+          '**Sign Meaning:** Positive means acute angle ($< 90^\\circ$), zero means perpendicular ($90^\\circ$, orthogonal), negative means obtuse ($> 90^\\circ$).',
+          '**Self Dot Product:** $u^T u = \\sum u_i^2 = \\|u\\|_2^2 \\ge 0$ (zero iff $u = \\mathbf{0}$).',
+        ],
+        tinyExample:
+          'For $u = [1, 2]^T$ and $v = [-2, 1]^T$, $u^T v = (1)(-2) + (2)(1) = 0$, proving they are perpendicular.',
+        howItConnects:
+          'Powers Gram matrices ($G_{ij} = x_i^T x_j$), orthogonal projections, linear classifiers ($w^T x + b$), and Cauchy-Schwarz.',
+        prerequisiteTerms: ['Vector, Norm & Dot Product', 'Summation Notation (Sigma)'],
       },
       {
         term: 'Vector Norm ($L_1, L_2, L_\\infty$)',
         symbol: '$\\|x\\|_p = \\left(\\sum |x_i|^p\\right)^{1/p}$',
+        category: 'Linear Algebra',
         plainEnglish:
           'A norm is a rule for measuring how long a vector is: $L_1$ walks city blocks, $L_2$ flies straight like a drone, and $L_\\infty$ reads only the single biggest coordinate.',
-        tinyExample: 'For $v = [3, -4]^T$, $\\|v\\|_1 = 7$, $\\|v\\|_2 = 5$, and $\\|v\\|_\\infty = 4$.',
+        whyItExists:
+          'Machine Learning losses, distance metrics, and regularization penalties (LASSO vs. Ridge) all rely on choosing the right way to measure error size or weight magnitude.',
+        howItWorks: [
+          '**Three Big Norms:** $\\|x\\|_1 = \\sum |x_i|$ (Manhattan), $\\|x\\|_2 = \\sqrt{\\sum x_i^2}$ (Euclidean), and $\\|x\\|_\\infty = \\max_i |x_i|$ (Chebyshev / max norm).',
+          '**Universal Hierarchy in $\\mathbb{R}^n$:** Always holds that $\\|x\\|_\\infty \\le \\|x\\|_2 \\le \\|x\\|_1 \\le \\sqrt{n}\\|x\\|_2$.',
+          '**3 Norm Axioms:** Positivity ($\\|x\\| \\ge 0$, zero iff $x=0$), absolute scaling ($\\|cx\\| = |c|\\|x\\|$), and Triangle Inequality ($\\|x+y\\| \\le \\|x\\| + \\|y\\|$).',
+        ],
+        tinyExample:
+          'For $v = [3, -4]^T$, $\\|v\\|_1 = |3|+|-4| = 7$, $\\|v\\|_2 = \\sqrt{9+16} = 5$, and $\\|v\\|_\\infty = \\max(3, 4) = 4$ (notice $4 \\le 5 \\le 7$).',
+        howItConnects:
+          'Directly underpins Ridge ($\\|w\\|_2^2$) vs. LASSO ($\\|w\\|_1$) regularization in ML, $k$-NN/clustering distances, and GATE norm-inequality questions.',
+        prerequisiteTerms: ['Vector, Norm & Dot Product', 'Inner Product (Dot Product)'],
       },
       {
         term: 'Cauchy-Schwarz Inequality',
         symbol: '$|u^T v| \\le \\|u\\|_2 \\|v\\|_2$',
+        category: 'Linear Algebra',
         plainEnglish:
           'This golden bound tells you that a dot product can never exceed the product of the two vectors’ lengths, hitting its peak only when both arrows point along the exact same line.',
-        tinyExample: 'Maximizing $[3, 4]^T x$ on $\\|x\\|_2 \\le 2$ gives $2 \\times 5 = 10$ right along $[3, 4]^T$.',
+        whyItExists:
+          'Solves linear optimization over spheres ($\\max_{\\|x\\|_2 \\le R} a^T x$) in 2 seconds without calculus, and proves both the Triangle Inequality and $|\\cos\\theta| \\le 1$ in any dimension.',
+        howItWorks: [
+          '**Geometric Proof:** Since $u^T v = \\|u\\|_2\\|v\\|_2\\cos\\theta$ and $|\\cos\\theta| \\le 1$, $|u^T v| \\le \\|u\\|_2\\|v\\|_2$ immediately.',
+          '**Equality Condition:** Hits $+\\|u\\|_2\\|v\\|_2$ when $v = c u$ ($c > 0$, same direction) and $-\\|u\\|_2\\|v\\|_2$ when $v = -c u$ (opposite direction).',
+        ],
+        tinyExample:
+          'Maximizing $[3, 4]^T x$ over $\\|x\\|_2 \\le 2$ gives $\\|[3,4]^T\\|_2 \\cdot 2 = 5 \\times 2 = 10$, achieved at $x = \\frac{2}{5}[3, 4]^T$.',
+        howItConnects:
+          'Exact geometric twin of $|\\rho(X,Y)| \\le 1$ in Probability and frequently solves sphere-constrained GATE optimization problems.',
+        prerequisiteTerms: ['Inner Product (Dot Product)', 'Vector Norm ($L_1, L_2, L_\\infty$)'],
       },
       {
         term: 'Triangle Inequality',
         symbol: '$\\|x + y\\| \\le \\|x\\| + \\|y\\|$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Just like walking directly across a triangle is never longer than walking along two sides, every true norm guarantees that the length of a sum never exceeds the sum of the lengths.',
-        tinyExample: '$\\|[3,0]^T + [0,4]^T\\|_2 = 5 \\le 3 + 4 = 7$ (whereas squared length $\\|\\cdot\\|_2^2$ fails this!).',
+        whyItExists:
+          'Separates valid distance/norm metrics from fake ones (like squared Euclidean distance $\\|x\\|_2^2$, which breaks the triangle inequality!) and powers convergence bounds in algorithms.',
+        howItWorks: [
+          '**Upper Bound:** $\\|x + y\\| \\le \\|x\\| + \\|y\\|$ (equality iff $x$ and $y$ point in the same direction for $L_2$).',
+          '**Reverse Triangle Inequality:** $|\\|x\\| - \\|y\\|| \\le \\|x - y\\|$ bounds how much lengths can differ.',
+          '**Why Squared Length Fails:** On $[1,0]^T$ and $[1,0]^T$, $\\|x+y\\|_2^2 = 4 > 1 + 1 = \\|x\\|_2^2 + \\|y\\|_2^2$!',
+        ],
+        tinyExample:
+          '$\\|[3,0]^T + [0,4]^T\\|_2 = 5 \\le 3 + 4 = 7$, whereas squared lengths fail on $[1,0]^T + [1,0]^T$: $2^2 = 4 > 1^2 + 1^2 = 2$.',
+        howItConnects:
+          'Key axiom tested when GATE asks whether a proposed formula defines a valid norm or distance metric.',
+        prerequisiteTerms: ['Vector Norm ($L_1, L_2, L_\\infty$)', 'Cauchy-Schwarz Inequality'],
       },
       {
         term: 'Centered Euclidean Ball',
         symbol: '$B_n(0, R) = \\{x : x^T x \\le R^2\\}$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Think of this as a solid sphere of radius $R$ centered at the origin; because every subspace passes straight through $0$, slicing this ball with any $k$-D subspace always cuts a full radius-$R$ cross-section.',
-        tinyExample: 'Slicing $\\{x \\in \\mathbb{R}^3 : x^T x \\le 16\\}$ ($R=4$) with any 2D subspace gives a disk of area $16\\pi$.',
+        whyItExists:
+          'Many GATE geometry questions intersect a high-dimensional ball with a subspace; knowing the slice ALWAYS passes through the ball’s center gives the exact radius and volume/area instantly.',
+        howItWorks: [
+          '**Equation:** $x^T x = \\|x\\|_2^2 \\le R^2$ means Euclidean distance from the origin is at most $R$ (a solid ball, not just the hollow shell $x^T x = R^2$).',
+          '**Subspace Slicing Law:** Because every $k$-dimensional subspace $W$ passes through the origin $\\mathbf{0}$, $W \\cap B_n(0, R)$ is ALWAYS a full $k$-dimensional ball of the exact same radius $R$ (e.g., a $2$D disk of area $\\pi R^2$, or a $1$D segment of length $2R$).',
+        ],
+        tinyExample:
+          'Slicing $\\{x \\in \\mathbb{R}^3 : x^T x \\le 16\\}$ ($R=4$) with ANY 2D subspace (any plane through the origin) yields a full disk of radius $4$ and area $16\\pi$.',
+        howItConnects:
+          'Directly solves **GATE DA 2026 Q.22** in 5 seconds and visualizes $L_2$-norm regularization constraints in Ridge Regression.',
+        prerequisiteTerms: ['Subspace', 'Inner Product (Dot Product)', 'Vector Norm ($L_1, L_2, L_\\infty$)'],
       },
     ],
     generatorId: 'rank-nullity-gen',
@@ -676,86 +802,223 @@ export const MODULE_6_CHAPTERS: ChapterData[] = [
       {
         term: 'Linear Independence',
         symbol: '$Xc = 0 \\implies c = 0$',
+        category: 'Linear Algebra',
         plainEnglish:
           'A set of vectors is linearly independent when there are zero free-riders — no vector in the group can be recreated by combining the others, so the only way to mix them to zero is setting every weight to $0$.',
-        tinyExample: '$[1, 0]^T$ and $[0, 1]^T$ are independent, whereas $[1, 2]^T$ and $[2, 4]^T$ are dependent.',
+        whyItExists:
+          'Redundant features (multicollinearity) make $X^T X$ non-invertible and break OLS regression; testing linear independence exposes free-rider columns before fitting a model.',
+        howItWorks: [
+          '**Zero-Combination Test:** Set $c_1 v_1 + \\dots + c_k v_k = \\mathbf{0}$; independent iff the ONLY solution is $c_1 = \\dots = c_k = 0$.',
+          '**Pigeonhole Cap:** You can NEVER have more than $n$ linearly independent vectors inside $\\mathbb{R}^n$ (e.g., any $4$ vectors in $\\mathbb{R}^3$ are automatically dependent!).',
+          '**Zero Vector Poison:** Any set containing $\\mathbf{0}$ is immediately linearly dependent.',
+        ],
+        tinyExample:
+          '$[1, 0]^T$ and $[0, 1]^T$ are independent ($c_1[1,0]^T + c_2[0,1]^T = 0 \\implies c_1=c_2=0$), whereas $[1, 2]^T$ and $[2, 4]^T$ are dependent since $2[1,2]^T - 1[2,4]^T = 0$.',
+        howItConnects:
+          'Directly tested via Gram matrix invertibility in **GATE DA 2025 Q.38** and defines Basis, Rank, and OLS invertibility.',
+        prerequisiteTerms: ['Vector, Norm & Dot Product', 'Matrix as a Linear Transformation'],
       },
       {
         term: 'Basis',
         symbol: '$\\mathcal{B} = \\{v_1, \\dots, v_k\\}$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Think of a basis as the leanest possible toolkit of directions for a subspace: it spans the whole space with zero missing directions and zero redundant vectors.',
-        tinyExample: '$\\{[1, 0, 0]^T, [0, 1, 0]^T\\}$ is a basis for the $xy$-plane inside $\\mathbb{R}^3$.',
+        whyItExists:
+          'A basis gives every vector in a subspace one **unique** coordinate address—just like latitude and longitude on a map, or principal-component coordinates in PCA.',
+        howItWorks: [
+          '**Two Exact Requirements:** $\\mathcal{B}$ must both (1) **span** $V$ (enough vectors to reach everything) AND (2) be **linearly independent** (no redundant vectors).',
+          '**Unique Coordinates:** Every vector $v \\in V$ can be written as $v = c_1 v_1 + \\dots + c_k v_k$ in **one and only one** way.',
+          '**Not Unique, Same Size:** A subspace has infinitely many different bases, yet every basis of $V$ contains the exact same number of vectors.',
+        ],
+        tinyExample:
+          '$\\{[1, 0, 0]^T, [0, 1, 0]^T\\}$ is a basis for the $xy$-plane inside $\\mathbb{R}^3$—so is $\\{[1, 1, 0]^T, [1, -1, 0]^T\\}$.',
+        howItConnects:
+          'Sets up Dimension, orthonormal bases in Module 7, and eigenvector/SVD bases for diagonalization and PCA.',
+        prerequisiteTerms: ['Linear Independence'],
       },
       {
         term: 'Dimension',
         symbol: '$\\dim(V)$',
+        category: 'Linear Algebra',
         plainEnglish:
           'In plain words, dimension simply counts how many vectors live in any basis of the space — or how many independent coordinates you need to pinpoint a location inside it.',
-        tinyExample: 'A line through the origin has $\\dim = 1$, a plane has $\\dim = 2$, and $\\{0\\}$ has $\\dim = 0$.',
+        whyItExists:
+          'Tells you the true intrinsic degrees of freedom of a dataset or solution set—even if data are stored in $1000$ columns, they may secretly live on a $3$-dimensional subspace!',
+        howItWorks: [
+          '**Basis Count:** $\\dim(V) =$ number of vectors in any basis of $V$ (with $\\dim(\\{\\mathbf{0}\\}) = 0$).',
+          '**Subspace Cap:** If $W \\subseteq V$, then $\\dim(W) \\le \\dim(V)$, with equality iff $W = V$.',
+        ],
+        tinyExample:
+          'A line through the origin has $\\dim = 1$, a plane through the origin has $\\dim = 2$, and $\\{\\mathbf{0}\\}$ alone has $\\dim = 0$.',
+        howItConnects:
+          'Governs Rank, Nullity, Degrees of Freedom in statistics, and PCA target dimensionality $k$.',
+        prerequisiteTerms: ['Basis'],
       },
       {
         term: 'Gram Matrix',
         symbol: '$G = X^T X,\\; G_{ij} = x_i^T x_j$',
+        category: 'Linear Algebra',
         plainEnglish:
           'This square table collects every pairwise dot product among a list of vectors; amazingly, it is invertible if and only if those vectors are linearly independent.',
-        tinyExample: 'If $X = [x_1\\; x_2]$ has independent columns, then $v^T(X^T X)v = \\|Xv\\|_2^2 > 0$ for all $v \\neq 0$.',
+        whyItExists:
+          'In OLS regression ($X^T X \\hat{\\beta} = X^T y$) and kernel methods, you need to know whether the normal-equation matrix $X^T X$ is invertible without even looking at $y$.',
+        howItWorks: [
+          '**Quadratic Form Proof:** For any vector $v$, $v^T (X^T X) v = (Xv)^T(Xv) = \\|Xv\\|_2^2 \\ge 0$—so $X^T X$ is ALWAYS symmetric and Positive Semidefinite (PSD).',
+          '**Invertibility Criterion:** $X^T X v = \\mathbf{0} \\iff \\|Xv\\|_2^2 = 0 \\iff Xv = \\mathbf{0}$, so $\\text{rank}(X^T X) = \\text{rank}(X)$ and $X^T X$ is invertible (SPD) $\\iff$ columns of $X$ are linearly independent!',
+        ],
+        tinyExample:
+          'If $X = [x_1\\; x_2]$ has independent columns, then $v^T(X^T X)v = \\|Xv\\|_2^2 > 0$ for all $v \\neq 0$, guaranteeing $\\det(X^T X) > 0$.',
+        howItConnects:
+          'Directly solves **GATE DA 2025 Q.38** and sits at the center of OLS Normal Equations and Ridge Regression ($X^T X + \\lambda I$).',
+        prerequisiteTerms: ['Linear Independence', 'Vector, Norm & Dot Product', 'Matrix as a Linear Transformation'],
       },
       {
         term: 'Rank',
         symbol: '$\\text{rank}(A) = r$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Rank tells you the true number of independent directions a matrix carries — it equals the number of pivots after elimination, the dimension of the column space, AND the dimension of the row space.',
-        tinyExample: 'For $\\begin{bmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\end{bmatrix}$, Row 2 is $2 \\times$ Row 1, so $\\text{rank} = 1$.',
+        whyItExists:
+          'A giant $500 \\times 500$ matrix might actually contain only $2$ independent patterns; rank reveals its true information content and instantly tells you whether $A$ is invertible or singular.',
+        howItWorks: [
+          '**Row Rank = Column Rank:** For any $m \\times n$ matrix $A$, $\\text{rank}(A) = \\text{rank}(A^T) = \\text{rank}(A^T A) = \\text{rank}(A A^T) \\le \\min(m, n)$.',
+          '**Full-Rank Invertibility:** A square $n \\times n$ matrix is invertible iff $\\text{rank}(A) = n$ (equivalently $\\det(A) \\neq 0$).',
+          '**Rank-1 Outer Product:** Any non-zero matrix $u v^T$ has $\\text{rank}(u v^T) = 1$ because every column is a scalar multiple of $u$.',
+        ],
+        tinyExample:
+          'For $\\begin{bmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\end{bmatrix}$, Row 2 is $2 \\times$ Row 1, leaving only $1$ independent row (and $1$ pivot), so $\\text{rank} = 1$.',
+        howItConnects:
+          'Used in virtually every Linear Algebra PYQ—Rank-Nullity, Rouché–Capelli, projection trace, and rank inequalities (**GATE DA 2025 Q.37**).',
+        prerequisiteTerms: ['Dimension', 'Linear Independence', 'Matrix as a Linear Transformation'],
       },
       {
         term: 'Nullity',
         symbol: '$\\text{nullity}(A) = \\dim N(A)$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Nullity counts how many independent directions a matrix crushes flat to zero — equivalently, the number of free variables when solving $Ax = 0$.',
-        tinyExample: 'A $2 \\times 3$ matrix of rank $1$ has $3 - 1 = 2$ free variables, so $\\text{nullity}(A) = 2$.',
+        whyItExists:
+          'Determines whether solutions to $Ax = b$ are unique ($\\text{nullity} = 0$) or form an infinite line/plane ($\\text{nullity} \\ge 1$), and measures the geometric multiplicity of eigenvalue $\\lambda = 0$.',
+        howItWorks: [
+          '**Free-Variable Count:** After row reduction, every column without a pivot corresponds to one free variable—the total number of free variables is $\\text{nullity}(A)$.',
+          '**Uniqueness Lock:** $Ax = b$ can have at most $1$ solution iff $\\text{nullity}(A) = 0$.',
+        ],
+        tinyExample:
+          'A $2 \\times 3$ matrix of rank $1$ has $1$ pivot column and $3 - 1 = 2$ free columns, so $\\text{nullity}(A) = 2$.',
+        howItConnects:
+          'Directly tested in projection-matrix nullity PYQs (**GATE DA 2024 Q.49**) and eigenspace dimension ($\\text{nullity}(A - \\lambda I)$).',
+        prerequisiteTerms: ['Dimension', 'Null Space & Left Null Space'],
       },
       {
         term: 'Rank-Nullity Theorem',
         symbol: '$\\text{rank}(A) + \\text{nullity}(A) = n$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Every column of an $m \\times n$ matrix is either a pivot column (counted by rank) or a free column (counted by nullity), so the two always add up to the total number of columns $n$.',
-        tinyExample: 'A $5 \\times 8$ matrix with rank $3$ automatically has $\\text{nullity}(A) = 8 - 3 = 5$.',
+        whyItExists:
+          'Lets you read off nullity (or rank) instantly by simple subtraction without ever solving $Ax = 0$.',
+        howItWorks: [
+          '**Watch Rows vs. Columns!** For $A \\in \\mathbb{R}^{m \\times n}$ ($m$ rows, $n$ columns), $\\text{rank}(A) + \\text{nullity}(A) = n$ (**columns**, the input dimension!).',
+          '**Transpose Twin:** Applying the theorem to $A^T \\in \\mathbb{R}^{n \\times m}$ gives $\\text{rank}(A) + \\dim N(A^T) = m$ (**rows**, the output dimension!).',
+        ],
+        tinyExample:
+          'A $5 \\times 8$ matrix with rank $3$ automatically has $\\text{nullity}(A) = 8 - 3 = 5$ (and left nullity $5 - 3 = 2$).',
+        howItConnects:
+          'Solves **GATE DA 2024 Q.49** (nullity of a projection onto a $k$-D subspace $= n - k$) and shapes all $0 / 1 / \\infty$ solvability rules in Ch.3.',
+        prerequisiteTerms: ['Rank', 'Nullity'],
       },
       {
         term: 'Column Space & Row Space',
         symbol: '$C(A) \\subseteq \\mathbb{R}^m,\\; C(A^T) \\subseteq \\mathbb{R}^n$',
+        category: 'Linear Algebra',
         plainEnglish:
           'The column space $C(A)$ is all outputs $Ax$ the matrix can possibly produce, while the row space $C(A^T)$ is the active part of the input space that does not get crushed to zero.',
-        tinyExample: 'Both $C(A)$ and $C(A^T)$ always have the exact same dimension $r = \\text{rank}(A)$.',
+        whyItExists:
+          'Decides in one glance which targets $b$ can actually be reached by $Ax = b$ ($b \\in C(A)$) and splits input/output spaces cleanly into active vs. dead directions.',
+        howItWorks: [
+          '**Column Space $C(A)$:** Span of the columns of $A$, living in $\\mathbb{R}^m$ (output space); $Ax = b$ has a solution iff $b \\in C(A)$.',
+          '**Row Space $C(A^T)$:** Span of the rows of $A$, living in $\\mathbb{R}^n$ (input space); elementary row operations NEVER change the row space (though they DO change the column space!).',
+          '**Equal Dimensions:** $\\dim C(A) = \\dim C(A^T) = r = \\text{rank}(A)$ always.',
+        ],
+        tinyExample:
+          'For a $4 \\times 3$ matrix of rank $2$, $C(A)$ is a 2D plane inside $\\mathbb{R}^4$ and $C(A^T)$ is a 2D plane inside $\\mathbb{R}^3$.',
+        howItConnects:
+          'Half of Strang’s Four Fundamental Subspaces; directly anchors Rouché–Capelli in Ch.3 and SVD bases ($U_r, V_r$) in Module 7.',
+        prerequisiteTerms: ['Rank', 'Matrix as a Linear Transformation'],
       },
       {
         term: 'Null Space & Left Null Space',
         symbol: '$N(A) = \\{x : Ax=0\\},\\; N(A^T) = \\{y : A^T y = 0\\}$',
+        category: 'Linear Algebra',
         plainEnglish:
           'The null space $N(A)$ holds every input vector that $A$ sends to zero, while the left null space $N(A^T)$ holds every output direction perpendicular to all columns of $A$.',
-        tinyExample: 'For $A = [1, 2]$, $N(A) = \\text{span}([-2, 1]^T)$ in $\\mathbb{R}^2$ and $N(A^T) = \\{0\\}$ in $\\mathbb{R}^1$.',
+        whyItExists:
+          'In Least Squares, the optimal residual error $e = b - A\\hat{x}$ MUST lie inside the left null space $N(A^T)$ ($A^T e = 0$)—which is literally how the Normal Equations are born!',
+        howItWorks: [
+          '**Null Space $N(A) \\subseteq \\mathbb{R}^n$:** Dimension $n - r$; perpendicular to every row of $A$ ($N(A) = C(A^T)^\\perp$).',
+          '**Left Null Space $N(A^T) \\subseteq \\mathbb{R}^m$:** Dimension $m - r$; perpendicular to every column of $A$ ($N(A^T) = C(A)^\\perp$, since $A^T y = 0 \\iff y^T A = 0$).',
+        ],
+        tinyExample:
+          'For $A = [1, 2]$ ($1 \\times 2$, rank $1$), $N(A) = \\text{span}([-2, 1]^T)$ in $\\mathbb{R}^2$ and $N(A^T) = \\{0\\}$ in $\\mathbb{R}^1$.',
+        howItConnects:
+          'Completes Strang’s Four Fundamental Subspaces and derives OLS Normal Equations $A^T(b - A\\hat{x}) = 0$ in Module 7.',
+        prerequisiteTerms: ['Column Space & Row Space', 'Rank-Nullity Theorem'],
       },
       {
         term: 'Orthogonal Complement',
         symbol: '$U^\\perp = \\{v : u^T v = 0\\;\\forall u \\in U\\}$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Think of $U^\\perp$ as the collection of every arrow sitting at a clean $90^\\circ$ right angle to every vector in subspace $U$; together, $\\dim(U) + \\dim(U^\\perp) = n$.',
-        tinyExample: 'In $\\mathbb{R}^3$, the orthogonal complement of the $xy$-plane is the $z$-axis.',
+        whyItExists:
+          'Splits $\\mathbb{R}^n$ cleanly into two perpendicular halves so every vector $x$ breaks uniquely into its shadow inside $U$ plus its perpendicular error inside $U^\\perp$.',
+        howItWorks: [
+          '**Dimension Sum:** Always $\\dim(U) + \\dim(U^\\perp) = n$ and $U \\cap U^\\perp = \\{\\mathbf{0}\\}$.',
+          '**Fundamental Theorem of Linear Algebra:** In input space $\\mathbb{R}^n$, $N(A) = C(A^T)^\\perp$; in output space $\\mathbb{R}^m$, $N(A^T) = C(A)^\\perp$.',
+        ],
+        tinyExample:
+          'In $\\mathbb{R}^3$, the orthogonal complement of the 2D $xy$-plane is the 1D $z$-axis ($2 + 1 = 3$).',
+        howItConnects:
+          'Explains orthogonal projections ($I - P$ projects onto $U^\\perp$) and eigenspaces of rank-1 updates like $I + xx^T$ in Module 7.',
+        prerequisiteTerms: ['Dimension', 'Vector, Norm & Dot Product'],
       },
       {
         term: 'Idempotent & Orthogonal Projection Matrix',
         symbol: '$P^2 = P,\\; P^T = P$',
+        category: 'Linear Algebra',
         plainEnglish:
           'An idempotent matrix ($P^2 = P$) drops points onto a flat sheet so doing it twice changes nothing; adding symmetry ($P^T = P$) guarantees the drop happens straight down at $90^\\circ$.',
-        tinyExample: '$P = \\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$ drops $[3, 4]^T$ to $[3, 0]^T$ with $\\text{rank}(P) = \\text{tr}(P) = 1$.',
+        whyItExists:
+          'Ordinary Least Squares predictions $\\hat{y} = X(X^T X)^{-1}X^T y = Py$ and mean-centering $Hx$ are both orthogonal projections—knowing $P^2 = P = P^T$ unlocks their eigenvalues, trace, and nullity in one glance.',
+        howItWorks: [
+          '**Eigenvalues Locked to $\\{0, 1\\}$:** Since $P^2 v = Pv \\implies \\lambda^2 = \\lambda$, every eigenvalue is either $1$ (on subspace $U$, multiplicity $k$) or $0$ (on $U^\\perp$, multiplicity $n - k$).',
+          '**Trace = Rank = $\\dim U$:** Because trace sums all eigenvalues ($k$ ones and $n-k$ zeros), $\\text{tr}(P) = \\text{rank}(P) = \\dim(U)$ and $\\text{nullity}(P) = n - \\dim(U)$!',
+        ],
+        tinyExample:
+          '$P = \\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}$ drops $[3, 4]^T$ to $[3, 0]^T$ with $P^2 = P = P^T$ and $\\text{rank}(P) = \\text{tr}(P) = 1$.',
+        howItConnects:
+          'Directly solves **GATE DA 2024 Q.49**, **2025 Q.50**, and **2026 Q.52**.',
+        prerequisiteTerms: ['Rank-Nullity Theorem', 'Orthogonal Complement', 'Eigenvalue & Eigenvector'],
       },
       {
         term: 'Centering Matrix',
         symbol: '$H = I_n - \\frac{1}{n}\\mathbf{1}\\mathbf{1}^T$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Multiplying a data vector by $H$ subtracts its average from every entry; because re-centering already-centered data does nothing, $H$ is an orthogonal projection onto $\\mathbf{1}^\\perp$ with $H^2 = H$ and $\\text{tr}(H) = n - 1$.',
-        tinyExample: 'For $n=3$, $H[2, 5, 8]^T = [-3, 0, 3]^T$ (mean $0$) and $\\text{tr}(H) = 3 - 1 = 2$.',
+        whyItExists:
+          'PCA, sample covariance $\\Sigma = \\frac{1}{n-1}X^T H X$, and sample variance all begin by subtracting the mean; writing centering as a projection matrix makes its algebra effortless.',
+        howItWorks: [
+          '**Action on Any Vector:** $\\frac{1}{n}\\mathbf{1}\\mathbf{1}^T x = \\bar{x}\\mathbf{1}$, so $Hx = x - \\bar{x}\\mathbf{1}$ subtracts the mean from every entry.',
+          '**Projection Spectrum:** $H$ is symmetric ($H^T = H$) and idempotent ($H^2 = H$, **NOT** $I_n$!), with eigenvalue $0$ along $\\mathbf{1}$ (multiplicity $1$) and eigenvalue $1$ on $\\mathbf{1}^\\perp$ (multiplicity $n - 1$).',
+          '**Trace & Rank:** $\\text{tr}(H) = \\text{rank}(H) = n - 1$ (literally the $n - 1$ degrees of freedom in sample variance!).',
+        ],
+        tinyExample:
+          'For $n=3$, $H[2, 5, 8]^T = [-3, 0, 3]^T$ (mean $0$), $H^2 = H$, and $\\text{tr}(H) = 3 - 1 = 2$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2026 Q.52** (properties of $I - \\frac{1}{n}\\mathbf{1}\\mathbf{1}^T$) and **GATE DA 2026 Q.65** (Rayleigh max $= 1$).',
+        prerequisiteTerms: ['Idempotent & Orthogonal Projection Matrix', 'Orthogonal Complement'],
       },
     ],
     generatorId: 'rank-nullity-gen',
@@ -1334,79 +1597,204 @@ export const MODULE_6_CHAPTERS: ChapterData[] = [
       {
         term: 'Consistent vs. Inconsistent System',
         symbol: '$Ax = b$',
+        category: 'Linear Algebra',
         plainEnglish:
           'A linear system is consistent when at least one vector $x$ satisfies every equation simultaneously (meaning $b$ sits inside the column space $C(A)$), and inconsistent when the equations contradict each other ($0$ solutions).',
-        tinyExample: '$x + 2y = 3$ and $2x + 4y = 5$ are inconsistent because $2(3) = 6 \\neq 5$.',
+        whyItExists:
+          'Before wasting time computing weights $x$ for a model or equilibrium system, you must know whether an exact solution even exists—or whether you must switch to Least Squares.',
+        howItWorks: [
+          '**Three Possible Worlds:** Every linear system $Ax = b$ has **exactly $0$** (inconsistent), **$1$** (consistent, unique), or **$\\infty$** (consistent, infinite) solutions—never $2$ or $5$!',
+          '**Homogeneous Exception:** $Ax = \\mathbf{0}$ is ALWAYS consistent because $x = \\mathbf{0}$ always works ($1$ or $\\infty$ solutions, never $0$).',
+        ],
+        tinyExample:
+          '$x + 2y = 3$ and $2x + 4y = 5$ are inconsistent because doubling the first gives $2x + 4y = 6 \\neq 5$ ($0$ solutions).',
+        howItConnects:
+          'Starting point of **GATE DA 2024 Q.48** (multi-RHS consistency) and motivates OLS Least Squares when $Ax = b$ is overdetermined.',
+        prerequisiteTerms: ['Matrix as a Linear Transformation'],
       },
       {
         term: 'Augmented Matrix',
         symbol: '$[A \\mid b]$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Simply glue the right-hand target column $b$ onto the right side of $A$ so you can apply row operations to both sides of the equations together without dropping anything.',
-        tinyExample: 'For $x+2y=3, 2x+4y=6$, the augmented matrix is $\\begin{bmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\end{bmatrix}$.',
+        whyItExists:
+          'Keeps coefficients and target values synchronized during elimination and reveals contradictions instantly as an impossible row $[0\\;\\cdots\\;0 \\mid c]$ ($c \\neq 0$).',
+        howItWorks: [
+          '**Dimension:** If $A$ is $m \\times n$ and $b$ is $m \\times 1$, then $[A \\mid b]$ is $m \\times (n + 1)$.',
+          '**Rank Jump Detector:** Appending $b$ can raise the rank by at most $1$; if $\\text{rank}([A \\mid b]) = \\text{rank}(A) + 1$, the system is inconsistent.',
+        ],
+        tinyExample:
+          'For $x+2y=3$ and $2x+4y=6$, the augmented matrix is $\\begin{bmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\end{bmatrix}$, which reduces to rank $1$ on both sides (consistent).',
+        howItConnects:
+          'Used directly inside Rouché–Capelli and every Gaussian elimination row reduction.',
+        prerequisiteTerms: ['Consistent vs. Inconsistent System'],
       },
       {
         term: 'Rouché–Capelli Theorem',
         symbol: '$\\text{rank}(A) = \\text{rank}([A \\mid b])$',
+        category: 'Linear Algebra',
         plainEnglish:
           'In plain words, $Ax = b$ has a solution if and only if appending $b$ adds zero new independent directions to $A$; once consistent, you get $1$ unique solution if $\\text{rank}(A) = n$, or $\\infty$ solutions if $\\text{rank}(A) < n$.',
-        tinyExample: 'If $\\text{rank}(A) = 2$ and $\\text{rank}([A\\mid b]) = 3$, there are $0$ solutions immediately.',
+        whyItExists:
+          'Gives a single universal decision table that classifies ANY $m \\times n$ linear system into $0$, $1$, or $\\infty$ solutions purely by comparing two ranks and the column count $n$.',
+        howItWorks: [
+          '**$0$ Solutions (Inconsistent):** $\\text{rank}(A) < \\text{rank}([A \\mid b])$.',
+          '**$1$ Unique Solution:** $\\text{rank}(A) = \\text{rank}([A \\mid b]) = n$ (full column rank, zero free variables).',
+          '**$\\infty$ Solutions:** $\\text{rank}(A) = \\text{rank}([A \\mid b]) < n$ (at least $n - r \\ge 1$ free variables).',
+        ],
+        tinyExample:
+          'If $\\text{rank}(A) = 2$ and $\\text{rank}([A\\mid b]) = 3$, there are $0$ solutions immediately—no back-substitution needed.',
+        howItConnects:
+          'Directly cracks **GATE DA 2024 Q.48** (proving $1$ solution for $Mx=p$ and $\\infty$ solutions for $Mx=q$ can NEVER co-occur for the same $M$).',
+        prerequisiteTerms: ['Consistent vs. Inconsistent System', 'Augmented Matrix'],
       },
       {
         term: 'Particular + Homogeneous Solution',
         symbol: '$x = x_p + x_h$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Every solution to $Ax = b$ equals one single anchor solution $x_p$ plus any vector $x_h$ from the null space $N(A)$ — which is why having even one non-zero vector in $N(A)$ turns a single solution into infinitely many.',
-        tinyExample: 'For $x_1 + 2x_2 = 3$, all solutions have the form $[3, 0]^T + t[-2, 1]^T$.',
+        whyItExists:
+          'Explains geometrically why the solution set of $Ax = b$ is always a shifted copy (affine space) of the null space $N(A)$, and why solution multiplicity depends ONLY on $A$ once consistent.',
+        howItWorks: [
+          '**Verification:** If $Ax_p = b$ and $Ax_h = \\mathbf{0}$, then $A(x_p + x_h) = b + \\mathbf{0} = b$ automatically!',
+          '**Difference Rule:** Subtracting ANY two solutions $x_1 - x_2$ always lands inside the null space $N(A)$ (since $A(x_1 - x_2) = b - b = \\mathbf{0}$).',
+        ],
+        tinyExample:
+          'For $x_1 + 2x_2 = 3$, one anchor is $x_p = [3, 0]^T$ and $N(A) = \\text{span}([-2, 1]^T)$, so every solution has the form $[3, 0]^T + t[-2, 1]^T$.',
+        howItConnects:
+          'Proves the fixed-matrix mutual-exclusion law in **GATE DA 2024 Q.48** and describes infinite-solution parameter families.',
+        prerequisiteTerms: ['Consistent vs. Inconsistent System', 'Rouché–Capelli Theorem'],
       },
       {
         term: 'Pivot & Row Echelon Form (REF)',
         symbol: '$U$',
+        category: 'Linear Algebra',
         plainEnglish:
           'A pivot is the first non-zero entry in a row after elimination, and Row Echelon Form is the clean staircase shape where every entry below each pivot has been zeroed out.',
-        tinyExample: 'In $\\begin{bmatrix} 2 & 4 \\\\ 0 & 3 \\end{bmatrix}$, the pivots are $2$ and $3$, telling you $\\text{rank} = 2$.',
+        whyItExists:
+          'Reading rank, free variables, or consistency off a dense matrix is hard; reducing to REF exposes all of them visually in one glance.',
+        howItWorks: [
+          '**Staircase Rule:** Each non-zero row’s pivot sits strictly to the right of the pivot in the row above it, and any all-zero rows sit at the very bottom.',
+          '**Instant Readouts:** Number of pivots $= \\text{rank}(A)$; columns without pivots $=$ free variables ($\\text{nullity}(A)$).',
+        ],
+        tinyExample:
+          'In $\\begin{bmatrix} 2 & 4 & 1 \\\\ 0 & 3 & 5 \\end{bmatrix}$, the pivots are $2$ and $3$, telling you $\\text{rank} = 2$ and column $3$ is a free variable.',
+        howItConnects:
+          'Target shape of Gaussian Elimination and forms the $U$ factor in $LU$ decomposition.',
+        prerequisiteTerms: ['Augmented Matrix'],
       },
       {
         term: 'Gaussian Elimination',
         symbol: '$O(n^3)$',
+        category: 'Linear Algebra',
         plainEnglish:
           'This is the systematic row-reduction recipe that clears entries column by column below each pivot to turn a dense $n \\times n$ system into an easy upper-triangular staircase in $\\Theta(n^3)$ steps.',
-        tinyExample: 'Subtracting $3 \\times \\text{Row } 1$ from $\\text{Row } 2$ clears entry $(2,1)$ in one step.',
+        whyItExists:
+          'Cramer’s rule takes $O(n!)$ work (impossible even for $n = 20$); Gaussian elimination solves dense $n \\times n$ linear systems reliably in $\\approx \\frac{2}{3}n^3$ floating-point operations.',
+        howItWorks: [
+          '**3 Legal Elementary Row Ops:** Swap two rows, multiply a row by a non-zero constant, or add a multiple of one row to another—NONE of these ever change the solution set!',
+          '**Cost Breakdown:** Forward elimination costs $\\Theta(n^3)$ ($\\approx \\frac{1}{3}n^3$ multiplications + $\\frac{1}{3}n^3$ subtractions), whereas solving the resulting triangular system costs only $O(n^2)$.',
+        ],
+        tinyExample:
+          'For $\\begin{bmatrix} 2 & 4 \\\\ 6 & 15 \\end{bmatrix}$, subtracting $3 \\times \\text{Row } 1$ from $\\text{Row } 2$ clears entry $(2,1)$ to produce upper-triangular $\\begin{bmatrix} 2 & 4 \\\\ 0 & 3 \\end{bmatrix}$.',
+        howItConnects:
+          'Directly tested for time complexity vs. triangular solves in **GATE DA 2025 Q.12** and builds $LU$ factorization.',
+        prerequisiteTerms: ['Pivot & Row Echelon Form (REF)', 'Asymptotic Complexity (Big-O, Ω, Θ)'],
       },
       {
         term: 'Back-Substitution',
         symbol: '$Ux = y,\\; O(n^2)$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Once a matrix $U$ is already upper triangular, you solve from the bottom variable $x_n$ upward to $x_1$ by plugging already-found values into each row, costing only $\\frac{n(n-1)}{2}$ multiplications and subtractions ($O(n^2)$).',
-        tinyExample: 'From $3x_2 = 6$ and $2x_1 + 4x_2 = 10$, we get $x_2 = 2$ and then $x_1 = 1$.',
+        whyItExists:
+          'When you need to solve $Ax = b_1, b_2, \\dots, b_{100}$ for many right-hand sides, factoring $A = LU$ once lets each new $b_k$ finish in blazing $O(n^2)$ forward/back-substitution instead of repeating $O(n^3)$ elimination!',
+        howItWorks: [
+          '**Bottom-Up Loop:** Row $n$ has $1$ unknown ($x_n$), row $n-1$ plugs in $x_n$ ($1$ mult), ..., row $1$ plugs in $n-1$ unknowns.',
+          '**Exact Operation Count:** $1 + 2 + \\dots + (n-1) = \\frac{n(n-1)}{2}$ multiplications/subtractions plus $n$ divisions $= \\Theta(n^2)$.',
+          '**Twin Operation:** Lower-triangular $Ly = b$ solves top-down in the exact same $O(n^2)$ time (**forward substitution**).',
+        ],
+        tinyExample:
+          'From $3x_2 = 6$ and $2x_1 + 4x_2 = 10$, row 2 gives $x_2 = 2$, and plugging into row 1 gives $2x_1 + 8 = 10 \\implies x_1 = 1$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2025 Q.12** ($O(n^2)$ triangular solve complexity) and used in both $LU$ and $QR$ solvers.',
+        prerequisiteTerms: ['Gaussian Elimination', 'Asymptotic Complexity (Big-O, Ω, Θ)'],
       },
       {
         term: 'LU Decomposition',
         symbol: '$A = LU,\\; PA = LU$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Think of $LU$ as saving your Gaussian elimination work inside two triangular matrices: $L$ stores the row multipliers (with $1$s on the diagonal) and $U$ is the upper-triangular result; with row swaps $P$, $PA = LU$ always exists.',
-        tinyExample: '$\\begin{bmatrix} 2 & 4 \\\\ 6 & 15 \\end{bmatrix} = \\begin{bmatrix} 1 & 0 \\\\ 3 & 1 \\end{bmatrix}\\begin{bmatrix} 2 & 4 \\\\ 0 & 3 \\end{bmatrix}$.',
+        whyItExists:
+          'Recording elimination inside $A = LU$ lets you solve $Ax = b$ for hundreds of different right-hand sides $b$ in $O(n^2)$ each (first $Ly = b$, then $Ux = y$) and read $\\det(A) = \\prod U_{ii}$ instantly.',
+        howItWorks: [
+          '**Multiplier Placement:** When eliminating entry $(i, j)$ via $R_i \\leftarrow R_i - \\ell_{ij} R_j$, store $+\\ell_{ij}$ directly in position $(i, j)$ of $L$ (with $1$s along $L$’s diagonal).',
+          '**Two-Stage Solve:** $Ax = b \\iff LUx = b \\implies$ solve $Ly = b$ (forward, $O(n^2)$), then $Ux = y$ (backward, $O(n^2)$).',
+          '**When Row Swaps Are Needed:** $A = LU$ without row swaps fails whenever a zero pivot appears mid-way; allowing permutation matrix $P$ makes $PA = LU$ work for every square matrix.',
+        ],
+        tinyExample:
+          '$\\begin{bmatrix} 2 & 4 \\\\ 6 & 15 \\end{bmatrix} = \\begin{bmatrix} 1 & 0 \\\\ 3 & 1 \\end{bmatrix}\\begin{bmatrix} 2 & 4 \\\\ 0 & 3 \\end{bmatrix}$ (multiplier $\\ell_{21} = 6/2 = 3$, and $\\det = 2 \\times 3 = 6$).',
+        howItConnects:
+          'Core numerical linear algebra syllabus topic linking Gaussian Elimination ($O(n^3)$) to fast $O(n^2)$ triangular solves (**GATE DA 2025 Q.12**).',
+        prerequisiteTerms: ['Gaussian Elimination', 'Back-Substitution'],
       },
       {
         term: 'Leading Principal Minor',
         symbol: '$\\Delta_k = \\det(A_{1:k,\\,1:k})$',
+        category: 'Linear Algebra',
         plainEnglish:
           'This is the determinant of the top-left $k \\times k$ corner of a square matrix; an invertible matrix admits $A = LU$ without row swaps if and only if every $\\Delta_1, \\dots, \\Delta_{n-1}$ is non-zero.',
-        tinyExample: 'For $\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$, $\\Delta_1 = 0$, so a row swap $P$ is mandatory.',
+        whyItExists:
+          'Lets you test in seconds whether $A = LU$ exists without row swaps (and later in Module 7, whether a symmetric matrix is Positive Definite via Sylvester’s Criterion!).',
+        howItWorks: [
+          '**Corner Nesting:** $\\Delta_1 = A_{11}$, $\\Delta_2 = \\det(A_{1:2,1:2})$, ..., $\\Delta_n = \\det(A)$.',
+          '**Link to Pivots:** Without row swaps, the $k$-th pivot equals $u_{kk} = \\Delta_k / \\Delta_{k-1}$—so hitting $\\Delta_k = 0$ means a zero pivot forces a row swap $P$!',
+        ],
+        tinyExample:
+          'For $\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$, $\\Delta_1 = 0$, so no swap-free $LU$ exists—a row swap $P$ is mandatory.',
+        howItConnects:
+          'Governs swap-free $LU$ existence here and returns as Sylvester’s Criterion ($\\Delta_k > 0$) for Positive Definite matrices in Module 7 Ch.3.',
+        prerequisiteTerms: ['LU Decomposition'],
       },
       {
         term: 'Sylvester’s Rank Inequality',
         symbol: '$\\text{rank}(A) + \\text{rank}(B) - n \\le \\text{rank}(AB)$',
+        category: 'Linear Algebra',
         plainEnglish:
           'While multiplying matrices can never raise rank ($\\text{rank}(AB) \\le \\min(\\text{rank } A, \\text{rank } B)$), Sylvester gives you a floor on how low the rank of a product can possibly drop.',
-        tinyExample: 'If $A \\in \\mathbb{R}^{7\\times 7}$ has $A^2 = 0$, then $2\\,\\text{rank}(A) - 7 \\le 0 \\implies \\text{rank}(A) \\le 3$.',
+        whyItExists:
+          'GATE DA loves abstract matrix-product and matrix-power rank puzzles (like $A^2 = 0$ or $A^3 = A$) where no matrix entries are given; combining the upper and lower rank bounds squeezes the exact answer.',
+        howItWorks: [
+          '**Upper Bound:** $\\text{rank}(AB) \\le \\min(\\text{rank}(A), \\text{rank}(B))$—multiplying can only preserve or lose independent directions.',
+          '**Lower Bound (Sylvester):** For $A \\in \\mathbb{R}^{m\\times n}$ and $B \\in \\mathbb{R}^{n\\times p}$, $\\text{rank}(AB) \\ge \\text{rank}(A) + \\text{rank}(B) - n$ (where $n$ is the inner shared dimension!).',
+          '**Power-Squeeze Trick:** If $A^3 = A$, then $\\text{rank}(A) = \\text{rank}(A^3) \\le \\text{rank}(A^2) \\le \\text{rank}(A)$, forcing $\\text{rank}(A^2) = \\text{rank}(A)$!',
+        ],
+        tinyExample:
+          'If $A \\in \\mathbb{R}^{7\\times 7}$ satisfies $A^2 = 0$, Sylvester gives $2\\,\\text{rank}(A) - 7 \\le \\text{rank}(A^2) = 0 \\implies \\text{rank}(A) \\le 3$.',
+        howItConnects:
+          'Directly powers abstract rank-squeeze PYQs like **GATE DA 2025 Q.37** ($A^3 = A$).',
+        prerequisiteTerms: ['Matrix as a Linear Transformation'],
       },
       {
         term: 'Nilpotent Matrix',
         symbol: '$A^k = 0$',
+        category: 'Linear Algebra',
         plainEnglish:
           'A non-zero square matrix is nilpotent when multiplying it by itself enough times eventually wipes everything out to the zero matrix — a classic counterexample showing $A^2 = 0$ does not force $A = 0$.',
-        tinyExample: '$A = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} \\neq 0$ satisfies $A^2 = 0$.',
+        whyItExists:
+          'In scalar algebra $a^2 = 0 \\implies a = 0$, so beginners falsely assume the same for matrices; keeping one $2\\times 2$ nilpotent counterexample in your pocket crushes false GATE MSQ statements in seconds.',
+        howItWorks: [
+          '**Strictly Upper-Triangular Template:** Any strictly upper-triangular $n \\times n$ matrix ($0$s on and below the diagonal) satisfies $A^n = 0$.',
+          '**Rank Cap:** If $A^2 = 0$ for $A \\in \\mathbb{R}^{n\\times n}$, Sylvester’s inequality forces $\\text{rank}(A) \\le \\lfloor n/2 \\rfloor$.',
+        ],
+        tinyExample:
+          '$A = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} \\neq 0$ has $\\text{rank}(A) = 1$ yet $A^2 = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix} = 0$.',
+        howItConnects:
+          'Go-to GATE MSQ disprover in rank inequalities (Ch.3) and returns in Module 7 Ch.2 as the canonical non-diagonalizable matrix.',
+        prerequisiteTerms: ['Sylvester’s Rank Inequality', 'Matrix as a Linear Transformation'],
       },
     ],
     generatorId: 'rank-nullity-gen',

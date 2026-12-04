@@ -36,78 +36,192 @@ export const MODULE_3_CHAPTERS: ChapterData[] = [
       {
         term: 'Random Variable (RV)',
         symbol: '$X: \\Omega \\to \\mathbb{R}$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'A rule that translates every messy experimental outcome (like `HTH`) into a clean real number (like `2` heads) so we can compute averages, spreads, and curves.',
+          'A rule that translates every messy experimental outcome (like `HTH`) into a clean **real number** (like `2` heads) so we can compute averages, spreads, and curves.',
+        whyItExists:
+          'You cannot average `"Head, Tail"` or differentiate `"Pass, Fail"`. Converting random outcomes into numbers unlocks all of algebra, Calculus, and Statistics.',
+        howItWorks: [
+          '**Capital vs. Lowercase:** Capital $X$ denotes the random rule itself; lowercase $x$ denotes one specific numerical value it might take.',
+          '**Discrete vs. Continuous:** Discrete RVs take countable values (like $\\{0, 1, 2, \\dots\\}$); continuous RVs take values across intervals of $\\mathbb{R}$.',
+        ],
         tinyExample: 'In two coin tosses, letting $X$ count Heads maps $TT \\mapsto 0$, $TH, HT \\mapsto 1$, and $HH \\mapsto 2$.',
+        howItConnects:
+          'Gateway concept for all of Module 3–5 distributions, expectations, sampling statistics, and ML loss expectations.',
+        prerequisiteTerms: ['Random Variable', 'Probability Distribution'],
       },
       {
         term: 'Probability Mass Function (PMF)',
         symbol: '$p_X(x) = P(X = x)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'For a discrete random variable, the PMF tells you how much probability weight sits directly on each allowed value $x$. All weights are non-negative and must add up to $1$.',
+          'For a discrete random variable, the **PMF** tells you how much probability weight sits directly on each allowed value $x$. All weights are non-negative and must add up to $1$.',
+        whyItExists:
+          'Summarizes a discrete random variable completely in one table or formula so you can compute any event probability, mean, or variance immediately.',
+        howItWorks: [
+          '**Two Validity Checks:** $p_X(x) \\ge 0$ for every $x$, AND $\\sum_x p_X(x) = 1$ (use this immediately to solve for any unknown normalizing constant $c$!).',
+          '**Event Probability:** To find $P(a \\le X \\le b)$, simply add $p_X(x)$ over every allowed integer $x$ in $[a, b]$.',
+        ],
         tinyExample: 'For Heads in $2$ fair flips: $p_X(0)=0.25,\\; p_X(1)=0.50,\\; p_X(2)=0.25$ (sum $= 1$).',
+        howItConnects:
+          'Directly tested in GATE DA PMF normalization, discrete expectation, and Binomial/Poisson/Geometric problems.',
+        prerequisiteTerms: ['Random Variable (RV)', 'PMF (Probability Mass Function)', 'Summation Notation (Sigma)'],
       },
       {
         term: 'Cumulative Distribution Function (CDF)',
         symbol: '$F_X(x) = P(X \\le x)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'A running cumulative total of all probability mass at or below $x$. For discrete RVs, its graph looks like a right-continuous staircase that climbs from $0$ to $1$.',
+          'A **running cumulative total** of all probability mass at or below $x$. For discrete RVs, its graph looks like a right-continuous staircase that climbs from $0$ to $1$.',
+        whyItExists:
+          'Turns range probabilities $P(a < X \\le b)$ into a single subtraction $F_X(b) - F_X(a)$ and works identically for discrete, continuous, and mixed random variables.',
+        howItWorks: [
+          '**Four Universal Properties:** Non-decreasing, $\\lim_{x\\to -\\infty} F_X(x) = 0$, $\\lim_{x\\to +\\infty} F_X(x) = 1$, and **right-continuous** everywhere.',
+          '**Inclusive Subtlety for Discrete RVs:** $P(a < X \\le b) = F_X(b) - F_X(a)$, whereas $P(a \\le X \\le b) = F_X(b) - F_X(a^-)$!',
+        ],
         tinyExample: 'If $p_X(0)=0.25$ and $p_X(1)=0.50$, then $F_X(1) = P(X \\le 1) = 0.75$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2026 Q.54** (discrete CDF jumps) and Ch.2 continuous CDFs.',
+        prerequisiteTerms: ['Probability Mass Function (PMF)', 'CDF (Cumulative Distribution Function)'],
       },
       {
         term: 'Jump Discontinuity (Discrete Mass)',
         symbol: '$P(X = a) = F_X(a) - F_X(a^-)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'The vertical step height of a discrete CDF right at $x = a$. Whenever you see a jump on a CDF graph, that vertical gap is literally the point probability $P(X = a)$.',
+          'The vertical step height of a discrete CDF right at $x = a$. Whenever you see a jump on a CDF graph, that vertical gap is literally the **point probability** $P(X = a)$.',
+        whyItExists:
+          'Lets you read exact point probabilities straight off a piecewise CDF formula or graph without ever rebuilding the PMF from scratch.',
+        howItWorks: [
+          '**Symbol Decoding:** $F_X(a^-)$ means $\\lim_{x\\to a^-} F_X(x)$ (the height just *before* reaching $a$), while $F_X(a)$ already includes $x = a$.',
+          '**Zero Jump $\\iff$ Zero Point Mass:** If $F_X$ is continuous at $a$, then $F_X(a) = F_X(a^-)$, forcing $P(X = a) = 0$.',
+        ],
         tinyExample: 'If $F_X$ steps from $0.3$ just before $x=3$ up to $0.8$ at $x=3$, then $P(X=3) = 0.5$.',
+        howItConnects:
+          'Directly solves **GATE DA 2026 Q.54** and mixed discrete-continuous CDF questions.',
+        prerequisiteTerms: ['Cumulative Distribution Function (CDF)'],
       },
       {
         term: 'Expectation (Mean)',
         symbol: '$E[X] = \\sum_x x\\,p_X(x)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'The long-run average or balance point (center of mass) of a random variable—imagine placing weights $p_X(x)$ along a ruler and finding where it balances on your finger.',
+          'The **long-run average** or balance point (center of mass) of a random variable — imagine placing weights $p_X(x)$ along a ruler and finding where it balances on your finger.',
+        whyItExists:
+          'Compresses an entire probability table into a single typical center value — and obeys linearity ($E[aX + bY] = aE[X] + bE[Y]$) even when variables are dependent!',
+        howItWorks: [
+          '**LOTUS (Function of $X$):** For any function $g(X)$, $E[g(X)] = \\sum_x g(x)\\,p_X(x)$ — no need to find the distribution of $g(X)$ first!',
+          '**Linearity Superpower:** $E[aX + bY + c] = aE[X] + bE[Y] + c$ ALWAYS holds, whether $X$ and $Y$ are independent or NOT!',
+        ],
         tinyExample: 'For a fair $6$-sided die, $E[X] = \\frac{1+2+3+4+5+6}{6} = 3.5$.',
+        howItConnects:
+          'Workhorse behind indicator-variable counting, Variance, Covariance, MLE/unbiased estimators, and Expected Loss in ML.',
+        prerequisiteTerms: [
+          'Probability Mass Function (PMF)',
+          'Mean (Expected Value), Variance & Standard Deviation',
+          'Summation Notation (Sigma)',
+        ],
       },
       {
         term: 'Variance & Standard Deviation',
         symbol: '$\\text{Var}(X) = E[X^2] - (E[X])^2$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'Variance measures the average squared distance from the mean, telling you how spread out outcomes are; standard deviation $\\sigma = \\sqrt{\\text{Var}(X)}$ brings that spread back to the original units.',
+          '**Variance** measures the average squared distance from the mean, telling you how spread out outcomes are; **standard deviation** $\\sigma = \\sqrt{\\text{Var}(X)}$ brings that spread back to the original units.',
+        whyItExists:
+          'Two distributions can share the exact same mean yet have wildly different risk or noise. Variance quantifies spread algebraically and powers Chebyshev’s bound, Z-scores, and PCA.',
+        howItWorks: [
+          '**Computational Shortcut:** $\\text{Var}(X) = E[(X - \\mu)^2] = E[X^2] - (E[X])^2 \\ge 0$ (which also proves $E[X^2] \\ge (E[X])^2$ always!).',
+          '**Affine Scaling Trap:** $\\text{Var}(aX + b) = a^2\\text{Var}(X)$ — shifting by $+b$ changes variance by $0$, while scaling by $a$ multiplies variance by **$a^2$**!',
+        ],
         tinyExample: 'For $X \\in \\{-1, +1\\}$ equally likely, $E[X]=0$ and $\\text{Var}(X) = 1 - 0 = 1$.',
+        howItConnects:
+          'Essential for every GATE DA distribution, **GATE DA 2025** sample-variance / CLT questions, and PCA variance maximization.',
+        prerequisiteTerms: ['Expectation (Mean)', 'Mean (Expected Value), Variance & Standard Deviation'],
       },
       {
         term: 'Bernoulli Distribution',
         symbol: '$\\text{Bernoulli}(p)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'The simplest building block in probability: a single yes/no trial that returns $1$ with probability $p$ and $0$ with probability $1-p$.',
+          'The simplest building block in probability: a single **yes/no trial** that returns $1$ (success) with probability $p$ and $0$ (failure) with probability $1-p$.',
+        whyItExists:
+          'Acts as the atomic "indicator brick" $I_A$: adding $n$ independent bricks builds Binomial($n, p$), and adding dependent indicator bricks makes hard expectations trivial via Linearity of Expectation!',
+        howItWorks: [
+          '**PMF:** $P(X=1) = p$, $P(X=0) = 1 - p$ (compactly $p^x(1-p)^{1-x}$ for $x \\in \\{0, 1\\}$).',
+          '**Mean & Variance:** $E[X] = p$ and $\\text{Var}(X) = p(1 - p)$ (peaking at $0.25$ when $p = 0.5$!).',
+        ],
         tinyExample: 'Rolling a $6$ on one fair die is $\\text{Bernoulli}(1/6)$ with mean $1/6$ and variance $5/36$.',
+        howItConnects:
+          'Builds Binomial & Geometric distributions and defines the binary cross-entropy likelihood in Logistic Regression.',
+        prerequisiteTerms: ['Probability Mass Function (PMF)', 'Expectation (Mean)', 'Variance & Standard Deviation'],
       },
       {
         term: 'Binomial Distribution',
         symbol: '$\\text{Bin}(n, p)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'Counts total successes across $n$ independent $\\text{Bernoulli}(p)$ trials (or draws with replacement). Think of it as adding $n$ identical independent coin flips together!',
+          'Counts total successes across $n$ **independent $\\text{Bernoulli}(p)$ trials** (or draws with replacement). Think of it as adding $n$ identical independent coin flips together!',
+        whyItExists:
+          'Whenever you repeat an experiment $n$ independent times with fixed success probability $p$, you never have to draw a giant $2^n$-branch tree — the Binomial PMF counts all $\\binom{n}{k}$ winning paths at once.',
+        howItWorks: [
+          '**PMF:** $P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k}$ for $k = 0, 1, \\dots, n$.',
+          '**Mean & Variance:** Adding $n$ independent $\\text{Bernoulli}(p)$ variables gives $E[X] = np$ and $\\text{Var}(X) = np(1 - p)$ instantly!',
+        ],
         tinyExample: '$100$ independent draws with $p = 2/3$ gives $E[X] = np = 66.67$ and $\\text{Var}(X) = np(1-p) \\approx 22.22$.',
+        howItConnects:
+          'Directly tested in GATE DA discrete count PYQs and converges to Poisson($np$) for small $p$ and Normal via CLT for large $n$.',
+        prerequisiteTerms: ['Bernoulli Distribution', 'Independent & Identically Distributed (i.i.d.)'],
       },
       {
         term: 'Poisson Distribution',
         symbol: '$\\text{Poisson}(\\lambda)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'Models how many rare, independent events occur inside a fixed window of time or space at average rate $\\lambda$. Its famous fingerprint is that its mean and variance are identical: both equal $\\lambda$.',
+          'Models how many **rare, independent events** occur inside a fixed window of time or space at average rate $\\lambda$. Its famous fingerprint is that its mean and variance are identical: both equal $\\lambda$.',
+        whyItExists:
+          'When $n$ is huge and $p$ is tiny (like website hits per minute or server crashes per day), $\\text{Bin}(n, p)$ becomes cumbersome to compute; $\\text{Poisson}(\\lambda = np)$ replaces it with one crisp formula.',
+        howItWorks: [
+          '**PMF:** $P(X = k) = \\frac{e^{-\\lambda} \\lambda^k}{k!}$ for $k = 0, 1, 2, \\dots$ (sums to $1$ via $e^\\lambda = \\sum \\lambda^k/k!$!).',
+          '**Moments & Additivity:** $E[X] = \\text{Var}(X) = \\lambda$, and adding independent $\\text{Poisson}(\\lambda_1) + \\text{Poisson}(\\lambda_2)$ stays $\\text{Poisson}(\\lambda_1 + \\lambda_2)$!',
+        ],
         tinyExample: 'At rate $\\lambda = 2$ crashes/hour, $P(K=0) = e^{-2} \\approx 0.135$ and $E[K] = \\text{Var}(K) = 2$.',
+        howItConnects:
+          'Powers **GATE DA 2026 Q.45** (Poisson CLT limit in Calculus), discrete arrival PYQs, and connects directly to Exponential inter-arrival times in Ch.2.',
+        prerequisiteTerms: ['Euler’s Number & Exponential Function', 'Factorial'],
       },
       {
         term: 'Geometric Distribution',
         symbol: '$\\text{Geom}(p)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'Counts how many independent $\\text{Bernoulli}(p)$ trials you wait until the very first success (or, in the $0$-based convention, how many failures happen before it). Always check whether support starts at $1$ or $0$!',
+          'Counts how many independent $\\text{Bernoulli}(p)$ trials you wait until the **very first success** (or, in the $0$-based convention, how many failures happen before it). Always check whether support starts at $1$ or $0$!',
+        whyItExists:
+          'Models retry loops, coupon-collector waiting stages, and discrete memoryless waiting times until an event finally triggers.',
+        howItWorks: [
+          '**1-Based Convention ($k = 1, 2, \\dots$ total trials):** $P(X = k) = (1 - p)^{k-1} p$, with $E[X] = \\frac{1}{p}$ and $\\text{Var}(X) = \\frac{1 - p}{p^2}$.',
+          '**Discrete Memorylessness:** $P(X > s + t \\mid X > s) = P(X > t) = (1 - p)^t$ — failing $s$ times in a row gives zero head start on the next attempt!',
+        ],
         tinyExample: 'With success chance $p = 0.25$ per try, the average wait until the first hit is $E[X] = 1/0.25 = 4$ tries.',
+        howItConnects:
+          'Directly links to Module 1 infinite geometric sums and serves as the discrete twin of the Exponential distribution in Ch.2.',
+        prerequisiteTerms: ['Bernoulli Distribution', 'Expectation (Mean)'],
       },
       {
         term: 'First-Step (Markov) Recurrence',
+        category: 'Probability & Stats',
         plainEnglish:
-          'A clever shortcut for streak waiting times: instead of summing an infinite series, ask what happens on just the very next step and write a tiny linear system for the remaining expected steps from each streak state.',
+          'A clever shortcut for **streak waiting times**: instead of summing an infinite series, ask what happens on just the **very next step** and write a tiny linear system for the remaining expected steps from each streak state.',
+        whyItExists:
+          'Finding the expected number of flips until `"HH"` or `"HTH"` via direct probability trees is an infinite nightmare. Conditioning on the first step produces 2–3 linear equations you solve in 30 seconds.',
+        howItWorks: [
+          '**Define Progress States:** Let $E_k$ be the expected *additional* steps needed when you already hold $k$ consecutive matching steps of your target pattern.',
+          '**One-Step Equation:** $E_k = 1 + p \\cdot E_{\\text{advance}} + (1 - p) \\cdot E_{\\text{reset}}$ (remember the `$1 +$` for the step you just spent!).',
+        ],
         tinyExample: 'Waiting for $2$ consecutive even die rolls ($p=1/2$) solves in $2$ lines to $E_0 = \\frac{1}{p} + \\frac{1}{p^2} = 6$.',
+        howItConnects:
+          'Directly solves GATE DA expected-streak NAT questions (like waiting for consecutive heads or even rolls) in under a minute.',
+        prerequisiteTerms: ['Expectation (Mean)', 'Geometric Distribution'],
       },
     ],
     generatorId: 'exp-memoryless-gen',
@@ -577,71 +691,171 @@ export const MODULE_3_CHAPTERS: ChapterData[] = [
       {
         term: 'Probability Density Function (PDF)',
         symbol: '$f_X(x)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'Probability per unit length—just like mass density (kg per meter) along a rod. A PDF is never negative and its total area equals $1$, yet its height $f_X(x)$ can easily exceed $1$ on a narrow interval!',
+          'Probability **per unit length** — just like mass density (kg per meter) along a rod. A PDF is never negative and its total area equals $1$, yet its height $f_X(x)$ can easily exceed $1$ on a narrow interval!',
+        whyItExists:
+          'A continuous interval contains uncountably many real numbers, so assigning positive point probabilities would blow up to $\\infty$. Density solves this by storing probability as **area** under a curve.',
+        howItWorks: [
+          '**Two Validity Rules:** $f_X(x) \\ge 0$ everywhere AND $\\int_{-\\infty}^{\\infty} f_X(x)\\,dx = 1$ (NO upper cap of $1$ on $f_X(x)$ itself!).',
+          '**Interval Probability = Area:** $P(a \\le X \\le b) = \\int_a^b f_X(x)\\,dx$.',
+        ],
         tinyExample: 'For $X \\sim U(0, 0.5)$, width is $0.5$ so the constant density height must be $f_X(x) = 2 > 1$.',
+        howItConnects:
+          'Directly beats the #1 continuous-RV MSQ trap (**GATE DA 2025 Q.19 & Q.39**) and underpins Uniform, Exponential, and Normal models.',
+        prerequisiteTerms: ['Random Variable', 'PDF (Probability Density Function)'],
       },
       {
         term: 'Continuous CDF',
         symbol: '$F_X(x) = \\int_{-\\infty}^x f_X(t)\\,dt$',
+        category: 'Probability & Stats',
         plainEnglish:
           'The smooth, jump-free area accumulated under the PDF curve from $-\\infty$ up to $x$. Differentiating $F_X(x)$ recovers the density $f_X(x)$ right back.',
+        whyItExists:
+          'Once you integrate $f_X$ once to get $F_X$, every future interval probability $P(a \\le X \\le b)$, median, or quantile reduces to quick arithmetic with zero extra integration.',
+        howItWorks: [
+          '**Fundamental Theorem Bridge:** $f_X(x) = \\frac{d}{dx} F_X(x)$ wherever $F_X$ is differentiable, and $P(a \\le X \\le b) = F_X(b) - F_X(a)$.',
+          '**Zero Jumps Everywhere:** Unlike discrete staircases, a continuous RV’s CDF never jumps vertically because every point has $0$ mass.',
+        ],
         tinyExample: 'For $U(0, 0.5)$, $F_X(x) = 2x$ on $[0, 0.5]$, and $F_X\'(x) = 2 = f_X(x)$.',
+        howItConnects:
+          'Links Module 1 derivatives/integrals directly to continuous probability, medians, and event-inversion PYQs.',
+        prerequisiteTerms: ['Probability Density Function (PDF)', 'CDF (Cumulative Distribution Function)'],
       },
       {
         term: 'Zero Point-Mass Property',
         symbol: '$P(X = c) = 0$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'For any continuous RV, a single exact real number has zero width and therefore zero area. That means $<$ and $\\le$ give the exact same probability every time.',
+          'For any continuous RV, a single exact real number has **zero width** and therefore zero area. That means `$<$` and `$\\le$` give the exact same probability every time.',
+        whyItExists:
+          'Prevents wasted time worrying about strict vs. inclusive inequalities on continuous intervals — and clarifies why $P(X = c) = 0$ does NOT mean $X = c$ is impossible!',
+        howItWorks: [
+          '**Zero-Width Integral:** $P(X = c) = \\int_c^c f_X(x)\\,dx = 0$ for every individual point $c \\in \\mathbb{R}$.',
+          '**Endpoint Freedom:** $P(a < X < b) = P(a \\le X < b) = P(a < X \\le b) = P(a \\le X \\le b) = F_X(b) - F_X(a)$.',
+        ],
         tinyExample: 'For continuous $X$, $P(1 < X < 3) = P(1 \\le X \\le 3) = F_X(3) - F_X(1)$.',
+        howItConnects:
+          'Frequently tested in GATE DA conceptual MSQs contrasting discrete vs. continuous RVs (**GATE DA 2025 Q.19**).',
+        prerequisiteTerms: ['Probability Density Function (PDF)', 'Continuous CDF'],
       },
       {
         term: 'Support',
+        category: 'Probability & Stats',
         plainEnglish:
-          'The region of real numbers where the density $f_X(x)$ is strictly positive (where the random variable can actually land). Always check the support limits before you integrate!',
+          'The region of real numbers where the density $f_X(x)$ is **strictly positive** (where the random variable can actually land). Always check the support limits before you integrate!',
+        whyItExists:
+          'Integrating over the wrong limits (like $-\\infty$ to $\\infty$ instead of $[0, \\infty)$ for Exponential, or forgetting a triangular boundary in 2D) is one of the easiest ways to lose marks on easy NATs.',
+        howItWorks: [
+          '**Zero Outside Support:** Outside the support, $f_X(x) = 0$ — so $F_X(x) = 0$ to the left of the support and $F_X(x) = 1$ to the right of it.',
+          '**Boundary Check:** Every normalization $\\int_{\\text{support}} f_X(x)\\,dx = 1$ and expectation $\\int_{\\text{support}} x f_X(x)\\,dx$ integrates ONLY over the support.',
+        ],
         tinyExample: 'The support of $\\text{Exp}(\\lambda)$ is $[0, \\infty)$, while the support of $U(a, b)$ is $[a, b]$.',
+        howItConnects:
+          'Critical first step in every PDF normalization, median, and Ch.3 2D joint-support independence test.',
+        prerequisiteTerms: ['Probability Density Function (PDF)'],
       },
       {
         term: 'Median & Quantile',
         symbol: '$F_X(q_p) = p$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'The $p$-quantile $q_p$ is the cutoff where exactly fraction $p$ of the probability lies to the left. The median is simply the $50\\%$ balance mark where $F_X(m) = 0.5$.',
+          'The **$p$-quantile** $q_p$ is the cutoff where exact fraction $p$ of the probability lies to the left. The **median** is simply the $50\\%$ balance mark where $F_X(m) = 0.5$.',
+        whyItExists:
+          'While the mean can be dragged wildly by extreme outliers or heavy tails, the median and quantiles cleanly pin down exact percentile cutoffs (and critical values for confidence intervals!).',
+        howItWorks: [
+          '**Median Equation:** Solve $F_X(m) = \\int_{-\\infty}^m f_X(x)\\,dx = 0.5$ for $m$.',
+          '**General $p$-Quantile:** Solve $F_X(q_p) = p$ (e.g., $p = 0.25$ is Q1, $p = 0.75$ is Q3, and $p = 0.95$ is the $95$th percentile).',
+        ],
         tinyExample: 'If $F_X(x) = \\frac{x-t}{4-t}$ on $[t, 4]$ has median $3$, setting $\\frac{3-t}{4-t} = 0.5$ gives $t = 2$.',
+        howItConnects:
+          'Directly solves GATE DA parameter-from-median NAT questions and z/t critical cutoffs in Module 5 Inference.',
+        prerequisiteTerms: ['Continuous CDF'],
       },
       {
         term: 'Continuous Uniform Distribution',
         symbol: '$U(a, b)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'A completely flat density over $[a, b]$ where every sub-interval of equal length is equally likely. Its mean is the midpoint $\\frac{a+b}{2}$ and its variance is $\\frac{(b-a)^2}{12}$.',
+          'A completely **flat density** over $[a, b]$ where every sub-interval of equal length is equally likely. Its mean is the midpoint $\\frac{a+b}{2}$ and its variance is $\\frac{(b-a)^2}{12}$.',
+        whyItExists:
+          'Models total ignorance over a bounded range (random arrival minute, random hash coordinate, neural-net weight initialization) and turns integrals into simple length ratios!',
+        howItWorks: [
+          '**PDF & CDF:** $f_X(x) = \\frac{1}{b - a}$ and $F_X(x) = \\frac{x - a}{b - a}$ for $x \\in [a, b]$.',
+          '**Moments (Memorize the `/12`!):** $E[X] = \\frac{a + b}{2}$ and $\\text{Var}(X) = \\frac{(b - a)^2}{12}$.',
+        ],
         tinyExample: 'For $T \\sim U(0, 10)$, $P(2 \\le T \\le 5) = \\frac{5 - 2}{10} = 0.3$ with zero integration.',
+        howItConnects:
+          'Foundation for Ch.3 2D geometric area-ratio problems and order-statistic / uniform-random GATE PYQs.',
+        prerequisiteTerms: ['Probability Density Function (PDF)', 'Support'],
       },
       {
         term: 'Exponential Distribution',
         symbol: '$\\text{Exp}(\\lambda)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'Models the continuous waiting time until the next Poisson arrival at rate $\\lambda > 0$. Notice that its mean ($1/\\lambda$) and standard deviation ($1/\\lambda$) are identical, so its variance is $1/\\lambda^2$.',
+          'Models the **continuous waiting time** until the next Poisson arrival at rate $\\lambda > 0$. Notice that its mean ($1/\\lambda$) and standard deviation ($1/\\lambda$) are identical, so its variance is $1/\\lambda^2$.',
+        whyItExists:
+          'If arrivals follow $\\text{Poisson}(\\lambda)$ per unit time, the gap between consecutive arrivals is automatically $\\text{Exp}(\\lambda)$ — making it the core model for server lifetimes, call gaps, and queuing.',
+        howItWorks: [
+          '**PDF & CDF ($x \\ge 0$):** $f_X(x) = \\lambda e^{-\\lambda x}$ and $F_X(x) = 1 - e^{-\\lambda x}$ (with survival $P(X > x) = e^{-\\lambda x}$).',
+          '**Rate vs. Mean Caution:** Always check whether the question gives the **rate $\\lambda$** or the **mean $\\mu = 1/\\lambda$**! Here $E[X] = \\frac{1}{\\lambda}$ and $\\text{Var}(X) = \\frac{1}{\\lambda^2}$.',
+        ],
         tinyExample: 'At rate $\\lambda = 0.5$/year, average lifetime is $E[X] = 2$ years and $\\text{Var}(X) = 4$.',
+        howItConnects:
+          'Heavily tested in GATE DA via memoryless conditional probabilities, survival ratios, and minimum-of-exponentials ($\\min \\sim \\text{Exp}(\\sum \\lambda_i)$).',
+        prerequisiteTerms: ['Euler’s Number & Exponential Function', 'Poisson Distribution', 'Survival (Tail) Function'],
       },
       {
         term: 'Survival (Tail) Function',
         symbol: '$S(t) = P(X > t) = 1 - F_X(t)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'The chance that a lifetime or waiting time lasts strictly longer than $t$. For $\\text{Exp}(\\lambda)$, survival is just $e^{-\\lambda t}$, which turns interval probabilities into $e^{-\\lambda a} - e^{-\\lambda b}$.',
+          'The chance that a lifetime or waiting time lasts **strictly longer than $t$**. For $\\text{Exp}(\\lambda)$, survival is just $e^{-\\lambda t}$, which turns interval probabilities into $e^{-\\lambda a} - e^{-\\lambda b}$.',
+        whyItExists:
+          'Reliability and waiting-time questions almost always ask "what is the chance it lasts at least $t$?" — working directly with $S(t) = e^{-\\lambda t}$ avoids messy $(1 - e^{-\\lambda t})$ sign errors.',
+        howItWorks: [
+          '**Interval Shortcut:** $P(a < X \\le b) = S(a) - S(b)$ (cleanly drops the `1 -` terms!).',
+          '**Minimum of Independent Lifetimes:** $\\min(X_1, \\dots, X_n) > t \\iff$ ALL $X_i > t$, so $S_{\\min}(t) = \\prod_{i=1}^n S_i(t)$!',
+        ],
         tinyExample: 'For $\\text{Exp}(\\lambda)$, $P(X \\ge 2) = e^{-2\\lambda} = 0.25$ immediately gives $\\lambda = \\ln 2$.',
+        howItConnects:
+          'Streamlines every Exponential reliability and minimum-waiting-time GATE DA NAT question.',
+        prerequisiteTerms: ['Continuous CDF'],
       },
       {
         term: 'Memoryless Property',
         symbol: '$P(X > s+t \\mid X > s) = P(X > t)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'The "ageless light bulb" superpower unique to $\\text{Exp}(\\lambda)$ among continuous distributions: surviving $s$ hours already does not age the bulb—your remaining wait behaves brand new!',
+          'The **"ageless light bulb"** superpower unique to $\\text{Exp}(\\lambda)$ among continuous distributions: surviving $s$ hours already does not age the bulb — your remaining wait behaves brand new!',
+        whyItExists:
+          'Turns intimidating conditional-probability integrals $P(X > s + t \\mid X > s)$ into an instant 1-second rewrite $P(X > t) = e^{-\\lambda t}$ because the past history $s$ cancels out completely.',
+        howItWorks: [
+          '**One-Line Proof:** $\\frac{P(X > s + t)}{P(X > s)} = \\frac{e^{-\\lambda(s + t)}}{e^{-\\lambda s}} = e^{-\\lambda t} = P(X > t)$.',
+          '**Uniqueness Fact:** $\\text{Exp}(\\lambda)$ is the **ONLY** continuous memoryless distribution (and $\\text{Geom}(p)$ is the ONLY discrete one!).',
+        ],
         tinyExample: 'If $P(X > 5) = 0.35$, then $P(X > 10 \\mid X > 5) = P(X > 5) = 0.35$ in one second.',
+        howItConnects:
+          'Signature GATE DA speed shortcut for Exponential conditional survival and residual-lifetime questions.',
+        prerequisiteTerms: ['Exponential Distribution', 'Survival (Tail) Function', 'Conditional Probability & Bayes’ Rule'],
       },
       {
         term: 'CDF Event Inversion',
         symbol: '$P(g(X) \\le c)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'A time-saving trick: instead of finding the new PDF of $Y = g(X)$, solve the inequality $g(X) \\le c$ directly for $X$ and plug the endpoints straight into $F_X$.',
+          'A time-saving trick: instead of finding the new PDF of $Y = g(X)$, **solve the inequality $g(X) \\le c$ directly for $X$** and plug the endpoints straight into $F_X$.',
+        whyItExists:
+          'Deriving a transformed PDF via Jacobians is slow and breaks easily on non-monotonic maps like $Y = X^2$. Inverting the inequality straight back to $X$ is faster and completely error-proof.',
+        howItWorks: [
+          '**Step 1 (Isolate $X$):** Rewrite the event $\\{g(X) \\le c\\}$ in terms of $X$ (watch for sign flips when dividing by negatives or taking square roots!).',
+          '**Step 2 (Read Off $F_X$):** Express the resulting interval(s) using $F_X(b) - F_X(a)$ directly — differentiate wrt $c$ ONLY if the question asks for $f_Y(c)$.',
+        ],
         tinyExample: '$P(X^2 \\le 0.25) = P(-0.5 \\le X \\le 0.5) = F_X(0.5) - F_X(-0.5)$.',
+        howItConnects:
+          'Fastest method for GATE DA transformed-RV questions (e.g., $Y = X^2$, $Y = e^X$, $Y = |X|$).',
+        prerequisiteTerms: ['Continuous CDF', 'Zero Point-Mass Property'],
       },
     ],
     generatorId: 'exp-memoryless-gen',
@@ -1080,78 +1294,192 @@ export const MODULE_3_CHAPTERS: ChapterData[] = [
       {
         term: 'Normal (Gaussian) Distribution',
         symbol: '$\\mathcal{N}(\\mu, \\sigma^2)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'The iconic symmetric bell curve centered at mean $\\mu$ with variance $\\sigma^2$. Watch the second slot closely: in GATE DA, $\\mathcal{N}(\\mu, \\sigma^2)$ writes the **variance**, so $\\mathcal{N}(0, 100)$ has standard deviation $10$!',
+          'The iconic symmetric **bell curve** centered at mean $\\mu$ with variance $\\sigma^2$. Watch the second slot closely: in GATE DA, $\\mathcal{N}(\\mu, \\sigma^2)$ writes the **variance**, so $\\mathcal{N}(0, 100)$ has standard deviation $10$!',
+        whyItExists:
+          'Sums of independent random effects (measurement noise, test scores, sample averages) naturally converge to this exact bell curve via the Central Limit Theorem, making it the centerpiece of Statistics and Gaussian ML.',
+        howItWorks: [
+          '**PDF Shape:** $f(x) = \\frac{1}{\\sqrt{2\\pi}\\sigma}\\exp\\!\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right)$ — symmetric around $\\mu$, where Mean $=$ Median $=$ Mode $= \\mu$.',
+          '**Second-Parameter Trap:** Always take the square root $\\sigma = \\sqrt{\\sigma^2}$ of the second slot before computing Z-scores!',
+        ],
         tinyExample: 'Exam scores $X \\sim \\mathcal{N}(70, 100)$ have center $\\mu = 70$ and standard deviation $\\sigma = 10$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2025 Q.20** and **2026 Q.28, Q.44 & Q.45**, plus Gaussian Naive Bayes and Linear Regression MLE.',
+        prerequisiteTerms: [
+          'PDF (Probability Density Function)',
+          'Normal (Gaussian) Bell Curve & Standard Normal Φ(z)',
+          'Mean (Expected Value), Variance & Standard Deviation',
+        ],
       },
       {
         term: 'Standard Normal Distribution',
         symbol: '$Z \\sim \\mathcal{N}(0, 1)$',
+        category: 'Probability & Stats',
         plainEnglish:
           'The universal reference bell curve centered at $0$ with variance $1$. Its CDF is written $\\Phi(z) = P(Z \\le z)$ and satisfies $\\Phi(0) = 0.5$ and mirror symmetry $\\Phi(-z) = 1 - \\Phi(z)$.',
+        whyItExists:
+          'Because $e^{-z^2/2}$ has NO elementary antiderivative, you cannot integrate a Normal PDF by hand. Reducing every Normal curve to one master curve $\\mathcal{N}(0, 1)$ lets a single CDF $\\Phi(z)$ solve all of them!',
+        howItWorks: [
+          '**Lowercase $\\phi(z)$ vs. Uppercase $\\Phi(z)$:** $\\phi(z) = \\frac{1}{\\sqrt{2\\pi}}e^{-z^2/2}$ is the PDF (even function); $\\Phi(z) = P(Z \\le z)$ is the CDF.',
+          '**Symmetry Toolkit:** $\\Phi(0) = 0.5$, $\\Phi(-z) = 1 - \\Phi(z)$, and $P(|Z| \\le z) = 2\\Phi(z) - 1$.',
+        ],
         tinyExample: 'If $\\Phi(2) \\approx 0.977$, then $P(Z < -2) = \\Phi(-2) = 1 - 0.977 = 0.023$.',
+        howItConnects:
+          'Powers every Normal probability, CLT limit (**GATE DA 2026 Q.45**), and z-test p-value in Module 5.',
+        prerequisiteTerms: ['Normal (Gaussian) Distribution', 'CDF (Cumulative Distribution Function)'],
       },
       {
         term: 'Z-Score (Standardization)',
         symbol: '$Z = \\frac{X - \\mu}{\\sigma}$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'Measures how many standard deviations a value $X$ sits above or below the mean $\\mu$. Subtracting $\\mu$ recenters the bell at $0$ and dividing by $\\sigma$ rescales its spread to $1$.',
+          'Measures **how many standard deviations** a value $X$ sits above or below the mean $\\mu$. Subtracting $\\mu$ recenters the bell at $0$ and dividing by $\\sigma$ rescales its spread to $1$.',
+        whyItExists:
+          'Lets you compare apples to oranges across different scales (e.g., height in cm vs. income in rupees) and converts ANY Normal probability into a Standard Normal $\\Phi(z)$ lookup.',
+        howItWorks: [
+          '**Two-Step Conversion:** For $X \\sim \\mathcal{N}(\\mu, \\sigma^2)$, $P(X \\le x) = P\\!\\left(Z \\le \\frac{x - \\mu}{\\sigma}\\right) = \\Phi\\!\\left(\\frac{x - \\mu}{\\sigma}\\right)$.',
+          '**Feature Scaling Twin:** In ML preprocessing, Z-score standardization gives every feature mean $0$ and variance $1$ so Gradient Descent and PCA treat features fairly.',
+        ],
         tinyExample: 'On $\\mathcal{N}(70, 10^2)$, a score of $90$ converts to $Z = \\frac{90 - 70}{10} = +2$.',
+        howItConnects:
+          'Core step of every GATE DA Normal/CLT numerical and feature scaling in Module 14 ML.',
+        prerequisiteTerms: ['Normal (Gaussian) Distribution', 'Standard Normal Distribution'],
       },
       {
         term: '68–95–99.7 Empirical Rule',
+        category: 'Probability & Stats',
         plainEnglish:
-          'A handy mental ruler for any Normal bell curve: roughly $68\\%$ of values fall within $\\pm 1\\sigma$, $95\\%$ within $\\pm 2\\sigma$, and $99.7\\%$ within $\\pm 3\\sigma$ of the mean.',
+          'A handy mental ruler for any Normal bell curve: roughly **$68\\%$** of values fall within $\\pm 1\\sigma$, **$95\\%$** within $\\pm 2\\sigma$, and **$99.7\\%$** within $\\pm 3\\sigma$ of the mean.',
+        whyItExists:
+          'Gives instant sanity checks on Normal NAT answers and MCQ elimination without needing a calculator or full Z-table.',
+        howItWorks: [
+          '**Exact Anchors:** $P(|Z| \\le 1) \\approx 0.6827$, $P(|Z| \\le 2) \\approx 0.9545$ (note $95\\%$ exact cutoff is $z = 1.96$), and $P(|Z| \\le 3) \\approx 0.9973$.',
+          '**One-Sided Tail Equivalents:** $\\Phi(1) \\approx 0.8413$ and $\\Phi(2) \\approx 0.9772$ (via $\\frac{1 + 0.6827}{2}$ and $\\frac{1 + 0.9545}{2}$).',
+        ],
         tinyExample: 'For $\\mathcal{N}(70, 10^2)$, roughly $95\\%$ of scores lie between $50$ and $90$.',
+        howItConnects:
+          'Anchors $95\\%$ confidence intervals ($\\pm 1.96\\sigma/\\sqrt{n}$) and rapid Normal sanity checks across GATE DA.',
+        prerequisiteTerms: ['Standard Normal Distribution', 'Z-Score (Standardization)'],
       },
       {
         term: 'Affine Combination of Normals',
         symbol: '$aX + bY \\sim \\mathcal{N}(a\\mu_X + b\\mu_Y, a^2\\sigma_X^2 + b^2\\sigma_Y^2)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'Adding or subtracting independent Normal variables always produces another Normal variable—means combine with their signs, while variances always ADD with squared weights!',
+          'Adding or subtracting independent Normal variables **always produces another Normal variable** — means combine with their signs, while **variances always ADD with squared weights**!',
+        whyItExists:
+          'Questions like $P(X > Y)$ or $P(2X - 3Y > 5)$ look like scary 2D double integrals. Moving everything to one side ($X - Y > 0$) collapses them into a single 1D Normal Z-score in 10 seconds!',
+        howItWorks: [
+          '**Difference Trap (`-1` Squares to `+1`!):** For independent $X, Y$, $\\text{Var}(X - Y) = \\sigma_X^2 + (-1)^2\\sigma_Y^2 = \\sigma_X^2 + \\sigma_Y^2$ — variances NEVER subtract!',
+          '**Sample Mean Special Case:** For $n$ i.i.d. $\\mathcal{N}(\\mu, \\sigma^2)$ samples, $\\bar{X} = \\frac{1}{n}\\sum X_i \\sim \\mathcal{N}\\!\\left(\\mu, \\frac{\\sigma^2}{n}\\right)$.',
+        ],
         tinyExample: 'For independent $X \\sim \\mathcal{N}(10, 9)$ and $Y \\sim \\mathcal{N}(4, 16)$, $X - Y \\sim \\mathcal{N}(6, 25)$.',
+        howItConnects:
+          'Directly solves **GATE DA 2025 Q.20** and **GATE DA 2026 Q.28** (comparing independent Normal RVs) and derives the sampling distribution of $\\bar{X}$.',
+        prerequisiteTerms: ['Normal (Gaussian) Distribution', 'Independent & Identically Distributed (i.i.d.)'],
       },
       {
         term: 'Joint PDF',
         symbol: '$f_{X,Y}(x, y)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'A 2D probability surface hovering above the $(x, y)$-plane. Its total volume equals $1$, and the probability that $(X, Y)$ lands in a 2D region $R$ is the volume directly above $R$.',
+          'A **2D probability surface** hovering above the $(x, y)$-plane. Its total volume equals $1$, and the probability that $(X, Y)$ lands in a 2D region $R$ is the volume directly above $R$.',
+        whyItExists:
+          'Real datasets track multiple continuous measurements at once (like height and weight, or two sensor readings). Joint PDFs capture both individual behavior and how the two variables depend on each other.',
+        howItWorks: [
+          '**Two Validity Checks:** $f_{X,Y}(x, y) \\ge 0$ everywhere AND $\\iint_{\\mathbb{R}^2} f_{X,Y}(x, y)\\,dx\\,dy = 1$.',
+          '**Event Probability = Volume:** $P((X, Y) \\in R) = \\iint_R f_{X,Y}(x, y)\\,dx\\,dy$ — always sketch the 2D support region $R$ BEFORE setting integral limits!',
+        ],
         tinyExample: 'Uniform on the triangle $0 < y < x < 2$ (area $2$) has constant joint PDF $f_{X,Y}(x,y) = \\frac{1}{2}$.',
+        howItConnects:
+          'Gateway to marginal/conditional PDFs, Covariance/Correlation (Module 4), and multivariate Gaussian ML models.',
+        prerequisiteTerms: ['PDF (Probability Density Function)'],
       },
       {
         term: 'Marginal PDF',
         symbol: '$f_X(x) = \\int_{-\\infty}^{\\infty} f_{X,Y}(x,y)\\,dy$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'What you get when you collapse a 2D joint surface onto one axis by integrating out the other variable—think of crushing a 3D hill sideways onto the $x$-wall to see $X$’s solo distribution.',
+          'What you get when you collapse a 2D joint surface onto **one axis** by integrating out the other variable — think of crushing a 3D hill sideways onto the $x$-wall to see $X$’s solo distribution.',
+        whyItExists:
+          'To recover $X$’s solo mean, solo probability, or denominator for $f_{Y|X}(y \\mid x)$, you must eliminate $Y$ cleanly by integrating across $Y$’s exact allowed slice at fixed $x$.',
+        howItWorks: [
+          '**Integrate Out the Unwanted Variable:** To get $f_X(x)$, hold $x$ fixed and integrate $f_{X,Y}(x, y)$ over $y$ (carefully using the $y$-bounds that depend on $x$!).',
+          '**Sanity Check:** Your resulting $f_X(x)$ must NOT contain $y$ and must integrate to $1$ over $x$’s support.',
+        ],
         tinyExample: 'For $f_{X,Y}(x,y) = \\frac{1}{2}$ on $0 < y < x < 2$, integrating $y$ from $0$ to $x$ gives $f_X(x) = \\frac{x}{2}$.',
+        howItConnects:
+          'Required first step for computing Conditional PDFs, testing independence, and marginalizing latent variables in ML.',
+        prerequisiteTerms: ['Joint PDF'],
       },
       {
         term: 'Conditional PDF',
         symbol: '$f_{Y|X}(y \\mid x) = \\frac{f_{X,Y}(x,y)}{f_X(x)}$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'A vertical 1D slice through the 2D joint surface at a fixed $X = x$, rescaled by dividing by $f_X(x)$ so that the slice’s own area equals $1$.',
+          'A **vertical 1D slice** through the 2D joint surface at a fixed $X = x$, rescaled by dividing by $f_X(x)$ so that the slice’s own area equals $1$.',
+        whyItExists:
+          'Continuous twin of $P(A \\mid B)$: tells you how $Y$ is distributed once you observe an exact measurement $X = x$, powering continuous prediction and regression!',
+        howItWorks: [
+          '**Slice-and-Normalize:** Hold $x$ constant (where $f_X(x) > 0$) and divide $f_{X,Y}(x, y)$ by $f_X(x)$; as a function of $y$, $\\int f_{Y|X}(y \\mid x)\\,dy = 1$.',
+          '**Uniform Slice Shortcut:** Whenever $(X, Y)$ is uniform over ANY 2D region, slicing at fixed $X = x$ automatically makes $Y \\mid X = x$ **Uniform** over that vertical line segment!',
+        ],
         tinyExample: 'On the uniform triangle $0 < y < x < 2$, slicing at $X = 1.5$ makes $Y \\mid X=1.5 \\sim U(0, 1.5)$.',
+        howItConnects:
+          'Directly builds Conditional Expectation $E[Y \\mid X = x]$ and continuous Bayes’ rule in **GATE DA 2026** & ML regression.',
+        prerequisiteTerms: ['Joint PDF', 'Marginal PDF', 'Conditional Probability & Bayes’ Rule'],
       },
       {
         term: 'Conditional Expectation',
         symbol: '$E[Y \\mid X = x]$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'The average value of $Y$ once you are told $X = x$—computed by finding the balance point of the 1D slice $f_{Y|X}(y \\mid x)$.',
+          'The **average value of $Y$ once you are told $X = x$** — computed by finding the balance point of the 1D slice $f_{Y|X}(y \\mid x)$.',
+        whyItExists:
+          'In Machine Learning, $E[Y \\mid X = x]$ is literally the **optimal MSE regression predictor** of $Y$ from input $x$ — and in Probability, it powers the Law of Total Expectation $E[E[Y \\mid X]] = E[Y]$!',
+        howItWorks: [
+          '**Integral Formula:** $E[Y \\mid X = x] = \\int_{-\\infty}^{\\infty} y\\,f_{Y|X}(y \\mid x)\\,dy$ (returns a deterministic function of $x$).',
+          '**Tower Property Preview:** Replacing $x$ with random $X$ makes $E[Y \\mid X]$ a random variable whose overall average equals $E[Y]$!',
+        ],
         tinyExample: 'If $Y \\mid X=x \\sim U(x^2 - 0.1, x^2 + 0.1)$, its conditional expectation is the midpoint $x^2$.',
+        howItConnects:
+          'Directly tested in GATE DA joint/conditional NATs (**GATE DA 2025/2026**) and defines the Bayes-optimal regression curve in Module 14.',
+        prerequisiteTerms: ['Conditional PDF', 'Mean (Expected Value), Variance & Standard Deviation'],
       },
       {
         term: 'Rectangular Support Test (Independence)',
         symbol: '$f_{X,Y}(x,y) = f_X(x)f_Y(y)$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'Two continuous RVs are independent ONLY if their joint PDF factors into a function of $x$ times a function of $y$ AND their support is a rectangle (Cartesian product) where $x$’s bounds never depend on $y$.',
+          'Two continuous RVs are **independent** ONLY if their joint PDF factors into a function of $x$ times a function of $y$ **AND** their support is a **rectangle** (Cartesian product) where $x$’s bounds never depend on $y$.',
+        whyItExists:
+          'A classic GATE trap gives a clean-looking product formula like $f(x, y) = \\frac{1}{2}xy$ on a **triangle** $0 < y < x < 2$. Checking the support shape first catches non-independence in 2 seconds!',
+        howItWorks: [
+          '**Check #1 (Geometry — Support Must Be a Rectangle):** If the inequality mixes $x$ and $y$ (like $y < x$ or $x^2 + y^2 \\le 1$), $X$ and $Y$ are **INSTANTLY DEPENDENT** — stop immediately!',
+          '**Check #2 (Algebra — Formula Must Factor):** On a rectangular support, $X \\perp Y \\iff f_{X,Y}(x, y) = g(x)h(y)$ (equivalently $f_{X,Y} = f_X f_Y$).',
+        ],
         tinyExample: '$f_{X,Y}(x,y) = \\frac{1}{2}xy$ on $0 < y < x < 2$ is NOT independent because the support is a triangle!',
+        howItConnects:
+          'Instant 5-second weapon for GATE DA joint-PDF independence MSQs and Module 4 Covariance problems.',
+        prerequisiteTerms: ['Joint PDF', 'Marginal PDF'],
       },
       {
         term: 'Geometric Area Ratio (2D Uniform)',
         symbol: '$P((X,Y) \\in R) = \\frac{\\text{Area}(R)}{\\text{Area}(\\Omega)}$',
+        category: 'Probability & Stats',
         plainEnglish:
-          'When $(X, Y)$ is uniform over a 2D box, you can throw away double integrals completely—just sketch the box, shade the event, and divide the shaded area by the box area.',
+          'When $(X, Y)$ is **uniform over a 2D box** (or region $\\Omega$), you can throw away double integrals completely — just sketch the box, shade the event, and divide the shaded area by the box area.',
+        whyItExists:
+          'Setting up piecewise double integrals for events like $|X - Y| < 1$ or $X \\ge Y$ is slow and prone to limit-swap errors. Geometry solves them with high-school triangle areas in 15 seconds!',
+        howItWorks: [
+          '**When Legal:** Whenever $X \\sim U(a, b)$ and $Y \\sim U(c, d)$ are independent (so $f_{X,Y}$ is constant over the rectangle), OR $(X, Y)$ is uniform on any 2D shape $\\Omega$.',
+          '**3-Step Sketch Method:** Draw $\\Omega$, draw the boundary line (e.g., $y = x$), compute the shaded triangle/trapezoid area, and divide by $\\text{Area}(\\Omega)$.',
+        ],
         tinyExample: 'For $U[1,3] \\times U[2,4]$ (area $4$), the corner triangle $X \\ge Y$ has area $0.5$, giving $0.5/4 = 0.125$.',
+        howItConnects:
+          'Crushes 2D Uniform meeting-time and order-inequality GATE DA NATs with zero double-integral errors.',
+        prerequisiteTerms: ['Joint PDF', 'Rectangular Support Test (Independence)'],
       },
     ],
     generatorId: 'cdf-quantile-gen',

@@ -34,111 +34,256 @@ export const chapter1: ChapterData = {
     {
       term: 'Domain',
       symbol: '$A \\text{ in } f: A \\to B$',
+      category: 'Calculus',
       plainEnglish:
-        'Think of the domain as the complete set of valid inputs you are legally allowed to feed into a function without breaking any math rule (like dividing by zero or taking the square root of a negative number). The notation $f: A \\to B$ simply reads "a function named $f$ taking inputs from set $A$ into target set $B$."',
+        'Think of the **domain** as the complete set of valid inputs you are legally allowed to feed into a function without breaking any math rule (like dividing by zero or taking the square root of a negative number). The notation $f: A \\to B$ simply reads "a function named $f$ taking inputs from set $A$ into target set $B$."',
+      whyItExists:
+        'Formulas crash when you feed them illegal inputs (like $1/0$ or $\\ln(-2)$). Naming the domain upfront sets the exact safe playground where a rule is guaranteed to produce a real answer.',
+      howItWorks: [
+        '**Reading $f: A \\to B$:** $A$ is the allowed input set (domain), the arrow $\\to$ means "maps to", and $B$ is the target output set (codomain).',
+        '**Three Red Flags to Exclude:** Never allow a zero denominator ($\\frac{1}{g(x)} \\implies g(x) \\neq 0$), a negative number inside an even root ($\\sqrt{u} \\implies u \\ge 0$), or a non-positive number inside a log ($\\ln u \\implies u > 0$).',
+        '**Bracket Code:** Round parentheses `(` `)` exclude an endpoint, while square brackets `[` `]` include it.',
+      ],
       tinyExample:
         'For $f(x) = \\frac{1}{\\sqrt{x}}$, the domain is $(0, \\infty)$ — meaning every number strictly greater than $0$ (the round parenthesis `(` excludes $0$ itself so we never divide by zero).',
+      howItConnects:
+        'Every GATE DA continuity, differentiability, and closed-interval optimization question starts by checking where $f(x)$ is actually defined.',
     },
     {
       term: 'Codomain & Range',
       symbol: '$\\text{Range}(f) \\subseteq B$',
+      category: 'Calculus',
       plainEnglish:
-        'In plain words, the codomain $B$ is the declared target basket of possible outputs, while the range is the smaller subset ($\\subseteq$ means "contained inside") of outputs that actually get produced.',
+        'In plain words, the **codomain** $B$ is the declared target basket of possible outputs, while the **range** is the smaller subset ($\\subseteq$ means "contained inside") of outputs that actually get produced.',
+      whyItExists:
+        'You often know what *type* of output a formula produces (for instance, "some real number") long before you know the exact outputs it can reach. Separating the declared target ($B$) from the achieved outputs ($\\text{Range}$) lets us test whether a function covers every target or leaves gaps.',
+      howItWorks: [
+        '**Codomain $B$:** Specified in the function signature $f: A \\to B$ — changing $B$ can change whether $f$ is surjective even if the formula stays identical.',
+        '**Range (Image) $\\text{Range}(f)$:** The exact set $\\{f(x) : x \\in A\\}$ of values hit by at least one input; always satisfies $\\text{Range}(f) \\subseteq B$.',
+      ],
       tinyExample:
         'For $f: \\mathbb{R} \\to \\mathbb{R}$ ($\\mathbb{R}$ means all real numbers on the number line) given by $f(x) = x^2$, the codomain is $\\mathbb{R}$, but the range is only $[0, \\infty)$ — meaning $0$ and all positive numbers (the square bracket `[` includes $0$).',
+      howItConnects:
+        'Essential for deciding surjectivity and bijections in GATE DA Discrete Math/Calculus questions and for bounding ML activation outputs like Sigmoid $(0, 1)$ and ReLU $[0, \\infty)$.',
+      prerequisiteTerms: ['Domain'],
     },
     {
       term: 'Injective (One-to-One)',
       symbol: '$f(x_1) = f(x_2) \\implies x_1 = x_2$',
+      category: 'Calculus',
       plainEnglish:
-        'A function is injective when no two different inputs ever share the same output — the symbol $\\implies$ means "forces / therefore," so matching outputs force matching inputs. Visually, every horizontal line cuts the graph at most once.',
+        'A function is **injective** when no two different inputs ever share the same output — the symbol $\\implies$ means "forces / therefore," so matching outputs force matching inputs. Visually, every horizontal line cuts the graph at most once.',
+      whyItExists:
+        'If two different inputs collide into the same output, you can never reverse the function uniquely because you would not know which input produced that output. Injectivity is the exact "no collisions" test.',
+      howItWorks: [
+        '**Two Equivalent Tests:** Either prove $f(x_1) = f(x_2) \\implies x_1 = x_2$, or use the contrapositive: $x_1 \\neq x_2 \\implies f(x_1) \\neq f(x_2)$.',
+        '**Calculus Shortcut:** Any strictly increasing ($f\'(x) > 0$) or strictly decreasing ($f\'(x) < 0$) continuous function is automatically injective.',
+      ],
       tinyExample:
         '$f(x) = e^x$ is injective on $\\mathbb{R}$ (all real numbers), whereas $f(x) = x^2$ is not because two different inputs give the same output: $f(-2) = f(2) = 4$.',
+      howItConnects:
+        'Directly powers monotonic root-uniqueness arguments in Ch.3/Ch.6 and counting injective/bijective maps in Week 2 Probability & Combinatorics.',
+      prerequisiteTerms: ['Domain'],
     },
     {
       term: 'Surjective (Onto)',
       symbol: '$\\text{Range}(f) = B$',
+      category: 'Calculus',
       plainEnglish:
-        'Think of surjectivity as "no output left behind" — every single value in the declared target basket (codomain $B$) is actually produced by at least one input from $A$.',
+        'Think of **surjectivity** as "no output left behind" — every single value in the declared target basket (codomain $B$) is actually produced by at least one input from $A$.',
+      whyItExists:
+        'Even if a function has no collisions, you still cannot invert it over all of $B$ if some target values in $B$ are completely unreachable. Surjectivity guarantees full coverage of the target set.',
+      howItWorks: [
+        '**Algebraic Check:** Pick an arbitrary target $y \\in B$ and solve $f(x) = y$ for $x$; if a valid solution $x \\in A$ always exists, $f$ is surjective.',
+        '**Finite-Set Size Rule:** For finite sets $f: A \\to B$, surjectivity is impossible unless $|A| \\ge |B|$ (at least as many inputs as targets).',
+      ],
       tinyExample:
         '$f(x) = x^3$ from $\\mathbb{R} \\to \\mathbb{R}$ is surjective because every real number (positive, zero, or negative) has a real cube root.',
+      howItConnects:
+        'Combined with injectivity to test invertibility in Calculus and to count onto functions in Combinatorics and Linear Algebra (column space coverage).',
+      prerequisiteTerms: ['Codomain & Range'],
     },
     {
       term: 'Bijection (Invertible Function)',
       symbol: '$f^{-1}: B \\to A$',
+      category: 'Calculus',
       plainEnglish:
-        'A bijection is both injective (no collisions) and surjective (no missed targets), which means it pairs inputs and outputs in a perfect one-to-one match so you can safely run the rule backwards via its inverse $f^{-1}$.',
+        'A **bijection** is both injective (no collisions) and surjective (no missed targets), which means it pairs inputs and outputs in a perfect one-to-one match so you can safely run the rule backwards via its inverse $f^{-1}$.',
+      whyItExists:
+        'Whenever you need an exact "undo" operation — like inverting $e^x$ with $\\ln x$ or inverting a feature transformation — only a bijection guarantees that every output maps back to one unique original input.',
+      howItWorks: [
+        '**Two Conditions Together:** Bijective $\\iff$ Injective (at most one input per output) AND Surjective (at least one input per output) $\\iff$ *exact* one input per output.',
+        '**Inverse Property:** $f^{-1}(f(x)) = x$ for every $x \\in A$ and $f(f^{-1}(y)) = y$ for every $y \\in B$ (note: $f^{-1}$ means inverse function, NOT $1/f(x)$!).',
+        '**Finite-Set Rule:** Between two finite sets of the same size $n$, injective $\\iff$ surjective $\\iff$ bijective, and there are $n!$ bijections in total.',
+      ],
       tinyExample:
         '$f(x) = 2x + 1$ on $\\mathbb{R} \\to \\mathbb{R}$ is a bijection with inverse $f^{-1}(y) = \\frac{y - 1}{2}$ (subtract $1$, then divide by $2$).',
+      howItConnects:
+        'Directly connects Calculus inverse functions to permutation/involution counting (**GATE DA 2026 Q.33**) and invertible matrices in Linear Algebra.',
+      prerequisiteTerms: ['Injective (One-to-One)', 'Surjective (Onto)'],
     },
     {
       term: 'Involution (Self-Inverse)',
       symbol: '$f(f(x)) = x$',
+      category: 'Calculus',
       plainEnglish:
-        'Think of an involution as a light switch: applying the function twice in a row always brings every input right back to where it started, so $f$ acts as its own undo button ($f = f^{-1}$).',
+        'Think of an **involution** as a light switch: applying the function twice in a row always brings every input right back to where it started, so $f$ acts as its own undo button ($f = f^{-1}$).',
+      whyItExists:
+        'Self-inverse operations (like reflections, negations, matrix transposes, and pairwise swaps) simplify repeated compositions instantly because every pair of applications cancels out completely.',
+      howItWorks: [
+        '**Defining Rule:** $f(f(x)) = x$ for every $x$ in the domain, which automatically forces $f$ to be a bijection with $f^{-1} = f$.',
+        '**Cycle Structure on Finite Sets:** Every element must either stay fixed ($f(a) = a$) or pair up in a mutual swap ($f(a) = b$ and $f(b) = a$) — no $3$-cycles or longer loops are allowed!',
+      ],
       tinyExample:
         '$f(x) = -x$ (negating twice returns $x$) and swapping two lockers $1 \\leftrightarrow 2$ while leaving $3$ alone are both involutions.',
+      howItConnects:
+        'Directly tested in **GATE DA 2026 Q.33** (counting self-inverse bijections on a finite set) and shows up in reflection matrices ($A^2 = I$) in Linear Algebra.',
+      prerequisiteTerms: ['Bijection (Invertible Function)'],
     },
     {
       term: 'Even & Odd Function',
       symbol: '$f(-x) = \\pm f(x)$',
+      category: 'Calculus',
       plainEnglish:
-        'An even function ($f(-x) = f(x)$) is a mirror image across the vertical $y$-axis, while an odd function ($f(-x) = -f(x)$) flips upside down across the origin $(0,0)$ so equal left and right areas cancel out to zero.',
+        'An **even function** ($f(-x) = f(x)$) is a mirror image across the vertical $y$-axis, while an **odd function** ($f(-x) = -f(x)$) flips upside down across the origin $(0,0)$ so equal left and right areas cancel out to zero.',
+      whyItExists:
+        'Spotting symmetry lets you skip pages of integration or differentiation: symmetric integrals of odd functions vanish instantly, and Maclaurin series of even/odd functions lose half their terms on sight.',
+      howItWorks: [
+        '**Even Test ($f(-x) = f(x)$):** Only even powers of $x$ survive in its Maclaurin series, and $\\int_{-a}^{a} f(x)\\,dx = 2\\int_0^a f(x)\\,dx$.',
+        '**Odd Test ($f(-x) = -f(x)$):** Always passes through $(0,0)$ if defined at $0$, only odd powers survive in its Maclaurin series, and $\\int_{-a}^{a} f(x)\\,dx = 0$ immediately.',
+        '**Product Parity Rule:** $\\text{Even} \\times \\text{Even} = \\text{Even}$, $\\text{Odd} \\times \\text{Odd} = \\text{Even}$, and $\\text{Even} \\times \\text{Odd} = \\text{Odd}$ (just like $+1$ and $-1$ signs!).',
+      ],
       tinyExample:
         '$x^2$ and $\\cos x$ are even, whereas $x^3$ and $\\sin x$ are odd (so the symmetric integral $\\int_{-1}^{1} x^3\\,dx = 0$ immediately).',
+      howItConnects:
+        'Crushes symmetric-bell probability integrals (Standard Normal $\\phi(z)$ is even!) and high-order derivative PYQs like **GATE DA 2025 Q.14** in Ch.5.',
+      prerequisiteTerms: ['Domain'],
     },
     {
       term: 'Monotonic vs. Unimodal',
       symbol: '$\\nearrow$, $\\searrow$, or $\\nearrow\\!\\searrow$',
+      category: 'Calculus',
       plainEnglish:
-        'A monotonic function moves steadily in one direction (always climbing $\\nearrow$ or always falling $\\searrow$), whereas a unimodal function forms a single hill or valley — rising up to one peak and then falling.',
+        'A **monotonic** function moves steadily in one direction (always climbing $\\nearrow$ or always falling $\\searrow$), whereas a **unimodal** function forms a single hill or valley — rising up to one peak and then falling.',
+      whyItExists:
+        'Knowing whether a curve moves one way or bends once tells you immediately how many solutions $f(x) = c$ can have and whether a single peak/valley is guaranteed to be the global optimum.',
+      howItWorks: [
+        '**Strictly Monotonic:** Either $x_1 < x_2 \\implies f(x_1) < f(x_2)$ (strictly increasing) or $x_1 < x_2 \\implies f(x_1) > f(x_2)$ (strictly decreasing) — can cross any horizontal line at most once.',
+        '**Unimodal (Single Peak):** Rises on the left of a peak $x^*$ and falls on the right, so any height below the peak is hit **twice** — once on the uphill side and once on the downhill side.',
+      ],
       tinyExample:
         '$e^x$ is strictly monotonic (always increasing), while a weight-vs-age curve rising until age $50$ and falling after $50$ is unimodal.',
+      howItConnects:
+        'Directly tested in GATE DA curve-comparison questions (when $f(x_1) = f(x_2)$) and underpins unique roots (Ch.3 IVT) and convex loss bowls (Ch.6).',
+      prerequisiteTerms: ['Injective (One-to-One)'],
     },
     {
       term: 'Logarithm & Exponential',
       symbol: '$e^x,\\; \\ln x$',
+      category: 'Calculus',
       plainEnglish:
         'Exponentials grow by repeated multiplication (using Euler’s special base $e \\approx 2.718$), and the natural logarithm $\\ln x$ (short for $\\log_e x$) undoes $e^x$ by asking "what power of $e$ equals $x$?" — turning messy multiplications into clean additions.',
+      whyItExists:
+        'Multiplying $1{,}000$ small probabilities together in Machine Learning underflows to $0$ and is awful to differentiate. Taking $\\ln$ converts products into easy sums while keeping the exact same peak location because $\\ln$ is strictly increasing.',
+      howItWorks: [
+        '**Inverse Pair:** $e^{\\ln x} = x$ (for $x > 0$) and $\\ln(e^x) = x$ (for all $x \\in \\mathbb{R}$).',
+        '**Product-to-Sum & Power Laws:** $\\ln(ab) = \\ln a + \\ln b$, $\\ln(a/b) = \\ln a - \\ln b$, and $\\ln(a^k) = k\\ln a$.',
+        '**Base-Argument Swap Trick:** $a^{\\log_c b} = b^{\\log_c a}$ because taking $\\log_c$ of both sides gives $(\\log_c b)(\\log_c a)$.',
+      ],
       tinyExample:
         '$\\ln(a \\cdot b) = \\ln a + \\ln b$, and swapping base with log-argument gives $2^{\\log_{10} 5} = 5^{\\log_{10} 2}$ always.',
+      howItConnects:
+        'Powers $1^\\infty$ limits (Ch.2), log-likelihood MLE in Probability & ML, and binary-tree $\\log_2 n$ complexity in DSA.',
+      prerequisiteTerms: ['Euler’s Number & Exponential Function', 'Bijection (Invertible Function)'],
     },
     {
       term: 'Sigmoid Function',
       symbol: '$\\sigma(x) = \\frac{1}{1 + e^{-x}}$',
+      category: 'Calculus',
       plainEnglish:
-        'Think of Sigmoid as a smooth S-shaped squashing curve that turns any real score from $-\\infty$ to $+\\infty$ into a valid probability strictly between $0$ and $1$.',
+        'Think of **Sigmoid** as a smooth S-shaped squashing curve that turns any real score from $-\\infty$ to $+\\infty$ into a valid probability strictly between $0$ and $1$.',
+      whyItExists:
+        'A linear model $w^T x + b$ can output $-17$ or $+420$, which cannot be interpreted as a probability. Sigmoid smoothly compresses the entire real line into $(0, 1)$ while staying infinitely differentiable for Gradient Descent.',
+      howItWorks: [
+        '**Key Anchor Values:** $\\sigma(0) = 0.5$; as $x \\to +\\infty$, $e^{-x} \\to 0$ so $\\sigma(x) \\to 1$; as $x \\to -\\infty$, $e^{-x} \\to +\\infty$ so $\\sigma(x) \\to 0$.',
+        '**Reflection Identity:** $\\sigma(-x) = 1 - \\sigma(x)$ for every $x \\in \\mathbb{R}$.',
+        '**Self-Derivative Magic (Ch.4 preview):** $\\sigma\'(x) = \\sigma(x)(1 - \\sigma(x))$, which peaks at $0.25$ when $x = 0$.',
+      ],
       tinyExample: '$\\sigma(0) = 0.5$, and for every real number $x$, $\\sigma(x) + \\sigma(-x) = 1$.',
+      howItConnects:
+        'Directly tested in **GATE DA 2024 Q.33** (Sigmoid derivative) and forms the core of Logistic Regression and binary classification in Week 7.',
+      prerequisiteTerms: ['Euler’s Number & Exponential Function', 'Logarithm & Exponential'],
     },
     {
       term: 'ReLU (Rectified Linear Unit)',
       symbol: '$\\text{ReLU}(x) = \\max(x, 0)$',
+      category: 'Calculus',
       plainEnglish:
-        'In plain words, ReLU is a one-way gate used inside neural networks: negative inputs get clipped flat to $0$, while positive inputs pass straight through unchanged.',
+        'In plain words, **ReLU** is a one-way gate used inside neural networks: negative inputs get clipped flat to $0$, while positive inputs pass straight through unchanged.',
+      whyItExists:
+        'Deep neural networks trained with Sigmoid suffer from shrinking slopes (vanishing gradients). ReLU keeps a crisp constant slope of $1$ on the positive side while still adding the non-linearity networks need to learn complex patterns.',
+      howItWorks: [
+        '**Piecewise Formula:** $\\text{ReLU}(x) = 0$ if $x < 0$, and $\\text{ReLU}(x) = x$ if $x \\ge 0$.',
+        '**Continuity vs. Smoothness:** Continuous everywhere on $\\mathbb{R}$, yet has a sharp bend at $x = 0$ (left slope $0 \\neq$ right slope $1$), so it is NOT differentiable at $0$.',
+      ],
       tinyExample: '$\\text{ReLU}(-3) = 0$ (negative gets clipped) and $\\text{ReLU}(4) = 4$ (positive passes through).',
+      howItConnects:
+        'Tested directly in **GATE DA 2025 Q.48** (continuity/differentiability at $0$) and **GATE DA 2025 Q.42** (dead-ReLU backpropagation gradients).',
+      prerequisiteTerms: ['Domain'],
     },
     {
       term: 'Infinite Geometric Series',
       symbol: '$\\sum_{k=m}^{\\infty} r^k = \\frac{r^m}{1-r}$',
+      category: 'Calculus',
       plainEnglish:
-        'The big sigma $\\sum_{k=m}^{\\infty}$ means "add up the terms starting at $k = m$ and going forever." In a geometric series, each term is multiplied by the same constant ratio $r$; whenever $|r| < 1$ (meaning $-1 < r < 1$), the shrinking terms settle to exact $\\frac{\\text{first term}}{1 - r}$.',
+        'The big sigma $\\sum_{k=m}^{\\infty}$ means "add up the terms starting at $k = m$ and going forever." In a **geometric series**, each term is multiplied by the same constant ratio $r$; whenever $|r| < 1$ (meaning $-1 < r < 1$), the shrinking terms settle to exact $\\frac{\\text{first term}}{1 - r}$.',
+      whyItExists:
+        'Discrete probability distributions like Geometric($p$), recursive divide-and-conquer costs in DSA, and double-series PYQs all require adding infinitely many shrinking terms into one closed-form number.',
+      howItWorks: [
+        '**Convergence Gate ($|r| < 1$):** The infinite sum converges to a finite number **if and only if** $|r| < 1$; if $|r| \\ge 1$, the terms do not shrink to $0$ and the series diverges.',
+        '**Universal Formula:** Always identify the **first term** $a$ (plugging in the starting index $k = m$, NOT blindly assuming $a = 1$!) and common ratio $r$, then compute $\\frac{a}{1 - r}$.',
+        '**Differentiated Sibling:** $\\sum_{k=1}^{\\infty} k r^{k-1} = \\frac{1}{(1-r)^2}$ (used to derive the Geometric distribution mean $1/p$).',
+      ],
       tinyExample: '$\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\dots = \\frac{1/2}{1 - 1/2} = 1$.',
+      howItConnects:
+        'Directly solves **GATE DA 2026 Q.35** (double geometric sum), Geometric PMF normalization, and divide-and-conquer recurrences in DSA.',
+      prerequisiteTerms: ['Summation Notation (Sigma)'],
     },
     {
       term: 'Convergent vs. Divergent & Harmonic Series',
       symbol: '$\\sum_{n=1}^{\\infty} \\frac{1}{n} = +\\infty$',
+      category: 'Calculus',
       plainEnglish:
-        'A series converges if its running totals settle onto one finite number, and diverges if they grow without bound — remember the famous harmonic series ($1 + \\frac{1}{2} + \\frac{1}{3} + \\dots$) diverges to $+\\infty$ even though its individual terms $1/n$ shrink toward $0$.',
+        'A series **converges** if its running totals settle onto one finite number, and **diverges** if they grow without bound — remember the famous **harmonic series** ($1 + \\frac{1}{2} + \\frac{1}{3} + \\dots$) diverges to $+\\infty$ even though its individual terms $1/n$ shrink toward $0$.',
+      whyItExists:
+        'A classic beginner trap is thinking "the terms go to $0$, so the sum must be finite." Knowing the $p$-series boundary $p = 1$ separates finite sums from sneaky infinite blow-ups immediately.',
+      howItWorks: [
+        '**Necessary (Not Sufficient) Check:** If $\\lim_{n\\to\\infty} a_n \\neq 0$, the series **definitely diverges**; if $a_n \\to 0$, you still must check how fast it shrinks!',
+        '**The $p$-Series Ruler:** $\\sum_{n=1}^{\\infty} \\frac{1}{n^p}$ converges **if and only if** $p > 1$, and diverges whenever $p \\le 1$ (with the harmonic series $p = 1$ growing like $\\ln n$).',
+      ],
       tinyExample:
         '$\\sum_{n=1}^{\\infty} \\frac{1}{n^2}$ converges (exponent $p = 2 > 1$), while $\\sum_{n=1}^{\\infty} \\frac{1}{n}$ diverges ($p = 1$).',
+      howItConnects:
+        'Prevents divergence traps in Calculus series questions and explains why $H_n = \\sum_{k=1}^n \\frac{1}{k} = \\Theta(\\ln n)$ appears in Quicksort average-case analysis.',
+      prerequisiteTerms: ['Summation Notation (Sigma)', 'Infinite Geometric Series'],
     },
     {
       term: 'Separable vs. Coupled Double Sum',
       symbol: '$\\sum_i \\sum_j a_i b_j$',
+      category: 'Calculus',
       plainEnglish:
         'When the $i$ and $j$ ranges are fixed constants (independent of each other) and the formula splits as $a_i \\cdot b_j$, you can split the 2D sum into two separate 1D sums; if the inner bound depends on $i$ (coupled, like $j \\ge i$), you must sum the inner loop first.',
+      whyItExists:
+        '2D sums appear constantly in joint discrete probabilities and nested-loop runtime counts. Knowing when you can factor them into two 1D sums versus peeling the inner loop first turns intimidating grid sums into 2-line arithmetic.',
+      howItWorks: [
+        '**Separable Rule:** If $i$ and $j$ run over constant independent limits and terms factor as $a_i b_j$, then $\\sum_i \\sum_j a_i b_j = \\left(\\sum_i a_i\\right)\\left(\\sum_j b_j\\right)$.',
+        '**Coupled Rule (Nested Loop):** When the inner limit mentions the outer variable (e.g., $\\sum_{i=1}^{\\infty}\\sum_{j=i}^{\\infty}$), treat $i$ as a frozen constant, evaluate the inner $j$-sum into a formula of $i$, and then evaluate the outer $i$-sum.',
+      ],
       tinyExample:
         '$\\sum_{i=0}^{\\infty}\\sum_{j=1}^{\\infty} 2^{-i}3^{-j} = \\left(\\sum_{i=0}^{\\infty}2^{-i}\\right)\\left(\\sum_{j=1}^{\\infty}3^{-j}\\right) = 2 \\times 0.5 = 1$.',
+      howItConnects:
+        'Directly solves **GATE DA 2026 Q.35** (coupled infinite double geometric series) and nested-loop Big-O summations in DSA.',
+      prerequisiteTerms: ['Summation Notation (Sigma)', 'Infinite Geometric Series'],
     },
   ],
   generatorId: 'double-series-gen',

@@ -35,77 +35,188 @@ const chapter1: ChapterData = {
     {
       term: 'Sample Space',
       symbol: '$\\Omega$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'Think of this as the complete menu of every single outcome an experiment could possibly produce. Before you count a subset of outcomes, you always want to know the exact size $|\\Omega|$ of your whole universe.',
+        'Think of the **sample space** $\\Omega$ as the complete menu of every single outcome an experiment could possibly produce. Before you count a subset of outcomes, you always want to know the exact size $|\\Omega|$ of your whole universe.',
+      whyItExists:
+        'Every finite probability is a fraction $\\frac{\\text{favorable}}{\\text{total}}$. Without pinning down the exact denominator $|\\Omega|$ — and checking whether outcomes are equally likely — every probability calculation is guesswork.',
+      howItWorks: [
+        '**Symbol Decoding:** Capital Omega $\\Omega$ is the set of all possible outcomes; vertical bars $|\\Omega|$ count how many elements sit inside $\\Omega$.',
+        '**Equally Likely Shortcut:** Whenever every outcome in $\\Omega$ has identical probability, $P(A) = \\frac{|A|}{|\\Omega|}$ directly.',
+      ],
       tinyExample: 'Rolling one fair die gives $\\Omega = \\{1, 2, 3, 4, 5, 6\\}$, so $|\\Omega| = 6$.',
+      howItConnects:
+        'Ground floor of every counting and probability question in Module 2 and discrete/continuous distributions in Module 3.',
     },
     {
       term: 'Multiplication Rule',
+      category: 'Probability & Stats',
       plainEnglish:
-        'When a choice happens in independent stages—pick A, then pick B—you multiply the number of options at each stage instead of adding them.',
+        'When a choice happens in independent stages — pick A, then pick B — you **multiply** the number of options at each stage instead of adding them.',
+      whyItExists:
+        'Listing combinations by hand becomes impossible as soon as there are more than a dozen paths. Multiplying stage counts lets you count millions of arrangements or feature combinations in one line.',
+      howItWorks: [
+        '**Sequential Stages:** If Stage 1 has $a$ options and (for every Stage-1 choice) Stage 2 has $b$ options, total complete paths $= a \\times b$.',
+        '**Multiply vs. Add:** Multiply for "Stage 1 **AND** Stage 2"; add for mutually exclusive "Case 1 **OR** Case 2".',
+      ],
       tinyExample: 'Picking $1$ of $3$ shirts and $1$ of $4$ trousers gives $3 \\times 4 = 12$ outfits.',
+      howItConnects:
+        'Builds permutations, power sets ($2^n$), and multi-step probability trees across Module 2 and DSA combinatorics.',
+      prerequisiteTerms: ['Sample Space'],
     },
     {
       term: 'Permutation',
       symbol: '$P(n, r)$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'An ordered arrangement of $r$ items chosen from $n$ distinct items. Use permutations whenever swapping two people or labels creates a genuinely different outcome (like President vs. Vice-President).',
+        'An **ordered arrangement** of $r$ items chosen from $n$ distinct items. Use permutations whenever swapping two people or labels creates a genuinely different outcome (like President vs. Vice-President).',
+      whyItExists:
+        'Many counting problems care about rank, seating order, or password character positions — where `AB` and `BA` are two distinct outcomes that must both be counted.',
+      howItWorks: [
+        '**Formula:** $P(n, r) = \\frac{n!}{(n - r)!} = n(n - 1)\\cdots(n - r + 1)$ (multiplying $r$ shrinking choices via the Multiplication Rule).',
+        '**Full Arrangement ($r = n$):** Arranging all $n$ distinct items in a line gives exact $n!$ permutations.',
+      ],
       tinyExample: 'Awarding Gold and Silver medals among $5$ runners gives $P(5,2) = 5 \\times 4 = 20$ ways.',
+      howItConnects:
+        'Directly powers ordered sample spaces, bijection counting ($n!$), and cycle/involution counting (**GATE DA 2026 Q.33**).',
+      prerequisiteTerms: ['Factorial', 'Multiplication Rule'],
     },
     {
       term: 'Combination',
       symbol: '$\\binom{n}{r}$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'An unordered team of $r$ items picked from $n$ distinct items. Because the internal order does not matter, you take the ordered count $P(n,r)$ and divide out the $r!$ ways the same team can be shuffled.',
+        'An **unordered team** of $r$ items picked from $n$ distinct items. Because the internal order does not matter, you take the ordered count $P(n,r)$ and divide out the $r!$ ways the same team can be shuffled.',
+      whyItExists:
+        'When selecting committees, subsets, card hands, or choosing which $k$ of $n$ coin tosses land Heads, reordering the chosen items does NOT create a new outcome — so dividing by $r!$ removes duplicate shuffles.',
+      howItWorks: [
+        '**Formula ("$n$ choose $r$"):** $\\binom{n}{r} = \\frac{n!}{r!(n - r)!}$, with symmetry $\\binom{n}{r} = \\binom{n}{n - r}$ and boundary values $\\binom{n}{0} = \\binom{n}{n} = 1$.',
+        '**Order Check:** Ask "if I swap two chosen items, is it a different outcome?" — if **No**, use $\\binom{n}{r}$; if **Yes**, use $P(n, r)$.',
+      ],
       tinyExample: 'Picking a $2$-person study pair from $5$ students gives $\\binom{5}{2} = \\frac{5 \\times 4}{2} = 10$ teams.',
+      howItConnects:
+        'Core coefficient inside the Binomial PMF $\\binom{n}{k}p^k(1-p)^{n-k}$, Stars-and-Bars, and involution pair-counting (**GATE DA 2026 Q.33**).',
+      prerequisiteTerms: ['Factorial', 'Permutation'],
     },
     {
       term: 'Power Set & Subset Count',
       symbol: '$|\\mathcal{P}(S)| = 2^{|S|}$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'Every element in a set $S$ faces a simple binary toggle: either it is IN your subset or it is OUT. Multiplying $2$ choices per element gives $2^{|S|}$ subsets total—and subtracting $1$ removes the empty set $\\emptyset$.',
+        'Every element in a set $S$ faces a simple binary toggle: either it is **IN** your subset or it is **OUT**. Multiplying $2$ choices per element gives $2^{|S|}$ subsets total — and subtracting $1$ removes the empty set $\\emptyset$.',
+      whyItExists:
+        'Counting feature subsets in Machine Learning, boolean functions, or random subsets of $\\{1, \\dots, n\\}$ instantly becomes a clean power of $2$ instead of summing $\\sum_{k=0}^n \\binom{n}{k}$.',
+      howItWorks: [
+        '**Symbol Decoding:** $\\mathcal{P}(S)$ is the set of ALL subsets of $S$ (including $\\emptyset$ and $S$ itself); $|S| = n$ is the size of $S$.',
+        '**Non-Empty Subset Rule:** Always check whether $\\emptyset$ is excluded — if the problem says "non-empty subset", subtract $1$ to get $2^n - 1$!',
+      ],
       tinyExample: 'For $S = \\{1, 2, 3\\}$, there are $2^3 = 8$ subsets and $2^3 - 1 = 7$ non-empty subsets.',
+      howItConnects:
+        'Directly solves **GATE DA 2026 Q.19** (non-empty subsets of $\\{1, \\dots, 2026\\}$ with even product).',
+      prerequisiteTerms: ['Multiplication Rule', 'Combination'],
     },
     {
       term: 'Complement Counting',
       symbol: '$|A| = |\\Omega| - |A^c|$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'Instead of painfully counting all the messy ways an event can happen, you count the tiny opposite world where it completely fails, then subtract from the total.',
+        'Instead of painfully counting all the messy ways an event can happen, you count the tiny **opposite world** where it completely fails, then subtract from the total.',
+      whyItExists:
+        'Phrases like "at least one", "even product", or "not all same" explode into dozens of overlapping cases if counted directly. Flipping to the opposite ("none at all" / "all odd") collapses the problem to one term.',
+      howItWorks: [
+        '**Symbol Decoding:** $A^c$ (read "$A$ complement") is every outcome in $\\Omega$ that is NOT in $A$, so $A$ and $A^c$ partition $\\Omega$ with zero overlap.',
+        '**Exam Trigger Phrases:** Spot "at least one", "even product" (opposite: all odd!), or "at least one collision" (opposite: all distinct!) and flip immediately.',
+      ],
       tinyExample: 'Among $7$ non-empty subsets of $\\{1,2,3\\}$, $3$ use only odd numbers, so $7 - 3 = 4$ have an even product.',
+      howItConnects:
+        'Crushes **GATE DA 2026 Q.19** (even subset products) and generalizes to the Complement Product Rule $1 - (1-p)^n$ in Ch.3.',
+      prerequisiteTerms: ['Sample Space', 'Power Set & Subset Count'],
     },
     {
       term: 'Stars-and-Bars',
       symbol: '$\\binom{n+k-1}{k-1}$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'A visual trick for distributing $n$ identical units (stars) into $k$ distinct bins by placing $k-1$ vertical divider bars between them. Notice you always use $k-1$ bars—one fewer than the number of bins!',
+        'A visual trick for distributing $n$ **identical** units (stars) into $k$ **distinct** bins by placing $k-1$ vertical divider bars between them. Notice you always use $k-1$ bars — one fewer than the number of bins!',
+      whyItExists:
+        'Counts non-negative integer solutions to $x_1 + x_2 + \\dots + x_k = n$ (like word-count vectors, identical balls in distinct boxes, or polynomial monomials) in a single binomial coefficient.',
+      howItWorks: [
+        '**Non-Negative ($x_i \\ge 0$, empty bins allowed):** Arrange $n$ stars and $k - 1$ bars in $\\binom{n + k - 1}{k - 1}$ ways.',
+        '**Strictly Positive ($x_i \\ge 1$, every bin gets $\\ge 1$):** Pre-drop $1$ star into each of the $k$ bins first, leaving $n - k$ stars to distribute freely: $\\binom{(n - k) + k - 1}{k - 1} = \\binom{n - 1}{k - 1}$.',
+        '**Custom Lower Bounds ($x_i \\ge c_i$):** Substitute $y_i = x_i - c_i \\ge 0$ to reduce the target sum to $n - \\sum c_i$ and apply the standard formula!',
+      ],
       tinyExample: 'Non-negative integer solutions to $x_1 + x_2 + x_3 = 5$: $\\binom{5+3-1}{3-1} = \\binom{7}{2} = 21$.',
+      howItConnects:
+        'Classic GATE DA combinatorics staple for integer-equation counts and distributing identical resources across labeled buckets.',
+      prerequisiteTerms: ['Combination'],
     },
     {
       term: 'Inclusion-Exclusion Principle',
       symbol: '$|A \\cup B| = |A| + |B| - |A \\cap B|$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'A bookkeeping correction for overlapping sets: if you simply add $|A| + |B|$, everyone sitting in the overlap gets counted twice, so you subtract pairwise overlaps, add back triple overlaps, and alternate.',
+        'A bookkeeping correction for **overlapping sets**: if you simply add $|A| + |B|$, everyone sitting in the overlap gets counted twice, so you subtract pairwise overlaps, add back triple overlaps, and alternate.',
+      whyItExists:
+        'Naive addition overcounts elements belonging to multiple categories (like numbers divisible by both $3$ and $5$, or events that are not mutually exclusive). Inclusion-Exclusion fixes the overlap exactly.',
+      howItWorks: [
+        '**Symbol Decoding:** $\\cup$ means "union (OR)" and $\\cap$ means "intersection (AND / overlap)".',
+        '**3-Set Alternating Pattern:** $|A \\cup B \\cup C| = \\sum |A_i| - \\sum |A_i \\cap A_j| + |A \\cap B \\cap C|$ (add singles, subtract pairs, add triples).',
+      ],
       tinyExample: 'In $\\{1,\\dots,60\\}$, multiples of $3$ or $5$ equal $20 + 12 - 4 = 28$.',
+      howItConnects:
+        'Directly transfers to Probability’s union law $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$ in Ch.2 and derangement/onto counting.',
+      prerequisiteTerms: ['Sample Space', 'Complement Counting'],
     },
     {
       term: 'Bijection',
       symbol: '$f: A \\to B$',
+      category: 'Probability & Stats',
       plainEnglish:
         'A perfect one-to-one pairing between two sets where every input gets its own unique partner and nothing in $B$ is left out. On $\\{1,\\dots,n\\}$, a bijection is simply a rearrangement (permutation) of the $n$ elements.',
+      whyItExists:
+        'If two finite sets have a bijection between them, they MUST have the exact same size — letting you count a hard set by pairing it 1-to-1 with an easy set (like binary strings or stars-and-bars)!',
+      howItWorks: [
+        '**On a Finite Set of Size $n$:** A bijection $f: \\{1,\\dots,n\\} \\to \\{1,\\dots,n\\}$ is literally one of the $n!$ permutations.',
+        '**Invertible Guarantee:** Every bijection has a unique inverse $f^{-1}$ that reverses every arrow cleanly.',
+      ],
       tinyExample: 'Swapping $1 \\leftrightarrow 2$ and keeping $3$ fixed is a bijection on $\\{1, 2, 3\\}$.',
+      howItConnects:
+        'Links Module 1 functions straight into permutation/involution counting (**GATE DA 2026 Q.33**).',
+      prerequisiteTerms: ['Permutation'],
     },
     {
       term: 'Fixed Point & 2-Cycle',
+      category: 'Probability & Stats',
       plainEnglish:
-        'In a permutation, a fixed point stays right where it started ($f(a)=a$), while a 2-cycle is a mutual buddy swap ($f(a)=b$ and $f(b)=a$). Breaking a permutation into cycles makes counting self-inverse maps effortless.',
+        'In a permutation, a **fixed point** stays right where it started ($f(a)=a$), while a **2-cycle** is a mutual buddy swap ($f(a)=b$ and $f(b)=a$). Breaking a permutation into cycles makes counting self-inverse maps effortless.',
+      whyItExists:
+        'Every permutation splits cleanly into non-overlapping loops (cycles). Recognizing which cycle lengths are allowed (only length $1$ and length $2$ for involutions!) turns abstract function conditions into elementary pairing counts.',
+      howItWorks: [
+        '**Fixed Point (1-Cycle):** $f(a) = a$ — element maps directly to itself.',
+        '**Transposition (2-Cycle):** $f(a) = b$ and $f(b) = a$ ($a \\neq b$) — applying $f$ twice returns both $a$ and $b$ home.',
+        '**Counting $k$ Disjoint 2-Cycles:** Choose $2k$ elements in $\\binom{n}{2k}$ ways and pair them up in $\\frac{(2k)!}{2^k k!}$ ways (dividing by $2^k$ for swap order and $k!$ for pair order).',
+      ],
       tinyExample: 'In $f(1)=2, f(2)=1, f(3)=3$, element $3$ is a fixed point and $(1\\,2)$ is a $2$-cycle.',
+      howItConnects:
+        'Essential building block for counting involutions in **GATE DA 2026 Q.33**.',
+      prerequisiteTerms: ['Bijection', 'Combination'],
     },
     {
       term: 'Involution',
       symbol: '$f(f(n)) = n$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'A bijection that undoes itself when you apply it twice—just like toggling a light switch twice brings you back to where you started. It can only contain fixed points and disjoint $2$-cycles.',
+        'A bijection that undoes itself when you apply it twice — just like toggling a light switch twice brings you back to where you started. It can only contain **fixed points** and disjoint **$2$-cycles**.',
+      whyItExists:
+        'Counting how many self-inverse permutations exist on $n$ elements is a classic recurrence and pairing problem directly tested in GATE DA.',
+      howItWorks: [
+        '**Cycle Restriction:** Because $f^2(x) = x$, every cycle length must divide $2$ — so ONLY $1$-cycles (fixed points) and $2$-cycles (mutual swaps) are allowed!',
+        '**Fast Recurrence ($I_n$):** Element $n$ either stays fixed ($I_{n-1}$ ways for the rest) OR swaps with one of the other $n - 1$ elements ($(n - 1)I_{n-2}$ ways), giving $I_n = I_{n-1} + (n - 1)I_{n-2}$ with $I_0 = 1, I_1 = 1$.',
+      ],
       tinyExample: 'On $\\{1, 2, 3, 4\\}$, there are $I_4 = 1 + 6 + 3 = 10$ involutions.',
+      howItConnects:
+        'Directly solves **GATE DA 2026 Q.33** (counting involutions via $I_n = I_{n-1} + (n-1)I_{n-2}$).',
+      prerequisiteTerms: ['Bijection', 'Fixed Point & 2-Cycle'],
     },
   ],
   generatorId: 'stars-bars-gen',
@@ -727,79 +838,188 @@ const chapter2: ChapterData = {
     {
       term: 'Probability Space',
       symbol: '$(\\Omega, \\mathcal{F}, P)$',
+      category: 'Probability & Stats',
       plainEnglish:
         'The formal three-piece home of any random experiment: the sample space $\\Omega$ of all outcomes, the family $\\mathcal{F}$ of valid events, and the probability rule $P$ that pours $1.0$ total weight across them.',
+      whyItExists:
+        'Replaces vague guesses like "pretty likely" with three exact Kolmogorov accounting axioms ($P \\ge 0$, $P(\\Omega) = 1$, disjoint additivity) from which every probability identity follows logically.',
+      howItWorks: [
+        '**The 3 Kolmogorov Axioms:** (1) $P(A) \\ge 0$ for every event $A$, (2) $P(\\Omega) = 1$, and (3) for pairwise disjoint events, $P(\\bigcup A_i) = \\sum P(A_i)$.',
+        '**Immediate Consequences:** $0 \\le P(A) \\le 1$, $P(\\emptyset) = 0$, and $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.',
+      ],
       tinyExample: 'A fair coin flip uses $\\Omega = \\{H, T\\}$ with $P(\\{H\\}) = P(\\{T\\}) = 0.5$.',
+      howItConnects:
+        'Foundation of every probability theorem in Modules 2–5 and probabilistic Machine Learning classifiers.',
     },
     {
       term: 'Event & Complement',
       symbol: '$A, \\; A^c$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'An event $A$ is any subset of outcomes you care about, and its complement $A^c$ is everything else in $\\Omega$ where $A$ does not happen. Since $A$ and $A^c$ split the $1.0$ budget cleanly, $P(A^c) = 1 - P(A)$.',
+        'An **event** $A$ is any subset of outcomes you care about, and its **complement** $A^c$ is everything else in $\\Omega$ where $A$ does not happen. Since $A$ and $A^c$ split the $1.0$ budget cleanly, $P(A^c) = 1 - P(A)$.',
+      whyItExists:
+        'Splitting the universe cleanly into "happens" ($A$) vs. "fails" ($A^c$) lets you compute hard probabilities by subtracting the much simpler opposite event from $1$.',
+      howItWorks: [
+        '**Exact Partition:** $A \\cap A^c = \\emptyset$ and $A \\cup A^c = \\Omega$, forcing $P(A) + P(A^c) = 1$.',
+        '**De Morgan’s Flip Laws:** $(A \\cup B)^c = A^c \\cap B^c$ ("neither A nor B") and $(A \\cap B)^c = A^c \\cup B^c$ ("not both").',
+      ],
       tinyExample: 'If $P(\\text{rain}) = 0.35$, then $P(\\text{no rain}) = 1 - 0.35 = 0.65$.',
+      howItConnects:
+        'Used constantly in union/intersection probability puzzles and "at least one" complement products in Ch.3.',
+      prerequisiteTerms: ['Probability Space'],
     },
     {
       term: 'Mutually Exclusive (Disjoint) Events',
       symbol: '$A \\cap B = \\emptyset$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'Two events that can never happen at the same time—there is zero overlap between them. Because they share no outcomes, you can add their probabilities directly: $P(A \\cup B) = P(A) + P(B)$.',
+        'Two events that can **never happen at the same time** — there is zero overlap between them. Because they share no outcomes, you can add their probabilities directly: $P(A \\cup B) = P(A) + P(B)$.',
+      whyItExists:
+        'Knowing when events have zero overlap tells you when plain addition is legal — and prevents the #1 GATE probability confusion between "mutually exclusive" and "independent"!',
+      howItWorks: [
+        '**Zero Overlap:** $A \\cap B = \\emptyset \\implies P(A \\cap B) = 0$ and $P(A \\cup B) = P(A) + P(B)$.',
+        '**Disjoint $\\neq$ Independent!** If $P(A) > 0$ and $P(B) > 0$ are disjoint, knowing $A$ occurred *guarantees* $B$ did NOT ($P(B \\mid A) = 0 \\neq P(B)$), so they are strongly *dependent*!',
+      ],
       tinyExample: 'In $3$ coin tosses, "at least $2$ heads" and "at least $2$ tails" cannot both happen, so $P(T \\cap S) = 0$.',
+      howItConnects:
+        'Frequently tested in GATE DA probability MSQs distinguishing disjointness from independence.',
+      prerequisiteTerms: ['Probability Space'],
     },
     {
       term: 'Exhaustive Partition',
       symbol: '$\\{H_1, \\dots, H_k\\}$',
+      category: 'Probability & Stats',
       plainEnglish:
         'A set of hypotheses that do not overlap at all and together cover $100\\%$ of the sample space ($\\sum P(H_i) = 1$). Every single outcome falls into one and only one slice.',
+      whyItExists:
+        'Lets you slice a complicated probability problem into clean, non-overlapping scenarios (like Disease vs. Healthy, or Box 1 / Box 2 / Box 3) so you can apply Total Probability and Bayes’ Theorem.',
+      howItWorks: [
+        '**Two Conditions:** Pairwise disjoint ($H_i \\cap H_j = \\emptyset$ for $i \\neq j$) AND exhaustive ($\\bigcup_{i=1}^k H_i = \\Omega$).',
+        '**Budget Check:** The prior weights MUST satisfy $\\sum_{i=1}^k P(H_i) = 1$.',
+      ],
       tinyExample: 'Every patient is either sick ($D$) or healthy ($\\bar{D}$): $P(D) + P(\\bar{D}) = 1$.',
+      howItConnects:
+        'Mandatory setup for every Law of Total Probability and Bayes’ Theorem question in GATE DA.',
+      prerequisiteTerms: ['Mutually Exclusive (Disjoint) Events', 'Summation Notation (Sigma)'],
     },
     {
       term: 'Conditional Probability',
       symbol: '$P(A \\mid B)$',
+      category: 'Probability & Stats',
       plainEnglish:
         'The updated probability of $A$ once you know for sure that $B$ occurred. Think of it as crossing out everything outside $B$ and rescaling what survives inside $B$ so the new total equals $1$.',
+      whyItExists:
+        'New evidence shrinks the set of possible worlds. Conditional probability tells you the exact mathematical rule for updating probabilities as soon as partial information arrives.',
+      howItWorks: [
+        '**Exact Ratio Formula:** $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$ (defined whenever $P(B) > 0$).',
+        '**Direction Matters!** $P(A \\mid B)$ ("$A$ given $B$") and $P(B \\mid A)$ ("$B$ given $A$") are almost never equal — flipping them requires Bayes’ Theorem!',
+      ],
       tinyExample: 'On a fair die, $P(X=6 \\mid \\text{even}) = \\frac{1/6}{3/6} = \\frac{1}{3}$.',
+      howItConnects:
+        'Directly drives Bayes’ Theorem, Markov chains, Naive Bayes, and Bayesian Networks across GATE DA.',
+      prerequisiteTerms: ['Probability Space', 'Conditional Probability & Bayes’ Rule'],
     },
     {
       term: 'Multiplication (Chain) Rule',
       symbol: '$P(A \\cap B) = P(A \\mid B)P(B)$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'A step-by-step recipe for finding the chance that two events both happen: first land inside $B$, then multiply by the chance of landing in $A$ given you are already in $B$.',
+        'A step-by-step recipe for finding the chance that two events **both** happen: first land inside $B$, then multiply by the chance of landing in $A$ given you are already in $B$.',
+      whyItExists:
+        'Computing joint probabilities directly is often hard when draws happen without replacement or in sequential stages. Multiplying along tree branches computes $P(A \\cap B \\cap C)$ cleanly step by step.',
+      howItWorks: [
+        '**Two-Event Form:** $P(A \\cap B) = P(B)\\,P(A \\mid B) = P(A)\\,P(B \\mid A)$ (valid even when $A$ and $B$ are dependent!).',
+        '**$n$-Event Chain:** $P(A_1 \\cap A_2 \\cap A_3) = P(A_1)\\,P(A_2 \\mid A_1)\\,P(A_3 \\mid A_1 \\cap A_2)$.',
+      ],
       tinyExample: 'Drawing $2$ Aces without replacement: $\\frac{4}{52} \\times \\frac{3}{51} = \\frac{1}{221}$.',
+      howItConnects:
+        'Forms the numerator of Bayes’ Theorem and builds full joint probability factorizations in Bayesian Networks (Module 15).',
+      prerequisiteTerms: ['Conditional Probability'],
     },
     {
       term: 'Prior Probability',
       symbol: '$P(H_i)$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'Your baseline belief (or population prevalence) in hypothesis $H_i$ before you look at any new test result or clue.',
+        'Your **baseline belief** (or population prevalence) in hypothesis $H_i$ *before* you look at any new test result or clue.',
+      whyItExists:
+        'Ignoring the base rate (prior) causes the famous base-rate fallacy: even a $99\\%$ accurate test produces mostly false alarms if the disease itself is super rare ($0.1\\%$ prior)!',
+      howItWorks: [
+        '**Before Evidence:** Depends purely on background class frequency or domain knowledge, never on the observed evidence $E$.',
+        '**Role in Bayes:** Multiplies the likelihood $P(E \\mid H_i)$ to form the unnormalized joint weight $P(E \\cap H_i)$.',
+      ],
       tinyExample: 'If $30\\%$ of a clinic’s visitors have disease $D$, the prior is $P(D) = 0.30$.',
+      howItConnects:
+        'Class priors $P(C_k)$ appear in every Bayes medical-test PYQ, Naive Bayes, and MAP classification.',
+      prerequisiteTerms: ['Exhaustive Partition', 'Conditional Probability & Bayes’ Rule'],
     },
     {
       term: 'Likelihood',
       symbol: '$P(E \\mid H_i)$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'The forward chance of observing evidence $E$ assuming hypothesis $H_i$ is actually true. Be careful not to confuse this with the reversed posterior $P(H_i \\mid E)$!',
+        'The **forward chance** of observing evidence $E$ assuming hypothesis $H_i$ is actually true. Be careful not to confuse this with the reversed posterior $P(H_i \\mid E)$!',
+      whyItExists:
+        'In science and Machine Learning, it is easy to model how a true cause generates data (e.g., how likely a spam email is to contain `"FREE"`). Likelihood captures that forward data-generating probability.',
+      howItWorks: [
+        '**Forward Direction:** Conditioned on the hypothesis $H_i$ (the cause), measuring the probability of the observed data $E$ (the effect).',
+        '**Need Not Sum to 1 Across $i$:** $P(E \\mid H_1) + P(E \\mid H_2)$ does NOT have to equal $1$ — each is a separate conditional world!',
+      ],
       tinyExample: 'If a test flags $80\\%$ of sick patients, the likelihood is $P(+ \\mid D) = 0.80$.',
+      howItConnects:
+        'Pairs with Priors inside Bayes’ Theorem and becomes the objective maximized in Maximum Likelihood Estimation (MLE).',
+      prerequisiteTerms: ['Conditional Probability', 'Prior Probability'],
     },
     {
       term: 'Posterior Probability',
       symbol: '$P(H_i \\mid E)$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'Your revised belief in hypothesis $H_i$ after combining your prior with the observed evidence $E$ via Bayes’ Theorem.',
+        'Your **revised belief** in hypothesis $H_i$ *after* combining your prior with the observed evidence $E$ via Bayes’ Theorem.',
+      whyItExists:
+        'Doctors, spam filters, and classifiers rarely want $P(\\text{symptom} \\mid \\text{disease})$ — they need the reversed diagnosis $P(\\text{disease} \\mid \\text{symptom})$, which is the posterior.',
+      howItWorks: [
+        '**Bayes’ Formula:** $P(H_i \\mid E) = \\frac{P(E \\mid H_i)\\,P(H_i)}{\\sum_j P(E \\mid H_j)\\,P(H_j)} = \\frac{\\text{Prior} \\times \\text{Likelihood}}{\\text{Total Evidence } P(E)}$.',
+        '**Proportionality Shortcut:** Across competing hypotheses $H_i$, the denominator $P(E)$ is identical, so $\\text{Posterior} \\propto \\text{Prior} \\times \\text{Likelihood}$!',
+      ],
       tinyExample: 'With $240$ true positives and $70$ false positives, the posterior is $P(D \\mid +) = \\frac{240}{310} \\approx 0.774$.',
+      howItConnects:
+        'Directly tested in GATE DA Bayes NAT problems and decides the winning class in MAP and Naive Bayes classifiers.',
+      prerequisiteTerms: ['Prior Probability', 'Likelihood', 'Conditional Probability & Bayes’ Rule'],
     },
     {
       term: 'Sensitivity & False Positive Rate (FPR)',
       symbol: '$P(+\\mid D), \\; P(+\\mid \\bar{D})$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'Sensitivity is how reliably a test catches a true case (true positive rate), while FPR is how often it raises a false alarm on a healthy person.',
+        '**Sensitivity** is how reliably a test catches a true case (true positive rate / recall), while **FPR** is how often it raises a false alarm on a healthy person.',
+      whyItExists:
+        'Real diagnostic tests and binary ML classifiers make two distinct kinds of errors (misses vs. false alarms). Separating Sensitivity from FPR lets you plug exact test specs into Bayes’ Theorem and ROC curves.',
+      howItWorks: [
+        '**Sensitivity (TPR / Recall):** $P(+ \\mid D) = \\frac{\\text{TP}}{\\text{TP} + \\text{FN}}$ (missed rate is $1 - \\text{Sensitivity}$).',
+        '**False Positive Rate (FPR):** $P(+ \\mid \\bar{D}) = \\frac{\\text{FP}}{\\text{FP} + \\text{TN}} = 1 - \\text{Specificity}$ (where Specificity $= P(- \\mid \\bar{D})$).',
+      ],
       tinyExample: 'Sensitivity $80\\%$ and FPR $10\\%$ mean $240/300$ sick and $70/700$ healthy people test positive.',
+      howItConnects:
+        'Directly translates word-problem wording in GATE DA Bayes questions and confusion-matrix metrics in Module 14 ML.',
+      prerequisiteTerms: ['Likelihood', 'Posterior Probability'],
     },
     {
       term: 'MAP Classifier & Misclassification Risk',
       symbol: '$\\hat{y}(x) = \\arg\\max_c P(C_c \\mid x)$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'The Bayes-optimal decision rule always predicts whichever class has the highest posterior probability at $x$; its exact error rate at $x$ is simply the leftover probability of the losing class(es).',
+        'The **Bayes-optimal (MAP) decision rule** always predicts whichever class has the highest posterior probability at $x$; its exact error rate at $x$ is simply the leftover probability of the losing class(es).',
+      whyItExists:
+        'Proves the theoretical best accuracy any classifier can ever achieve on a data distribution (the Bayes error floor) — no ML model can beat picking the highest posterior class!',
+      howItWorks: [
+        '**Decision Rule:** Pick class $\\hat{y}(x) = \\arg\\max_c P(C_c \\mid x) = \\arg\\max_c [P(x \\mid C_c)\\,P(C_c)]$ (dropping the shared $P(x)$ denominator!).',
+        '**Pointwise Error Rate:** $\\text{Error}(x) = 1 - \\max_c P(C_c \\mid x)$; integrating $\\text{Error}(x)\\,p(x)$ over all $x$ gives total Bayes risk.',
+      ],
       tinyExample: 'If $P(C_1 \\mid x) = 0.60$ and $P(C_2 \\mid x) = 0.40$, MAP picks $C_1$ with error probability $0.40$.',
+      howItConnects:
+        'Directly bridges Module 2 Bayes’ Theorem to Naive Bayes, LDA/QDA, and Bayes-optimal risk questions in Module 14 ML.',
+      prerequisiteTerms: ['Posterior Probability'],
     },
   ],
   generatorId: 'bayes-posterior-gen',
@@ -1358,72 +1578,172 @@ const chapter3: ChapterData = {
     {
       term: 'Independent Events',
       symbol: '$A \\perp B$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'Two events where learning that $B$ happened gives you zero new information about $A$: your odds of $A$ stay untouched ($P(A \\mid B) = P(A)$), which means their joint chance simply multiplies: $P(A \\cap B) = P(A)P(B)$.',
+        'Two events where learning that $B$ happened gives you **zero new information** about $A$: your odds of $A$ stay untouched ($P(A \\mid B) = P(A)$), which means their joint chance simply multiplies: $P(A \\cap B) = P(A)P(B)$.',
+      whyItExists:
+        'Without independence, tracking $100$ coin flips or $100$ training samples requires exponentially many joint probabilities. Independence collapses joint probabilities into simple products.',
+      howItWorks: [
+        '**Algebraic Definition:** $A \\perp B \\iff P(A \\cap B) = P(A)\\,P(B)$ (always verify algebraically rather than trusting gut feeling!).',
+        '**Automatic Complement Transfer:** If $A \\perp B$, then $A \\perp B^c$, $A^c \\perp B$, and $A^c \\perp B^c$ all hold automatically.',
+      ],
       tinyExample: 'Two fair coin tosses: $P(H_1 \\cap H_2) = \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$.',
+      howItConnects:
+        'Powers i.i.d. datasets, **GATE DA 2025 Q.45** (100 dice rolls), and every multi-trial distribution in Module 3.',
+      prerequisiteTerms: ['Conditional Probability & Bayes’ Rule', 'Independent & Identically Distributed (i.i.d.)'],
     },
     {
       term: 'Pairwise Independence',
       symbol: '$P(A_i \\cap A_j) = P(A_i)P(A_j)$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'Every pair of events looks independent when checked two at a time—yet groups of three or more can still be secretly linked!',
+        'Every pair of events looks independent when checked **two at a time** — yet groups of three or more can still be secretly linked!',
+      whyItExists:
+        'Exposes a classic GATE DA MSQ trap: checking only pairs is NOT enough to prove full mutual independence for $3$ or more events.',
+      howItWorks: [
+        '**Pair Check Only:** Requires $P(A_i \\cap A_j) = P(A_i)P(A_j)$ for every $i \\neq j$, which gives $\\binom{n}{2}$ equations.',
+        '**Why It Still Matters:** Pairwise independence is *already* enough to make variances add cleanly ($\\text{Var}(\\sum X_i) = \\sum \\text{Var}(X_i)$)!',
+      ],
       tinyExample: 'In $2$ fair coins, $A=H_1$, $B=H_2$, and $C=\\text{match}$ are pairwise independent, even though $A$ and $B$ together force $C$.',
+      howItConnects:
+        'Directly tested in GATE DA independence MSQs and pairwise-uncorrelated variance problems in Module 4.',
+      prerequisiteTerms: ['Independent Events'],
     },
     {
       term: 'Mutual Independence',
       symbol: '$P(\\bigcap_{i \\in S} A_i) = \\prod_{i \\in S} P(A_i)$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'The gold standard of full independence: not only must every pair multiply cleanly, but every triple, quadruple, and larger subset must factor into a product too.',
+        'The gold standard of **full independence**: not only must every pair multiply cleanly, but every triple, quadruple, and larger subset must factor into a product too.',
+      whyItExists:
+        'Multiplying $n$ event probabilities together (such as $P(A_1^c \\cap \\dots \\cap A_n^c) = \\prod(1 - p_i)$) is only guaranteed legal under full mutual independence.',
+      howItWorks: [
+        '**Symbol Decoding:** Big cap $\\bigcap_{i \\in S}$ means "intersection of all events in subset $S$"; big pi $\\prod_{i \\in S}$ means "multiply all factors in $S$".',
+        '**Equation Count:** For $n$ events, mutual independence checks all $2^n - n - 1$ subsets of size $\\ge 2$ (for $n = 3$: $3$ pairs $+$ $1$ triple $= 4$ checks).',
+      ],
       tinyExample: 'For $3$ events, mutual independence requires $4$ equations: all $3$ pairs PLUS $P(A \\cap B \\cap C) = P(A)P(B)P(C)$.',
+      howItConnects:
+        'Required for i.i.d. likelihood factorization in MLE, Binomial trials, and "at least one" product formulas (**GATE DA 2025 Q.45**).',
+      prerequisiteTerms: ['Independent Events', 'Pairwise Independence'],
     },
     {
       term: 'Complement Product Rule',
       symbol: '$1 - \\prod_{i=1}^n (1 - p_i)$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'Because independence passes right over to complements, the cleanest way to find "at least one success" across independent trials is to multiply the failure probabilities and subtract from $1$.',
+        'Because independence passes right over to complements, the cleanest way to find **"at least one success"** across independent trials is to multiply the failure probabilities and subtract from $1$.',
+      whyItExists:
+        'Applying Inclusion-Exclusion to a union of $100$ events requires $2^{100}$ terms. Flipping to "all $100$ fail" solves it in one multiplication.',
+      howItWorks: [
+        '**Step 1 (Flip Event):** $\\text{At least one succeeds} = (\\text{All } n \\text{ fail})^c$.',
+        '**Step 2 (Multiply Failures):** By mutual independence of complements, $P(\\text{all fail}) = \\prod_{i=1}^n (1 - p_i)$, so $P(\\text{at least one}) = 1 - \\prod_{i=1}^n (1 - p_i)$.',
+      ],
       tinyExample: 'Rolling a fair die $100$ times gives $P(\\text{at least one } 1) = 1 - (5/6)^{100}$.',
+      howItConnects:
+        'Directly solves **GATE DA 2025 Q.45** and server-reliability / hash-collision probability questions.',
+      prerequisiteTerms: ['Mutual Independence'],
     },
     {
       term: 'Law of Total Probability',
       symbol: '$P(E) = \\sum_{i=1}^k P(E \\mid H_i)P(H_i)$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'When an event $E$ is awkward to compute directly, slice the universe into clean non-overlapping scenarios $H_i$, find $E$’s chance inside each slice, and take their weighted average.',
+        'When an event $E$ is awkward to compute directly, slice the universe into clean non-overlapping scenarios $H_i$, find $E$’s chance inside each slice, and take their **weighted average**.',
+      whyItExists:
+        'Two-stage experiments (draw from Urn 1, transfer to Urn 2, then draw) cannot be solved in one flat formula. Conditioning on the intermediate stage turns a messy problem into simple branch arithmetic.',
+      howItWorks: [
+        '**Partition Prerequisite:** The scenarios $\\{H_1, \\dots, H_k\\}$ must be mutually exclusive and exhaustive ($\\sum P(H_i) = 1$).',
+        '**Tree-Diagram Reading:** Multiply down each root-to-leaf path ($P(H_i) \\cdot P(E \\mid H_i)$), then add across all paths that end in $E$.',
+      ],
       tinyExample: 'Drawing from Urn 2 after transferring a random ball from Urn 1 splits cleanly into Red-transferred and Blue-transferred branches.',
+      howItConnects:
+        'Forms the exact denominator of Bayes’ Theorem and solves every multi-stage urn/grid conditioning PYQ.',
+      prerequisiteTerms: ['Summation Notation (Sigma)', 'Conditional Probability & Bayes’ Rule'],
     },
     {
       term: 'Hinge Variable (Shared Bottleneck)',
       symbol: '$H$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'A single overlapping cell, draw, or latent piece connecting two events that would otherwise be independent. Condition on the hinge’s value first, and the two sides immediately decouple!',
+        'A single overlapping cell, draw, or latent piece connecting two events that would otherwise be independent. **Condition on the hinge’s value first**, and the two sides immediately decouple!',
+      whyItExists:
+        'In grid, graph, or overlapping-subset probability problems, two events share one common random element that ruins direct multiplication. Conditioning on that single bottleneck breaks the dependency cleanly.',
+      howItWorks: [
+        '**Spot the Overlap:** Identify the single random variable $H$ that appears in both events $A$ and $B$.',
+        '**Condition & Multiply:** Write $P(A \\cap B) = \\sum_h P(A \\mid H=h)\\,P(B \\mid H=h)\\,P(H=h)$ via Total Probability + conditional independence.',
+      ],
       tinyExample: 'In a $5\\times 5$ random binary grid, fixing the shared entry $A_{2,3}$ makes the rest of Row 2 and Column 3 independent.',
+      howItConnects:
+        'Directly cracks coupled matrix/graph GATE probability problems and anticipates d-separation in Bayesian Networks.',
+      prerequisiteTerms: ['Law of Total Probability', 'Conditional Independence'],
     },
     {
       term: 'Conditional Independence',
       symbol: '$A \\perp B \\mid C$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'Two events that become independent once you already know $C$: after observing $C$, learning $B$ adds nothing extra to your prediction of $A$.',
+        'Two events that become **independent once you already know $C$**: after observing $C$, learning $B$ adds nothing extra to your prediction of $A$.',
+      whyItExists:
+        'Real-world features are almost never completely independent, yet they often become independent once you know the hidden class label (like Spam vs. Ham). That single assumption makes Naive Bayes and Bayesian Networks tractable!',
+      howItWorks: [
+        '**Algebraic Definition:** $P(A \\cap B \\mid C) = P(A \\mid C)\\,P(B \\mid C)$, or equivalently $P(A \\mid B, C) = P(A \\mid C)$.',
+        '**Two-Way Caution:** Conditional independence ($A \\perp B \\mid C$) does NOT imply marginal independence ($A \\perp B$), and marginal independence does NOT imply conditional independence!',
+      ],
       tinyExample: 'In Naive Bayes, email words `"FREE"` and `"WIN"` are treated as conditionally independent given the Spam/Ham label $Y$.',
+      howItConnects:
+        'Core assumption of Naive Bayes (Module 14) and d-separation in Bayesian Networks (**GATE DA 2024 Q.24 & Q.64**).',
+      prerequisiteTerms: ['Independent Events', 'Conditional Probability & Bayes’ Rule'],
     },
     {
       term: 'Marginal Independence',
       symbol: '$A \\perp B$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'Independence between $A$ and $B$ before conditioning on any third variable—found after summing out all other variables in the joint distribution.',
+        'Independence between $A$ and $B$ **before** conditioning on any third variable — found after summing out all other variables in the joint distribution.',
+      whyItExists:
+        'Distinguishing unconditional (marginal) independence from conditional independence prevents fatal errors on graphical-model forks and colliders.',
+      howItWorks: [
+        '**How to Check:** Sum out every other variable $C$ to obtain $P(A, B) = \\sum_c P(A, B, C)$, then test whether $P(A, B) = P(A)P(B)$.',
+        '**Watch Out for Colliders:** Two variables can be marginally independent ($U \\perp V$) yet become tightly dependent as soon as you observe their shared effect $W$!',
+      ],
       tinyExample: 'Two independent fair coins $U$ and $V$ satisfy $U \\perp V$ marginally before you inspect their sum.',
+      howItConnects:
+        'Paired with Conditional Independence in Bayesian Network MSQs (**GATE DA 2024 Q.24 & Q.64**).',
+      prerequisiteTerms: ['Independent Events', 'Conditional Independence'],
     },
     {
       term: 'Fork (Common Cause)',
       symbol: '$X \\leftarrow W \\to Y$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'A single cause $W$ drives two separate effects $X$ and $Y$. Marginally $X$ and $Y$ move together, but once you observe the common cause $W$, the link breaks and $X \\perp Y \\mid W$!',
+        'A single cause $W$ drives two separate effects $X$ and $Y$. Marginally $X$ and $Y$ move together, but once you **observe the common cause $W$**, the link breaks and $X \\perp Y \\mid W$!',
+      whyItExists:
+        'Explains why spurious correlations vanish when you control for a confounding common cause — and is one of the three canonical triplets in Bayesian Network d-separation.',
+      howItWorks: [
+        '**Unobserved Center ($W$ hidden):** Information flows freely through $W$, so $X$ and $Y$ are generally **dependent** marginally.',
+        '**Observed Center ($W$ given):** Conditioning on $W$ **blocks** the path, making $X \\perp Y \\mid W$ conditionally independent!',
+      ],
       tinyExample: 'Knowing the true weather $W$ separates umbrella sightings $X$ from wet-sidewalk sightings $Y$.',
+      howItConnects:
+        'Directly governs Naive Bayes ($X_1 \\leftarrow Y \\to X_2$) and Bayesian Network independence queries in Module 15.',
+      prerequisiteTerms: ['Conditional Independence', 'Marginal Independence'],
     },
     {
       term: 'Collider (Common Effect)',
       symbol: '$U \\to W \\leftarrow V$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'Two independent causes $U$ and $V$ both feed into a shared outcome $W$. Before seeing $W$ they are unrelated ($U \\perp V$), yet observing $W$ couples them ("explaining away") so $U \\not\\perp V \\mid W$!',
+        'Two independent causes $U$ and $V$ both feed into a shared outcome $W$. Before seeing $W$ they are unrelated ($U \\perp V$), yet **observing $W$ couples them** ("explaining away") so $U \\not\\perp V \\mid W$!',
+      whyItExists:
+        'The exact opposite of a fork — and the #1 surprise in probabilistic reasoning! Conditioning on a common effect creates dependence between previously independent causes.',
+      howItWorks: [
+        '**Unobserved Center ($W$ hidden):** Path is naturally **blocked**, so $U \\perp V$ marginally.',
+        '**Observed Center ($W$ or its descendant given):** Observing $W$ **opens** the collider path ("explaining away"), making $U$ and $V$ dependent given $W$!',
+      ],
       tinyExample: 'If a buzzer $W$ rings when two independent coins satisfy $U + V = 1$, hearing $W$ and seeing $U=1$ forces $V=0$.',
+      howItConnects:
+        'High-yield favorite in GATE DA Bayesian Network d-separation questions (**GATE DA 2024 Q.24 & Q.64**).',
+      prerequisiteTerms: ['Conditional Independence', 'Marginal Independence', 'Fork (Common Cause)'],
     },
   ],
   generatorId: 'stars-bars-gen',

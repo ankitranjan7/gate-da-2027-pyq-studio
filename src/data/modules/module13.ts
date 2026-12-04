@@ -35,71 +35,181 @@ export const MODULE_13_CHAPTERS: ChapterData[] = [
       {
         term: 'Disk Block & Unspanned Storage',
         symbol: '$B,\\; R$',
+        category: 'DBMS & DW',
         plainEnglish:
           'A database reads and writes disk in fixed-size chunks called blocks (size $B$ bytes). Under unspanned storage, a single record of size $R$ bytes is never split across two blocks—any leftover tail bytes sit unused.',
+        whyItExists:
+          'Disk drives cannot fetch a single byte efficiently—they always move whole pages/blocks ($B$ bytes) into RAM, so database query speed is governed by how many disk blocks must be read.',
+        howItWorks: [
+          '**Symbol Decoding:** $B$ = disk block (page) size in bytes (often $1024, 4096$), $R$ = size of one fixed-length record in bytes, and $N$ = total number of records.',
+          '**Unspanned Rule:** Every record sits completely inside one block (no splitting across two blocks), leaving $B \\bmod R$ wasted bytes at the end of each block.',
+        ],
         tinyExample: 'With $B = 1000\\text{ B}$ and $R = 400\\text{ B}$, each block holds $2$ full records and leaves $200\\text{ B}$ unused.',
+        howItConnects:
+          'Foundation for every blocking-factor, data-block count, and B+ Tree byte-packing numerical in GATE DA.',
       },
       {
         term: 'Blocking Factor',
         symbol: '$bfr = \\lfloor B / R \\rfloor$',
+        category: 'DBMS & DW',
         plainEnglish:
           'The exact whole number of records (or index entries) that fit inside one single disk block—always rounded **down** with floor because partial records don’t count.',
+        whyItExists:
+          'Before computing how many disk blocks a table or index occupies—or how many I/Os binary search takes—you need to know how many complete records pack into a single block.',
+        howItWorks: [
+          '**Floor for Capacity, Ceiling for Blocks:** Capacity per block is $bfr = \\lfloor B / R \\rfloor$ (always round **down**), and total blocks for $N$ records is $b = \\lceil N / bfr \\rceil$ (always round **up**—even $1$ leftover row needs a full block!).',
+          '**Same Rule for Indexes:** An index block uses the exact same formula with entry size $R_{\\text{idx}} = K + P$, giving $bfr_{\\text{idx}} = \\lfloor B / (K + P) \\rfloor$.',
+        ],
         tinyExample: 'For $B = 4096\\text{ B}$ and $R = 128\\text{ B}$, $bfr = \\lfloor 4096 / 128 \\rfloor = 32$ records per block.',
+        howItConnects:
+          'Used as Step 1 in every file-organization and multilevel index block-count calculation in GATE DA.',
+        prerequisiteTerms: ['Disk Block & Unspanned Storage'],
       },
       {
         term: 'Heap File vs. Sorted File',
+        category: 'DBMS & DW',
         plainEnglish:
           'A heap file drops new rows wherever free space exists (fast inserts, slow full-file scan), whereas a sorted file keeps rows physically ordered by one key so binary search takes only $\\lceil \\log_2 b \\rceil$ block reads.',
+        whyItExists:
+          'Choosing how rows are laid out physically on disk determines the fundamental trade-off between cheap writes (appending to a heap) and fast lookups (binary search on sorted blocks).',
+        howItWorks: [
+          '**Heap (Unordered) Cost:** Insert appends to the last block in $O(1)$ I/Os, but finding a record scans on average $b/2$ blocks and worst-case $b$ blocks.',
+          '**Sorted (Ordered) Cost:** Lookup on the ordering key uses binary search in at most $\\lceil \\log_2 b \\rceil$ block reads, at the cost of expensive shifting/overflow management on inserts.',
+        ],
         tinyExample: 'Searching $6$ blocks takes up to $6$ reads in a heap file, but at most $\\lceil \\log_2 6 \\rceil = 3$ reads in a sorted file.',
+        howItConnects:
+          'Explains why sparse Primary/Clustering indexes require a physically sorted file, whereas heap files force dense Secondary indexes.',
+        prerequisiteTerms: ['Blocking Factor', 'Asymptotic Complexity (Big-O, Ω, Θ)'],
       },
       {
         term: 'Dense vs. Sparse Index',
+        category: 'DBMS & DW',
         plainEnglish:
           'A **dense** index stores one `(key, pointer)` entry for every single record ($N$ entries), whereas a **sparse** index stores only one anchor entry per disk block (or per distinct group)—requiring the file to be physically sorted on that field.',
+        whyItExists:
+          'Binary-searching a huge data file directly still touches many blocks; shrinking each block or record down to a tiny `(key, pointer)` entry packs hundreds of keys per block—and a sparse index shrinks it even further by keeping just one anchor per block.',
+        howItWorks: [
+          '**Sparse Index ($E = b$ or $d$):** Only possible when the data file is physically sorted on the indexed column; lookup finds the largest anchor $\\le$ target key and reads that $1$ data block.',
+          '**Dense Index ($E = N$):** Works on ANY column (sorted or unsorted) because every single record gets its own entry, trading extra index blocks for universal applicability.',
+        ],
         tinyExample: 'On $30{,}000$ rows across $938$ blocks, a sparse index needs $938$ entries while a dense index needs $30{,}000$.',
+        howItConnects:
+          'Decides the exact entry count $E$ ($b$ vs. $N$) when calculating index blocks and binary-search I/Os in GATE DA.',
+        prerequisiteTerms: ['Heap File vs. Sorted File'],
       },
       {
         term: 'Primary Index',
+        category: 'DBMS & DW',
         plainEnglish:
           'A **sparse** index built on the table’s physically ordering key field (unique values), storing the first key of each data block plus its block pointer—at most one per table.',
+        whyItExists:
+          'Scanning a sorted table directly still requires $\\lceil \\log_2 b \\rceil$ I/Os; a tiny Primary Index over the first key of each block collapses that search to $\\lceil \\log_2 b_i \\rceil + 1$ reads.',
+        howItWorks: [
+          '**Entry Count:** Exactly $E = b$ entries (one anchor key per data block), where each entry takes $K + P_{\\text{block}}$ bytes.',
+          '**At Most One Per Table:** Because a table’s rows can be physically stored in only one sort order on disk, a table can have at most one Primary (or Clustering) index.',
+        ],
         tinyExample: 'Sorting `Student` by `RollNo` lets a Primary Index jump straight to the right block in just $2$ disk reads.',
+        howItConnects:
+          'Contrasted directly against Clustering and Secondary indexes in GATE indexing MCQs and block-count NATs.',
+        prerequisiteTerms: ['Dense vs. Sparse Index'],
       },
       {
         term: 'Clustering Index',
+        category: 'DBMS & DW',
         plainEnglish:
           'A **sparse** index built on a physically ordering **non-key** field (where duplicate values sit together), holding one index entry per distinct field value pointing to the first block of that group.',
+        whyItExists:
+          'When queries constantly fetch all rows sharing a non-unique grouping column (like all employees in `DeptID = 5`), physically clustering duplicates together lets one pointer jump straight to the entire contiguous run.',
+        howItWorks: [
+          '**Entry Count:** Exactly $E = d$ entries (one per distinct value of the ordering non-key field), pointing to the first block holding that value.',
+          '**Mutually Exclusive With Primary Index:** Since both dictate physical row ordering on disk, a table has either a Primary Index OR a Clustering Index, never both.',
+        ],
         tinyExample: 'If `Employee` rows are physically sorted by `DeptID`, a Clustering Index has one entry per distinct `DeptID`.',
+        howItConnects:
+          'Key classification item in DBMS index-type questions and matches how analytical warehouse tables cluster facts by date.',
+        prerequisiteTerms: ['Dense vs. Sparse Index', 'Primary Index'],
       },
       {
         term: 'Secondary Index',
+        category: 'DBMS & DW',
         plainEnglish:
           'A **dense** index built on any non-ordering column (since rows are scattered randomly on disk for that column, every record needs its own index entry so none get missed).',
+        whyItExists:
+          'A table can be physically sorted on only one column, yet users query by email, SSN, and salary too—Secondary Indexes accelerate lookups on any number of additional columns without re-sorting the table.',
+        howItWorks: [
+          '**Always Dense ($E = N$):** Even if the secondary column is a unique candidate key, because matching records sit in arbitrary blocks, a sparse index could miss rows between anchors—so a Secondary Index MUST be dense.',
+          '**Multiple Allowed:** A single table can maintain as many Secondary Indexes as needed (trading slower writes for faster reads).',
+        ],
         tinyExample: 'Indexing `SSN` on a file sorted by `EmpID` requires a dense Secondary Index with $N$ entries.',
+        howItConnects:
+          'Frequently paired with Primary Index block counts in GATE numericals to contrast $E = N$ vs. $E = b$ index sizes.',
+        prerequisiteTerms: ['Dense vs. Sparse Index', 'Primary Index'],
       },
       {
         term: 'B-Tree vs. B+ Tree',
+        category: 'DBMS & DW',
         plainEnglish:
           'Both are self-balancing multi-way search trees sized to disk blocks, but a **B-Tree** keeps data record pointers inside every internal node, whereas a **B+ Tree** moves ALL record pointers down to horizontally linked leaves—giving higher fanout and blazing range scans!',
+        whyItExists:
+          'Dynamic inserts and deletes break static sorted index files; B-Trees and B+ Trees keep every root-to-leaf path perfectly balanced in $O(\\log_p N)$ disk reads—and B+ Trees maximize keys per internal block so huge tables stay only 3–4 levels tall.',
+        howItWorks: [
+          '**B-Tree Internal Node:** Stores child pointers ($p\\cdot P_{\\text{node}}$), keys ($(p-1)K$), AND record pointers ($(p-1)P_{\\text{rec}}$)—shrinking fanout $p$.',
+          '**B+ Tree Internal Node:** Drops $P_{\\text{rec}}$ completely (stores only routing keys and child pointers), while **leaves** hold ALL keys, record pointers, and a sibling next-leaf pointer for sequential range scans.',
+        ],
         tinyExample: 'B+ Tree internal nodes drop $P_{\\text{rec}}$, raising order from $124$ (B-Tree) to $195$ (B+ Tree) on a $4\\text{ KB}$ block.',
+        howItConnects:
+          'Directly tested in **GATE DA 2026 Q.32** (ignoring $P_{\\text{rec}}$ in B+ Tree non-leaf nodes) and **2024 Q.55** (range scan superiority).',
+        prerequisiteTerms: ['Disk Block & Unspanned Storage', 'Asymptotic Complexity (Big-O, Ω, Θ)'],
       },
       {
         term: 'B+ Tree Order / Fanout',
         symbol: '$p$',
+        category: 'DBMS & DW',
         plainEnglish:
           'The maximum number of child node pointers a single non-leaf (internal) node can hold, solved from $p\\cdot P_{\\text{node}} + (p-1)K \\le B$ (ignoring $P_{\\text{rec}}$ completely!).',
+        whyItExists:
+          'Maximizing fanout $p$ makes the B+ Tree flatter—a fanout of $200$ indexes $200^3 = 8\\text{ million}$ leaves in just $3$ disk reads instead of $23$ reads in a binary tree.',
+        howItWorks: [
+          '**Non-Leaf Inequality:** $p \\cdot P_{\\text{node}} + (p - 1)K \\le B \\implies p = \\left\\lfloor \\frac{B + K}{P_{\\text{node}} + K} \\right\\rfloor$ ($P_{\\text{node}}$ = block pointer size, $K$ = search key size, $B$ = block size).',
+          '**Leaf Inequality (Separate!):** A leaf holds $p_{\\text{leaf}}$ key-record pairs plus $1$ next-leaf block pointer: $p_{\\text{leaf}}(K + P_{\\text{rec}}) + P_{\\text{node}} \\le B$.',
+          '**Occupancy Bounds:** Every non-root internal node stays at least half full ($\\lceil p/2 \\rceil$ pointers, $\\lceil p/2 \\rceil - 1$ keys).',
+        ],
         tinyExample: 'With $B=4096, P_{\\text{node}}=10, K=11$, $21p - 11 \\le 4096$ gives order $p = 195$.',
+        howItConnects:
+          'Directly solves **GATE DA 2026 Q.32** (exact B+ Tree non-leaf order NAT) in 15 seconds.',
+        prerequisiteTerms: ['B-Tree vs. B+ Tree', 'Blocking Factor'],
       },
       {
         term: 'Copy-Up vs. Push-Up Split',
+        category: 'DBMS & DW',
         plainEnglish:
           'When a B+ Tree **leaf** overflows, it splits and **copies** the separator key up (so all keys stay in the leaves); when an **internal** node overflows, it **pushes** the middle key up without keeping a duplicate behind.',
+        whyItExists:
+          'B+ Trees must obey two invariants simultaneously during growth: every search key must remain inside the linked leaf layer, while internal nodes act purely as lean routing signposts with no wasted duplicates.',
+        howItWorks: [
+          '**Leaf Split (Copy-Up):** Split the overflowing leaf into left and right halves, keep the first key of the right leaf **inside the right leaf**, AND copy that key into the parent.',
+          '**Internal Split (Push-Up):** Split the overflowing internal node around its middle key and **move** (push) that middle key up to the parent—it does NOT stay in either child.',
+        ],
         tinyExample: 'Leaf `[1,2,3]` splits to `[1]` & `[2,3]` (copies `2` up); internal `[2,10,20]` splits to `[2]` & `[20]` (pushes `10` up).',
+        howItConnects:
+          'Directly tested in **GATE DA 2026 Q.41** tracing exact B+ Tree insertions, root splits, and final tree height.',
+        prerequisiteTerms: ['B-Tree vs. B+ Tree', 'B+ Tree Order / Fanout'],
       },
       {
         term: 'Hash Index vs. Range Index',
+        category: 'DBMS & DW',
         plainEnglish:
           'A Hash Index jumps directly to exact equality matches (`col = val`) in $O(1)$ expected time but scrambles sort order—so only an ordered B+ Tree can accelerate range queries (`>`, `<`, `BETWEEN`, `ORDER BY`).',
+        whyItExists:
+          'Query optimizers and database engineers must choose the right index for a workload’s predicates; putting a Hash Index on a range-filtered column forces a useless full-table scan.',
+        howItWorks: [
+          '**Hash Index:** Applies hash $h(k)$ to map key $k$ straight to a bucket in $O(1)$ expected I/Os—ideal ONLY for equality (`=`) lookups and equi-joins.',
+          '**B+ Tree (Ordered) Index:** Supports equality (`=`), prefix matches, `ORDER BY`, `MIN`/`MAX`, AND range filters (`>`, `<`, `BETWEEN`) by walking one root-to-leaf path ($O(\\log_p N)$) then scanning linked leaves.',
+        ],
         tinyExample: '`Genre.Name = "Comedy"` works with Hash or B+ Tree, while `Rating > 3.4` requires a B+ Tree.',
+        howItConnects:
+          'Directly tested in **GATE DA 2024 Q.55** choosing the right index combination for multi-table SQL queries with equality and inequality predicates.',
+        prerequisiteTerms: ['B-Tree vs. B+ Tree', 'Asymptotic Complexity (Big-O, Ω, Θ)'],
       },
     ],
     generatorId: 'btree-fanout-gen',
@@ -654,82 +764,201 @@ export const MODULE_13_CHAPTERS: ChapterData[] = [
     glossary: [
       {
         term: 'Data Warehouse & OLAP',
+        category: 'DBMS & DW',
         plainEnglish:
           'A subject-oriented, historical analytical database built for fast multi-dimensional summaries (Online Analytical Processing) rather than single-row transactional edits.',
+        whyItExists:
+          'Running massive 5-year revenue aggregations directly on a live transactional (OLTP) database would lock customer checkouts and require painful 10-way joins; separating analytics into a read-optimized warehouse keeps both systems fast.',
+        howItWorks: [
+          '**4 Classic Properties:** **Subject-oriented** (sales, inventory), **Integrated** (cleaned across sources), **Time-variant** (years of history), and **Non-volatile** (append-mostly, read-heavy).',
+          '**OLTP vs. OLAP:** OLTP optimizes tiny concurrent inserts/updates in 3NF/BCNF; OLAP optimizes huge read-only `GROUP BY` scans over multidimensional Star/Snowflake schemas.',
+        ],
         tinyExample: 'Aggregating $5$ years of retail sales by `(Country, Quarter, Category)` runs on an OLAP warehouse.',
+        howItConnects:
+          'Sets the architectural stage for Star/Snowflake schemas, OLAP operations, and `GROUP BY CUBE` counting across **GATE DA 2025–2026**.',
       },
       {
         term: 'Fact Table & Measures',
+        category: 'DBMS & DW',
         plainEnglish:
           'The central table of a warehouse storing numeric business measurements (measures) plus Foreign Keys to dimensions. Measures are **additive** (sum across all dims, like `Revenue`), **semi-additive** (not across time, like `AccountBalance`), or **non-additive** (never sum directly, like `UnitPrice`).',
+        whyItExists:
+          'Analytical queries always aggregate numbers (dollars, units, clicks) sliced by context; separating compact numeric facts from wide descriptive text keeps billion-row fact scans fast and prevents illegal sums.',
+        howItWorks: [
+          '**Schema Anatomy:** Composite PK formed from dimension Foreign Keys `(DateID, StoreID, ProdID)` + numeric measure columns.',
+          '**Additivity Rules:** **Additive** sums across every dimension; **Semi-additive** sums across non-time dimensions only (use `AVG`/latest across time); **Non-additive** ratios (`Margin%`, `UnitPrice`) must be recomputed from additive components.',
+        ],
         tinyExample: '`Sales_Fact(StoreID, DateID, ProdID, Revenue, Units)` links $3$ dimensions to $2$ additive measures.',
+        howItConnects:
+          'Core building block of Star/Snowflake schemas and explains why certain OLAP Roll-ups cannot naively `SUM` a column.',
+        prerequisiteTerms: ['Data Warehouse & OLAP'],
       },
       {
         term: 'Dimension Table',
+        category: 'DBMS & DW',
         plainEnglish:
           'A descriptive lookup table providing the “who, what, where, and when” context (such as `Time`, `Store`, `Product`) that you group and filter fact measures by.',
+        whyItExists:
+          'Storing full strings like `"Electronics"` or `"Karnataka"` inside every single billion-row sale wastes massive storage; compact integer Foreign Keys in the Fact table point once to descriptive Dimension tables.',
+        howItWorks: [
+          '**Surrogate Key + Text Attributes:** Usually small in row count compared to the Fact table, wide in descriptive columns (`City`, `State`, `Country`, `Region`).',
+          '**Query Role:** Supplies the `WHERE` filter values and `GROUP BY` hierarchy levels in OLAP queries.',
+        ],
         tinyExample: '`Dim_Location(StoreID, City, State, Country)` lets analysts slice revenue by geography.',
+        howItConnects:
+          'Holds the concept hierarchies that power Drill-down, Roll-up, Slice, and Dice operations in GATE DA.',
+        prerequisiteTerms: ['Data Warehouse & OLAP', 'Fact Table & Measures'],
       },
       {
         term: 'Star Schema vs. Snowflake Schema',
+        category: 'DBMS & DW',
         plainEnglish:
           'In a **Star Schema**, each dimension sits in one single denormalized table (fast $1$-hop joins, slight redundancy). In a **Snowflake Schema**, dimensions are normalized into chains of sub-tables (saves dimension space, adds extra joins).',
+        whyItExists:
+          'Warehouse architects face a classic speed-vs-storage trade-off: deliberate 3NF denormalization (Star) gives $1$-hop join speed for BI dashboards, while normalizing huge dimensions (Snowflake) trims duplicate text.',
+        howItWorks: [
+          '**Star Schema:** Fact table in the center + $k$ flat, **denormalized** (often 2NF, deliberately violating 3NF) Dimension tables $\\implies$ simple SQL and minimum joins.',
+          '**Snowflake Schema:** Breaks Dimension tables into normalized 3NF sub-dimension hierarchies (`Store -> City -> State -> Country`) $\\implies$ less dimension redundancy, more multi-hop joins.',
+        ],
         tinyExample: 'Star joins `Fact -> Dim_Store` ($1$ join); Snowflake joins `Fact -> Store -> City -> State -> Country` ($4$ joins).',
+        howItConnects:
+          'Prime GATE DA Sleeping-Giant comparison tying Module 12 3NF normalization directly to Data Warehouse design.',
+        prerequisiteTerms: ['Fact Table & Measures', 'Dimension Table'],
       },
       {
         term: 'Concept Hierarchy',
         symbol: '$L_i$',
+        category: 'DBMS & DW',
         plainEnglish:
           'A ladder of abstraction levels within a single dimension moving from fine detail up to broad groups (with $L_i$ named levels, plus the invisible top `ALL` apex).',
+        whyItExists:
+          'Analysts constantly switch zoom levels—from daily city sales up to yearly country totals—so dimensions must encode a structured parent-child hierarchy to automate Roll-up and Drill-down.',
+        howItWorks: [
+          '**Symbol Decoding:** $L_i$ counts the explicit granularity levels inside dimension $i$ (e.g., `Day -> Month -> Year` has $L_i = 3$).',
+          '**Hidden `+1` Apex:** Adding the invisible top level `ALL` (dimension aggregated away completely) gives $L_i + 1$ possible states for dimension $i$.',
+        ],
         tinyExample: '`City -> State -> Country` is a $3$-level location concept hierarchy ($3 + 1 = 4$ states including `ALL`).',
+        howItConnects:
+          'Directly feeds the cuboid lattice product formula $\\prod (L_i + 1)$ tested in **GATE DA 2026 Q.43**.',
+        prerequisiteTerms: ['Dimension Table'],
       },
       {
         term: 'Data Cube & Cuboid Lattice',
         symbol: '$\\prod_{i=1}^k (L_i + 1)$',
+        category: 'DBMS & DW',
         plainEnglish:
           'A multi-dimensional array of aggregated measures where each possible combination of abstraction levels across dimensions defines one summary view called a cuboid.',
+        whyItExists:
+          'Pre-computing or indexing the lattice of summary views (cuboids) lets OLAP engines answer executive roll-ups in milliseconds instead of rescanning raw transactions every time.',
+        howItWorks: [
+          '**No Hierarchies ($L_i = 1$ each):** Each of $k$ dimensions is either present or `ALL` ($2$ choices), yielding $2^k$ total cuboids (from the $0$-D apex cuboid to the $k$-D base cuboid).',
+          '**With Hierarchies ($L_i$ levels each):** Each dimension independently picks one of $(L_i + 1)$ states (its $L_i$ levels plus `ALL`), giving $\\prod_{i=1}^k (L_i + 1)$ total cuboids!',
+        ],
         tinyExample: '$3$ dimensions each with a $3$-level hierarchy produce $(3 + 1)^3 = 64$ total cuboids.',
+        howItConnects:
+          'Directly solves **GATE DA 2026 Q.43** (counting total cuboids across multi-level concept hierarchies) in 5 seconds.',
+        prerequisiteTerms: ['Concept Hierarchy'],
       },
       {
         term: '`GROUP BY CUBE` vs. `ROLLUP`',
         symbol: '$\\prod_{i=1}^k (|D_i| + 1)$',
+        category: 'DBMS & DW',
         plainEnglish:
           'SQL `CUBE(D1, ..., Dk)` computes all $2^k$ subset groupings (at most $\\prod(|D_i|+1)$ rows when all combos exist), whereas `ROLLUP` computes only the $k+1$ left-to-right prefix subtotals.',
+        whyItExists:
+          'Writing $2^k$ separate `GROUP BY` queries stitched together with `UNION ALL` is verbose and scans the table repeatedly; `CUBE` and `ROLLUP` generate every subtotal and grand total in a single SQL pass.',
+        howItWorks: [
+          '**`CUBE` Max Tuple Formula:** When dimension $D_i$ has $|D_i|$ distinct values (plus `NULL` representing `ALL`), `CUBE` emits at most $\\prod_{i=1}^k (|D_i| + 1)$ summary rows across all $2^k$ grouping subsets.',
+          '**`ROLLUP(A, B, C)` Order Matters:** Produces only $k + 1 = 4$ groupings—`(A,B,C)`, `(A,B)`, `(A)`, and `()`—skipping `(B,C)`, `(B)`, `(C)`, and `(A,C)`.',
+        ],
         tinyExample: 'With $|D_1|=3$ and $|D_2|=2$ (all pairs present), `GROUP BY CUBE(D1, D2)` returns $(3+1)(2+1) = 12$ rows.',
+        howItConnects:
+          'Directly tested in **GATE DA 2025 Q.46** (maximum output tuple count of `GROUP BY CUBE`).',
+        prerequisiteTerms: ['Data Cube & Cuboid Lattice'],
       },
       {
         term: 'Roll-up & Drill-down',
         symbol: '$\\uparrow$ vs. $\\downarrow$ Hierarchy',
+        category: 'DBMS & DW',
         plainEnglish:
           '**Roll-up** zooms out to coarser summaries by climbing up a concept hierarchy or dropping a dimension; **Drill-down** zooms in to finer detail by stepping down a hierarchy or adding a dimension.',
+        whyItExists:
+          'Decision makers start with a high-level summary (“Q4 revenue dipped”) and then zoom step-by-step into finer regions or months to pinpoint the root cause.',
+        howItWorks: [
+          '**Roll-up (Zoom Out / Aggregate):** Moves **up** a hierarchy (`State -> Country`, `Month -> Year`) OR drops a dimension entirely—producing **fewer, coarser** cells.',
+          '**Drill-down (Zoom In / Disaggregate):** Moves **down** a hierarchy (`Country -> State`, `Year -> Quarter`) OR introduces a new dimension—producing **more, finer** cells.',
+        ],
         tinyExample: 'Moving `(Product, Month, Country)` $\\to$ `(Product, Month, State)` is a **Drill-down**.',
+        howItConnects:
+          'Directly tested in **GATE DA 2026 Q.18** identifying the exact OLAP operation between two cuboid granularities.',
+        prerequisiteTerms: ['Concept Hierarchy', 'Data Cube & Cuboid Lattice'],
       },
       {
         term: 'Slice, Dice & Pivot',
+        category: 'DBMS & DW',
         plainEnglish:
           '**Slice** fixes **one** dimension to a single value (shrinking 3D $\\to$ 2D); **Dice** filters **two or more** dimensions to carve out a sub-cube; **Pivot** simply rotates row/column axes for display.',
+        whyItExists:
+          'Beyond changing granularity (Roll-up/Drill-down), analysts need clean verbs to isolate one time period (Slice), focus on a multi-condition cohort (Dice), or swap visual axes (Pivot).',
+        howItWorks: [
+          '**Slice:** Equality filter on **1** dimension (`Month = "Jan"`), reducing the cube’s dimensionality by $1$.',
+          '**Dice:** Range or set filters on **2 or more** dimensions (`Month IN {"Jan","Feb"} AND Country = "India"`), keeping the same dimensionality on a smaller sub-cube.',
+          '**Pivot (Rotate):** Reorients display axes (e.g., swapping rows and columns) without changing aggregation level or filtering data.',
+        ],
         tinyExample: 'Fixing `Month = "Jan"` is a Slice; filtering `Month IN {"Jan","Feb"} AND Country = "India"` is a Dice.',
+        howItConnects:
+          'Regularly paired with Roll-up and Drill-down as the four options in GATE DA OLAP operation MCQs.',
+        prerequisiteTerms: ['Data Cube & Cuboid Lattice', 'Roll-up & Drill-down'],
       },
       {
         term: 'Min-Max Normalization',
         symbol: '$\\frac{v - \\min_A}{\\max_A - \\min_A}$',
+        category: 'DBMS & DW',
         plainEnglish:
           'Linearly stretches a feature’s observed range $[\\min_A, \\max_A]$ onto a target interval $[\\text{new\\_min}, \\text{new\\_max}]$ (often $[0, 1]$)—simple and bounded, yet vulnerable to one extreme outlier squashing all normal points near $0$.',
+        whyItExists:
+          'Distance- and gradient-based ML models ($k$-NN, SVM, Ridge, PCA) get hijacked by features measured in large units (like Salary in rupees vs. Age in years); Min-Max puts every feature onto the exact same bounded scale.',
+        howItWorks: [
+          '**Full General Formula:** $v\' = \\frac{v - \\min_A}{\\max_A - \\min_A}(\\text{new\\_max}_A - \\text{new\\_min}_A) + \\text{new\\_min}_A$.',
+          '**Outlier Compression Trap:** Because $\\max_A$ sits in the denominator, a single billionaire outlier inflates $(\\max_A - \\min_A)$ and crushes all normal salaries into $[0, 0.001]$.',
+        ],
         tinyExample: 'Mapping $v = 45$ from $[20, 70]$ onto $[0, 10]$ gives $\\frac{45-20}{70-20} \\times 10 = 5.0$.',
+        howItConnects:
+          'Contrasted with Z-Score Standardization in GATE DA preprocessing questions and feeds straight into Module 14 ML pipelines.',
       },
       {
         term: 'Z-Score Standardization',
         symbol: '$z = \\frac{v - \\mu_A}{\\sigma_A}$',
+        category: 'DBMS & DW',
         plainEnglish:
           'Centers a feature at mean $0$ and scales its standard deviation to $1$, measuring how many standard deviations $v$ sits above or below $\\mu_A$—ignoring $\\min_A$ and $\\max_A$ completely and preserving normal spacing much better under outliers.',
+        whyItExists:
+          'When feature bounds are unknown or extreme outliers exist, Min-Max compresses normal data; Z-Score standardizes using $\\mu_A$ and $\\sigma_A$ so features share unit variance without imposing hard $[0, 1]$ walls.',
+        howItWorks: [
+          '**Symbol Decoding:** $v$ = raw feature value, $\\mu_A$ = feature mean, $\\sigma_A$ = feature standard deviation; positive $z$ lies above average, negative $z$ lies below.',
+          '**Distractor Alert:** GATE questions sometimes supply extra values like $\\min_A$ and $\\max_A$ alongside $\\mu_A$ and $\\sigma_A$—Z-Score ignores $\\min_A, \\max_A$ completely!',
+        ],
         tinyExample: 'With $\\mu = 96{,}000$ and $\\sigma = 21{,}000$, $v = 106{,}000$ gives $z = 10{,}000 / 21{,}000 \\approx 0.476$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2024 Q.27** and required before running PCA (Module 15) on features with different physical units.',
+        prerequisiteTerms: ['Mean (Expected Value), Variance & Standard Deviation', 'Min-Max Normalization'],
       },
       {
         term: 'Decimal Scaling & Train-Test Data Leakage',
         symbol: '$v / 10^j$',
+        category: 'DBMS & DW',
         plainEnglish:
           'Decimal scaling shifts the decimal point by $10^j$ so $\\max|v\'| < 1$. For **every** scaler, you must fit $\\min/\\max$ or $\\mu/\\sigma$ strictly on `X_train`—fitting before `train_test_split` leaks test-set statistics into training!',
+        whyItExists:
+          'Decimal scaling offers a quick human-readable scale shift, while strict train-only fitting prevents hidden test information from inflating validation scores unrealistically.',
+        howItWorks: [
+          '**Choosing $j$:** Pick the smallest integer $j$ such that $\\max_i |v_i| / 10^j < 1$ (e.g., $\\max|v| = 980 \\implies j = 3$, whereas $\\max|v| = 1000$ needs $j = 4$ so $1000/10^4 = 0.1 < 1$!).',
+          '**Zero-Leakage Pipeline Rule:** Always split into Train/Test FIRST, fit $(\\mu_{\\text{train}}, \\sigma_{\\text{train}})$ or $(\\min_{\\text{train}}, \\max_{\\text{train}})$ strictly on `X_train`, and transform `X_test` with those exact training parameters.',
+        ],
         tinyExample: 'If values reach $980$, decimal scaling picks $j = 3$ ($980 / 1000 = 0.98 < 1$); always call `.fit(X_train)` only.',
+        howItConnects:
+          'Bridges Data Warehousing preprocessing directly to Cross-Validation leak-free pipelines in Module 14 Ch.4.',
+        prerequisiteTerms: ['Min-Max Normalization', 'Z-Score Standardization'],
       },
     ],
     generatorId: 'olap-cube-gen',

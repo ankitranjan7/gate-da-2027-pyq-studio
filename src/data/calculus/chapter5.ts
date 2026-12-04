@@ -29,79 +29,192 @@ export const chapter5: ChapterData = {
     {
       term: 'Taylor Series (Centered at $a$)',
       symbol: '$\\sum_{k=0}^{\\infty} \\frac{f^{(k)}(a)}{k!}(x - a)^k$',
+      category: 'Calculus',
       plainEnglish:
-        'Think of a Taylor series as rebuilding a smooth curve near $x = a$ using powers of $(x - a)$ whose coefficients match the curve’s exact height, slope, curvature, and every higher derivative at $a$.',
+        'Think of a **Taylor series** as rebuilding a smooth curve near $x = a$ using powers of $(x - a)$ whose coefficients match the curve’s exact height, slope, curvature, and every higher derivative at $a$.',
+      whyItExists:
+        'Computers and humans can easily add and multiply polynomials, whereas functions like $e^x$, $\\cos x$, and $\\ln(1+x)$ are transcendental. Taylor series turn any smooth curve near $a$ into a simple polynomial clone.',
+      howItWorks: [
+        '**Symbol Decoding:** $f^{(k)}(a)$ is the $k$-th derivative at $a$ (with $f^{(0)}(a) = f(a)$), $k!$ cancels the factorial pulled down by $k$ differentiations, and $(x - a)^k$ shrinks rapidly when $x$ is close to $a$.',
+        '**Layer-by-Layer Fit:** $k = 0$ matches height, $k = 1$ matches tangent slope, $k = 2$ matches curvature (cup vs. cap), and higher $k$ tighten the fit further.',
+      ],
       tinyExample: 'Around $a = 1$, $e^x = e\\left(1 + (x - 1) + \\frac{(x - 1)^2}{2!} + \\dots\\right)$.',
+      howItConnects:
+        'Powers every Ch.5 polynomial approximation, Ch.6’s Second/Higher-Order Derivative Tests, and Newton’s optimization step.',
+      prerequisiteTerms: [
+        'Summation Notation (Sigma)',
+        'Factorial',
+        'Higher-Order Derivative',
+      ],
     },
     {
       term: 'Maclaurin Series (Centered at $0$)',
       symbol: '$\\sum_{k=0}^{\\infty} \\frac{f^{(k)}(0)}{k!} x^k$',
+      category: 'Calculus',
       plainEnglish:
-        'In plain words, a Maclaurin series is just a Taylor series centered right at the origin $a = 0$ — it is the workhorse behind almost every $x \\to 0$ limit shortcut.',
+        'In plain words, a **Maclaurin series** is just a Taylor series centered right at the origin $a = 0$ — it is the workhorse behind almost every $x \\to 0$ limit shortcut.',
+      whyItExists:
+        'Centering at $a = 0$ gives clean powers of $x$ ($1, x, x^2, x^3, \\dots$), letting you substitute $e^x, \\sin x, \\cos x, \\ln(1+x)$ directly into messy $0/0$ limits instead of applying L’Hôpital five times.',
+      howItWorks: [
+        '**The Big 5 to Memorize:** $e^x = 1 + x + \\frac{x^2}{2!} + \\dots$, $\\sin x = x - \\frac{x^3}{3!} + \\dots$, $\\cos x = 1 - \\frac{x^2}{2!} + \\dots$, $\\ln(1+x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\dots$, $(1+x)^p = 1 + px + \\frac{p(p-1)}{2!}x^2 + \\dots$.',
+        '**Parity Shortcut:** Even functions keep ONLY even powers $x^{2m}$; odd functions keep ONLY odd powers $x^{2m+1}$.',
+      ],
       tinyExample: '$\\cos x = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\dots$',
+      howItConnects:
+        'Directly crushes **GATE DA 2024 Q.60** ($0/0$ limit via expansion) and **GATE DA 2025 Q.14** (high-order derivatives at $0$), plus proves Poisson PMF sums to $1$.',
+      prerequisiteTerms: ['Taylor Series (Centered at $a$)', 'Summation Notation (Sigma)'],
     },
     {
       term: 'Higher-Order Derivative',
       symbol: '$f^{(k)}(a)$',
+      category: 'Calculus',
       plainEnglish:
         'This means differentiating $f$ repeatedly $k$ times and then plugging in $x = a$: $k = 1$ gives slope, $k = 2$ gives curvature, $k = 3$ gives jerk, and so on.',
+      whyItExists:
+        'First derivatives alone cannot distinguish a peak from a valley or capture how sharply a curve bends. Higher derivatives encode finer geometric shape and determine every coefficient of a Taylor series.',
+      howItWorks: [
+        '**Notation Warning:** Parentheses in $f^{(k)}(a)$ mean the *$k$-th derivative* (NOT the $k$-th power $(f(a))^k$!), with $f^{(0)}(a) = f(a)$.',
+        '**Reverse Taylor Shortcut:** Never differentiate $10$ times by hand when $a = 0$ — read off $[x^k]f(x)$ and multiply by $k!$: $f^{(k)}(0) = k! \\cdot c_k$.',
+      ],
       tinyExample: 'For $f(x) = e^{2x}$, $f^{(3)}(0) = 2^3 e^0 = 8$.',
+      howItConnects:
+        'Tested directly in **GATE DA 2025 Q.14** ($f^{(n)}(0)$ via Maclaurin coefficients) and in Ch.6’s higher-order extremum test when $f\'\'(x^*) = 0$.',
+      prerequisiteTerms: ['Derivative, Gradient & Gradient Descent'],
     },
     {
       term: 'Factorial',
       symbol: '$k! = k(k - 1)\\cdots 1$',
+      category: 'Calculus',
       plainEnglish:
         'Differentiating $x^k$ exactly $k$ times brings down $k \\cdot (k-1) \\cdots 1 = k!$, so dividing by $k!$ in Taylor’s formula cancels that factor cleanly (with $0! = 1$ by convention).',
+      whyItExists:
+        'Without dividing by $k!$, the $k$-th derivative of $c_k x^k$ would overshoot $f^{(k)}(0)$ by a huge factor of $k!$. Dividing by $k!$ normalizes each power term so its $k$-th derivative equals exact $1$.',
+      howItWorks: [
+        '**Recursive Rule:** $k! = k \\cdot (k - 1)!$ with base cases $0! = 1$ and $1! = 1$.',
+        '**Quick Anchors:** $2! = 2$, $3! = 6$, $4! = 24$, $5! = 120$ — and remember $k!$ grows faster than any exponential $c^k$.',
+      ],
       tinyExample: '$3! = 6$, $4! = 24$, and $\\frac{d^4}{dx^4}\\left(\\frac{x^4}{4!}\\right) = 1$.',
+      howItConnects:
+        'Appears in every Taylor/Maclaurin term, Poisson PMF $\\frac{e^{-\\lambda}\\lambda^k}{k!}$, and permutation/combination formulas in Module 2.',
     },
     {
       term: 'Linear (Tangent-Line) Approximation',
       symbol: '$f(a) + f\'(a)(x - a)$',
+      category: 'Calculus',
       plainEnglish:
         'Keeping only the degree-0 and degree-1 terms of a Taylor series replaces a curve near $a$ with its straight tangent line — the exact local picture used by Gradient Descent.',
+      whyItExists:
+        'Near any smooth point $a$, nonlinear curves behave almost like straight lines, making quick mental estimates and first-order optimization steps possible without heavy computation.',
+      howItWorks: [
+        '**Two Ingredients:** Starting height $f(a)$ plus slope $f\'(a)$ times tiny displacement $(x - a)$.',
+        '**Error Size:** Leftover error shrinks quadratically like $O((x - a)^2)$, so halving the step cuts the error by $4\\times$.',
+      ],
       tinyExample: 'Near $x = 0$, $\\ln(1 + x) \\approx x$, so $\\ln(1.02) \\approx 0.02$.',
+      howItConnects:
+        'Directly justifies why Gradient Descent moves along $-f\'(w)$ (Ch.6) and simplifies small-angle / near-zero limits.',
+      prerequisiteTerms: ['Taylor Series (Centered at $a$)', 'Derivative, Gradient & Gradient Descent'],
     },
     {
       term: 'Quadratic Approximation (Osculating Parabola)',
       symbol: '$f(a) + f\'(a)(x-a) + \\frac{1}{2}f\'\'(a)(x-a)^2$',
+      category: 'Calculus',
       plainEnglish:
         'Adding the degree-2 term curves your tangent line into the best-fitting parabola at $a$, capturing whether the function bends up like a cup or down like a cap.',
+      whyItExists:
+        'At a flat stationary point ($f\'(a) = 0$), the linear tangent line is completely horizontal and tells you nothing about whether $a$ is a peak or valley. The quadratic term reveals the curvature immediately.',
+      howItWorks: [
+        '**Why the $\\frac{1}{2}$ Is There:** Since $2! = 2$, differentiating $\\frac{1}{2}f\'\'(a)(x-a)^2$ twice recovers exact $f\'\'(a)$.',
+        '**Curvature Sign:** $f\'\'(a) > 0$ bends upward (local min when $f\'(a) = 0$); $f\'\'(a) < 0$ bends downward (local max when $f\'(a) = 0$).',
+      ],
       tinyExample: 'For $e^{0.1}$, $1 + 0.1 + \\frac{(0.1)^2}{2} = 1.105$ (true value $1.10517\\dots$).',
+      howItConnects:
+        'Directly proves the Second Derivative Test in Ch.6 and derives Newton’s optimization step.',
+      prerequisiteTerms: ['Linear (Tangent-Line) Approximation', 'Higher-Order Derivative'],
     },
     {
       term: 'Big-O & Little-o Remainder Notation',
       symbol: '$O(x^n),\\; o(x^n)$',
+      category: 'Calculus',
       plainEnglish:
         'Think of $O(x^4)$ near $x = 0$ as "leftover terms of degree $4$ or higher" that shrink at least as fast as $x^4$, while $o(x^d)$ shrinks strictly faster than $x^d$ so $o(x^d)/x^d \\to 0$.',
+      whyItExists:
+        'You never need infinitely many Taylor terms to evaluate a limit — you only expand up to the first non-canceling power and sweep every higher power safely into an $O(x^n)$ dustbin.',
+      howItWorks: [
+        '**Near $x \\to 0$ (Opposite of $x \\to \\infty$!):** Higher powers are *smaller* near $0$ ($x^4 \\ll x^2$), so $O(x^4) / x^2 = O(x^2) \\to 0$.',
+        '**Stopping Rule for Limits:** Expand numerator and denominator just until the lowest surviving power of $x$ stops canceling out.',
+      ],
       tinyExample: 'In $\\frac{x^2 - \\frac{1}{2}x^2 + O(x^4)}{x^2} = \\frac{1}{2} + O(x^2)$, the $O(x^2)$ dust vanishes as $x \\to 0$.',
+      howItConnects:
+        'Keeps Taylor limit algebra clean and error-free on **GATE DA 2024 Q.60** and mirrors Big-O notation in DSA.',
+      prerequisiteTerms: ['Maclaurin Series (Centered at $0$)', 'Asymptotic Complexity (Big-O, Ω, Θ)'],
     },
     {
       term: 'Coefficient Extraction Operator',
       symbol: '$[x^n]f(x)$',
+      category: 'Calculus',
       plainEnglish:
-        'In plain words, $[x^n]f(x)$ simply means "read off the number sitting in front of $x^n$ in the Maclaurin expansion of $f(x)$" — multiply that number by $n!$ to get $f^{(n)}(0)$ without differentiating!',
+        'In plain words, **$[x^n]f(x)$** simply means "read off the number sitting in front of $x^n$ in the Maclaurin expansion of $f(x)$" — multiply that number by $n!$ to get $f^{(n)}(0)$ without differentiating!',
+      whyItExists:
+        'Taking the 8th or 10th derivative of a product like $x^2 e^{3x}$ or $\\frac{1}{1 - 2x}$ using the Product Rule is brutal and error-prone. Extracting the $x^n$ coefficient gives the exact answer in two lines.',
+      howItWorks: [
+        '**Master Identity:** Because $f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(0)}{n!} x^n$, matching coefficients gives $f^{(n)}(0) = n! \\cdot [x^n]f(x)$.',
+        '**Algebraic Reuse:** Substitute $u = kx$ or multiply by $x^m$ directly on a known Big-5 series before reading off the $x^n$ coefficient.',
+      ],
       tinyExample: 'Since $e^x = \\sum \\frac{x^n}{n!}$, $[x^5]e^x = \\frac{1}{5!}$ and $f^{(5)}(0) = 5! \\cdot \\frac{1}{5!} = 1$.',
+      howItConnects:
+        'Fastest method for GATE DA high-order derivative NAT questions like **GATE DA 2025 Q.14**.',
+      prerequisiteTerms: ['Maclaurin Series (Centered at $0$)', 'Higher-Order Derivative'],
     },
     {
       term: 'Binomial Series (Fractional Exponent)',
       symbol: '$(1 + u)^p = 1 + pu + \\frac{p(p-1)}{2!}u^2 + \\dots$',
+      category: 'Calculus',
       plainEnglish:
-        'This generalizes the familiar $(1+u)^2$ expansion to any real exponent $p$ (like $1/2$ for square roots or $-1$ for reciprocals) whenever $|u| < 1$.',
+        'This generalizes the familiar $(1+u)^2$ expansion to **any** real exponent $p$ (like $1/2$ for square roots or $-1$ for reciprocals) whenever $|u| < 1$.',
+      whyItExists:
+        'Handles radicals like $\\sqrt{1+x}$ and fractions like $\\frac{1}{(1+x)^2}$ inside $0/0$ limits or approximations without ever taking messy fractional-power derivatives.',
+      howItWorks: [
+        '**Coefficient Pattern:** The $k$-th term uses the falling product $\\frac{p(p-1)\\cdots(p-k+1)}{k!} u^k$ (for non-integer $p$, this runs forever).',
+        '**Convergence Gate:** Valid whenever $|u| < 1$ — always factor out the leading constant first so the base starts with $1 + u$!',
+      ],
       tinyExample: '$\\sqrt{1 + u} = (1 + u)^{1/2} = 1 + \\frac{1}{2}u - \\frac{1}{8}u^2 + \\dots$',
+      howItConnects:
+        'Speeds up radical limit problems (even cross-checking Ch.2’s $\\sqrt{t^2+t}-t$ via $t(1+1/t)^{1/2}-t$) and powers negative-binomial series.',
+      prerequisiteTerms: ['Maclaurin Series (Centered at $0$)'],
     },
     {
       term: 'Hyperbolic Sine & Cosine',
       symbol: '$\\sinh x,\\; \\cosh x$',
+      category: 'Calculus',
       plainEnglish:
-        'Think of $\\cosh x = \\frac{e^x + e^{-x}}{2}$ as the even part of $e^x$ (only even powers $1 + \\frac{x^2}{2!} + \\dots$) and $\\sinh x = \\frac{e^x - e^{-x}}{2}$ as the odd part (only odd powers $x + \\frac{x^3}{3!} + \\dots$).',
+        'Think of $\\cosh x = \\frac{e^x + e^{-x}}{2}$ as the **even** part of $e^x$ (only even powers $1 + \\frac{x^2}{2!} + \\dots$) and $\\sinh x = \\frac{e^x - e^{-x}}{2}$ as the **odd** part (only odd powers $x + \\frac{x^3}{3!} + \\dots$).',
+      whyItExists:
+        'Splitting $e^x = \\cosh x + \\sinh x$ into its even and odd halves gives instant Maclaurin expansions with all plus signs (no alternating minus signs like $\\sin/\\cos$!) and immediate zero derivatives by parity.',
+      howItWorks: [
+        '**Clean Derivatives:** $(\\sinh x)\' = \\cosh x$ and $(\\cosh x)\' = \\sinh x$ (no negative sign flips!).',
+        '**Maclaurin Series:** $\\cosh x = \\sum_{m=0}^{\\infty} \\frac{x^{2m}}{(2m)!}$ (even) and $\\sinh x = \\sum_{m=0}^{\\infty} \\frac{x^{2m+1}}{(2m+1)!}$ (odd).',
+      ],
       tinyExample: 'Because $\\sinh x$ is odd, every even derivative at $0$ — like $f^{(10)}(0)$ — is instantly $0$.',
+      howItConnects:
+        'Classic parity shortcut for GATE DA $f^{(n)}(0)$ questions and builds $\\tanh(x) = \\frac{\\sinh x}{\\cosh x}$ used in neural nets.',
+      prerequisiteTerms: ['Euler’s Number & Exponential Function', 'Maclaurin Series (Centered at $0$)'],
     },
     {
       term: 'Newton’s Optimization Step',
       symbol: '$w_{t+1} = w_t - \\frac{L\'(w_t)}{L\'\'(w_t)}$',
+      category: 'Calculus',
       plainEnglish:
-        'Instead of just following the tangent slope, Newton’s method fits a degree-2 Taylor parabola at $w_t$ and jumps straight to the bottom of that parabola in one move.',
+        'Instead of just following the tangent slope, **Newton’s method** fits a degree-2 Taylor parabola at $w_t$ and jumps straight to the bottom of that parabola in one move.',
+      whyItExists:
+        'Plain Gradient Descent needs a hand-tuned learning rate $\\eta$ and can zigzag slowly across steep vs. flat bowls. Dividing by curvature $L\'\'(w_t)$ automatically scales the step size for much faster convergence.',
+      howItWorks: [
+        '**Derivation in One Line:** Differentiate the quadratic model $L(w_t) + L\'(w_t)\\Delta w + \\frac{1}{2}L\'\'(w_t)(\\Delta w)^2$ wrt $\\Delta w$ and set to $0 \\implies \\Delta w = -\\frac{L\'(w_t)}{L\'\'(w_t)}$.',
+        '**Curvature Requirement:** Needs $L\'\'(w_t) > 0$ (strictly convex bowl) so the parabola actually has a bottom rather than a peak!',
+      ],
       tinyExample: 'On any pure quadratic bowl $L(w) = \\frac{a}{2}(w - w^*)^2$, Newton’s step lands on $w^*$ in $1$ iteration.',
+      howItConnects:
+        'Bridges Ch.5’s quadratic Taylor model directly to Ch.6’s Gradient Descent and second-order ML optimization.',
+      prerequisiteTerms: ['Quadratic Approximation (Osculating Parabola)', 'Derivative, Gradient & Gradient Descent'],
     },
   ],
   generatorId: 'maclaurin-limit-gen',

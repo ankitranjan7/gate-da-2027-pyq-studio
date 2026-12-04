@@ -34,93 +34,224 @@ export const chapter6: ChapterData = {
     {
       term: 'Stationary Point vs. Critical Point',
       symbol: '$f\'(x^*) = 0 \\text{ or DNE}$',
+      category: 'Calculus',
       plainEnglish:
-        'A stationary point is an interior point where the curve goes completely flat ($f\'(x^*) = 0$), while a critical point also includes sharp corners where $f\'(x^*)$ does not exist — both are prime suspects for extrema.',
+        'A **stationary point** is an interior point where the curve goes completely flat ($f\'(x^*) = 0$), while a **critical point** also includes sharp corners where $f\'(x^*)$ does not exist — both are prime suspects for extrema.',
+      whyItExists:
+        'Testing infinitely many real numbers for a maximum or minimum is impossible. Fermat’s theorem narrows the entire interior search down to just the handful of critical points.',
+      howItWorks: [
+        '**Stationary Suspects:** Solve $f\'(x) = 0$ — necessary for smooth interior extrema, yet NOT sufficient (could be a saddle like $x^3$).',
+        '**Non-Differentiable Suspects:** Always include kinks where $f\'(x)$ fails to exist (like $x = 0$ for $|x|$), because a sharp V-tip can still be a global minimum!',
+      ],
       tinyExample: '$x = 0$ is a stationary point of $x^2$, and a non-stationary critical point of $|x|$.',
+      howItConnects:
+        'Starting step of **GATE DA 2024 Q.15 & Q.50**, Maximum Likelihood Estimation (MLE), and every ML loss minimization.',
+      prerequisiteTerms: ['Derivative, Gradient & Gradient Descent'],
     },
     {
       term: 'Local vs. Global Extremum',
       symbol: '$\\max / \\min$',
+      category: 'Calculus',
       plainEnglish:
-        'Think of a local minimum as the lowest point in your immediate neighborhood, whereas a global minimum is the absolute lowest point across the entire allowed domain.',
+        'Think of a **local minimum** as the lowest point in your immediate neighborhood, whereas a **global minimum** is the absolute lowest point across the entire allowed domain.',
+      whyItExists:
+        'Gradient Descent only sees local slopes and can get trapped in a shallow local valley instead of the deepest global valley — unless the loss function is convex.',
+      howItWorks: [
+        '**Local Extremum:** $f(x^*) \\le f(x)$ (min) or $f(x^*) \\ge f(x)$ (max) for all $x$ inside some tiny open neighborhood around $x^*$.',
+        '**Global Extremum on $[a, b]$:** Compare $f(x)$ at ALL interior critical points AND BOTH boundary endpoints $a, b$; the largest value wins global max, and the smallest wins global min.',
+      ],
       tinyExample: 'On $[-8, 0]$, a cubic can have a local peak at $x = -5$ while its global maximum sits at the boundary $x = 0$.',
+      howItConnects:
+        'Directly tested in **GATE DA 2025 Q.49** (global max on a closed interval hitting an endpoint) and Week 7 non-convex neural net optimization.',
+      prerequisiteTerms: ['Stationary Point vs. Critical Point', 'Extreme Value Theorem (EVT)'],
     },
     {
       term: 'Saddle / Inflection Point',
       symbol: '$f\'\'(x^*) \\text{ flips sign}$',
+      category: 'Calculus',
       plainEnglish:
-        'In plain words, a stationary saddle point is a resting shelf where the curve pauses flat for an instant and then keeps climbing (or keeps falling), so it is neither a peak nor a valley.',
+        'In plain words, a **stationary saddle point** is a resting shelf where the curve pauses flat for an instant and then keeps climbing (or keeps falling), so it is neither a peak nor a valley.',
+      whyItExists:
+        'Solving $f\'(x^*) = 0$ alone will fool you into calling flat shelves maxima or minima. Checking sign changes or curvature exposes saddle traps immediately.',
+      howItWorks: [
+        '**Sign-Chart Fingerprint:** $f\'(x)$ has the **same** sign on both sides of $x^*$ ($+ \\to +$ or $- \\to -$).',
+        '**Inflection Point:** Any point where curvature $f\'\'(x)$ changes sign (from cup to cap or cap to cup) — even if $f\'(x^*) \\neq 0$.',
+      ],
       tinyExample: '$f(x) = x^3$ has $f\'(0) = 0$ yet crosses from negative to positive, making $x = 0$ a saddle point.',
+      howItConnects:
+        'Classic GATE DA Calculus trap separating stationary points from true local extrema (**GATE DA 2024 Q.15 & Q.50**).',
+      prerequisiteTerms: ['Stationary Point vs. Critical Point'],
     },
     {
       term: 'First-Derivative Sign Chart',
       symbol: '$- \\to + \\text{ (Min)},\\; + \\to - \\text{ (Max)}$',
+      category: 'Calculus',
       plainEnglish:
         'Marking where $f\'(x)$ is positive (rising) or negative (falling) along the number line tells you the shape instantly: falling then rising ($- \\to +$) creates a valley (local min), and rising then falling ($+ \\to -$) creates a peak (local max).',
+      whyItExists:
+        'Works even when the second derivative $f\'\'(x^*)$ is zero or undefined — making it the most reliable, error-proof classification method in the exam.',
+      howItWorks: [
+        '**Step 1 (Factor $f\'(x)$):** Plot all zeros and undefined points of $f\'(x)$ on the number line.',
+        '**Step 2 (Read Transitions):** $- \\to +$ is a **Local Min**; $+ \\to -$ is a **Local Max**; $+ \\to +$ or $- \\to -$ is a **Saddle** (no extremum).',
+      ],
       tinyExample: 'For $f\'(x) = x(x - 3)(x + 1)$, signs flip `(-), (+), (-), (+)` across $-1, 0, 3$, giving Min, Max, Min.',
+      howItConnects:
+        'Solves polynomial local-extrema PYQs like **GATE DA 2024 Q.50** in under 20 seconds without ever computing $f\'\'(x)$.',
+      prerequisiteTerms: ['Stationary Point vs. Critical Point', 'Saddle / Inflection Point'],
     },
     {
       term: 'Second & Higher-Order Derivative Tests',
       symbol: '$f\'\'(x^*) > 0,\\; f^{(k)}(x^*) \\neq 0$',
+      category: 'Calculus',
       plainEnglish:
         'At a flat spot $f\'(x^*) = 0$, positive curvature $f\'\'(x^*) > 0$ bends like a cup (local min) and $f\'\'(x^*) < 0$ bends like a cap (local max); if $f\'\'(x^*) = 0$, keep differentiating until the first nonzero $f^{(k)}(x^*)$ — even $k$ gives an extremum, odd $k$ gives a saddle.',
+      whyItExists:
+        'Fast algebraic classification for smooth functions where computing $f\'\'(x^*)$ is quicker than factoring $f\'(x)$, and resolves the tricky $f\'\'(x^*) = 0$ tie cleanly via Taylor expansion.',
+      howItWorks: [
+        '**2nd-Derivative Test (at $f\'(x^*) = 0$):** $f\'\'(x^*) > 0 \\implies$ strict local min; $f\'\'(x^*) < 0 \\implies$ strict local max; $f\'\'(x^*) = 0 \\implies$ **inconclusive** (NOT automatically a saddle!).',
+        '**Higher-Order Tiebreaker:** Find the smallest $k \\ge 2$ with $f^{(k)}(x^*) \\neq 0$: **even $k$** gives local min ($>0$) or max ($<0$); **odd $k$** gives a saddle!',
+      ],
       tinyExample: 'For $x^4$, $f^{(4)}(0) = 24 > 0$ ($k = 4$ even) proves a strict minimum even though $f\'\'(0) = 0$.',
+      howItConnects:
+        'Directly tested in **GATE DA 2024 Q.15** and generalizes to positive-definite Hessians in multivariable ML optimization.',
+      prerequisiteTerms: ['Stationary Point vs. Critical Point', 'Derivative, Gradient & Gradient Descent'],
     },
     {
       term: 'Extreme Value Theorem (EVT)',
       symbol: '$f \\in C([a, b])$',
+      category: 'Calculus',
       plainEnglish:
         'Every continuous curve on a closed, bounded interval $[a, b]$ is guaranteed to reach both a highest point and a lowest point — and they can ONLY occur at interior critical points or at the endpoints $a$ and $b$.',
+      whyItExists:
+        'On an open interval $(0, 1)$ or unbounded $\\mathbb{R}$, a curve can climb forever or approach a peak it never touches. EVT gives the exact guarantee that a finite global max and min truly exist.',
+      howItWorks: [
+        '**Two Mandatory Hypotheses:** $f$ must be continuous everywhere on $[a, b]$, AND the interval must be both **closed** (includes $a, b$) and **bounded** (finite endpoints).',
+        '**Closed-Interval Candidate Checklist:** List all critical points inside $(a, b)$ PLUS $x = a$ and $x = b$; plug every candidate into $f(x)$ and pick the biggest and smallest!',
+      ],
       tinyExample: 'For $h(x) = x^2$ on $[1, 3]$, the global min $1$ and global max $9$ both occur right at the endpoints.',
+      howItConnects:
+        'Directly beats GATE’s #1 boundary trap in **GATE DA 2025 Q.49**.',
+      prerequisiteTerms: ['Local vs. Global Extremum'],
     },
     {
       term: 'Convex vs. Strictly Convex Function',
       symbol: '$f\'\'(x) \\ge 0 \\text{ vs. } f\'\'(x) > 0$',
+      category: 'Calculus',
       plainEnglish:
-        'Think of a convex curve as a bowl where every straight line segment joining two points on the graph stays on or above the curve; strict convexity means the chord stays strictly above, guaranteeing at most one bottom.',
+        'Think of a **convex** curve as a bowl where every straight line segment joining two points on the graph stays on or above the curve; **strict convexity** means the chord stays strictly above, guaranteeing at most one bottom.',
+      whyItExists:
+        'In Machine Learning (OLS, Ridge, Logistic Regression, SVM), convexity is the dream property: ANY local minimum you find with Gradient Descent is automatically the **global** minimum!',
+      howItWorks: [
+        '**Chord Definition:** $f(\\lambda x + (1-\\lambda)y) \\le \\lambda f(x) + (1-\\lambda)f(y)$ for all $\\lambda \\in (0, 1)$ (strict `$<$` for strictly convex).',
+        '**2nd-Derivative Test (for $C^2$):** $f\'\'(x) \\ge 0$ everywhere $\\iff$ convex; $f\'\'(x) > 0$ everywhere $\\implies$ strictly convex (note: $x^4$ is strictly convex even though $f\'\'(0) = 0$!).',
+        '**Quantifier Trap ($e^x$ Counterexample):** Strictly convex guarantees **at most one** stationary point / global min — NOT "at least one" ($e^x$ has $f\'\' > 0$ yet ZERO stationary points!).',
+      ],
       tinyExample: '$|x|$ is convex (has flat straight arms), whereas $x^2$, $x^4$, and $e^x$ are strictly convex.',
+      howItConnects:
+        'Directly solves **GATE DA 2025 Q.51** (strict convexity MSQ quantifier logic) and underpins Ridge/SVM uniqueness in Week 7.',
+      prerequisiteTerms: ['Second & Higher-Order Derivative Tests'],
     },
     {
       term: 'Coercive Function',
       symbol: '$f(x) \\to +\\infty \\text{ as } |x| \\to \\infty$',
+      category: 'Calculus',
       plainEnglish:
-        'A function is coercive if both outer walls rise to $+\\infty$, preventing the curve from sliding downhill forever (unlike $e^x$) and guaranteeing a global minimum exists.',
+        'A function is **coercive** if both outer walls rise to $+\\infty$, preventing the curve from sliding downhill forever (unlike $e^x$) and guaranteeing a global minimum exists.',
+      whyItExists:
+        'Strict convexity alone allows curves like $e^x$ to sink forever toward $0$ without ever reaching a minimum. Coercivity adds "walls on both sides" so a global minimizer is guaranteed to exist.',
+      howItWorks: [
+        '**Existence Guarantee:** Any continuous, coercive function on $\\mathbb{R}$ is guaranteed to attain at least one global minimum.',
+        '**Unique Global Minimum Recipe:** Coercive $+$ Strictly Convex $\\implies$ **exact one** global minimum on all of $\\mathbb{R}$!',
+      ],
       tinyExample: 'Adding Ridge penalty $+\\frac{\\lambda}{2}w^2$ ($\\lambda > 0$) makes linear-regression loss coercive and strictly convex.',
+      howItConnects:
+        'Explains why $L_2$ regularization (Ridge) guarantees a unique finite weight vector even when features are collinear.',
+      prerequisiteTerms: ['Convex vs. Strictly Convex Function'],
     },
     {
       term: 'Loss (Objective) Function',
       symbol: '$L(w)$',
+      category: 'Calculus',
       plainEnglish:
-        'In Machine Learning, a loss function measures how wrong a model’s prediction is for weight $w$ — training a model simply means finding the weight $w^*$ that minimizes $L(w)$.',
+        'In Machine Learning, a **loss function** measures how wrong a model’s prediction is for weight $w$ — training a model simply means finding the weight $w^*$ that minimizes $L(w)$.',
+      whyItExists:
+        'Computers cannot "learn" from vague feedback; turning prediction error into a single differentiable number $L(w)$ converts Machine Learning directly into a Calculus minimization problem.',
+      howItWorks: [
+        '**Lower Is Better:** $L(w) \\ge 0$ penalizes mistakes; $L(w) = 0$ means exact prediction on that sample.',
+        '**Training = Minimization:** Set $L\'(w) = 0$ (closed-form OLS) or step downhill iteratively via Gradient Descent.',
+      ],
       tinyExample: 'For $f_w(x) = wx$ and target $y$, squared error loss is $L(w) = (wx - y)^2$.',
+      howItConnects:
+        'Connects Ch.6 Calculus optimization directly to **GATE DA 2026 Q.29** (SGD update) and Week 7 Supervised Learning.',
+      prerequisiteTerms: ['Derivative, Gradient & Gradient Descent'],
     },
     {
       term: 'Gradient Descent & SGD',
       symbol: '$w_{t+1} = w_t - \\eta \\nabla L(w_t)$',
+      category: 'Calculus',
       plainEnglish:
-        'Think of walking downhill on a foggy hillside: compute the slope at your current spot $w_t$ and take a step in the **opposite** direction (minus sign!) to lower the loss; SGD does this using one training sample at a time.',
+        'Think of walking downhill on a foggy hillside: compute the slope at your current spot $w_t$ and take a step in the **opposite** direction (minus sign!) to lower the loss; **SGD** does this using one training sample at a time.',
+      whyItExists:
+        'Complex models like Logistic Regression and Neural Networks have no closed-form solution to $\\nabla L(w) = 0$, and full datasets can have millions of rows. Iterative downhill steps (or single-sample SGD) train them efficiently.',
+      howItWorks: [
+        '**Why the Minus Sign Matters:** The gradient $\\nabla L(w_t)$ points *uphill* (direction of steepest increase), so subtracting $\\eta \\nabla L(w_t)$ moves *downhill*.',
+        '**Batch GD vs. SGD:** Batch GD averages gradients over all $N$ samples per step; Stochastic GD (SGD) updates immediately using just $1$ sample (or a mini-batch).',
+      ],
       tinyExample: 'If $w_0 = 10$, $\\eta = 0.1$, and $L\'(10) = 10$, one SGD step moves to $w_1 = 10 - 0.1(10) = 9$.',
+      howItConnects:
+        'Directly tested in **GATE DA 2026 Q.29** (1-step SGD calculation) and across Week 7 ML optimization.',
+      prerequisiteTerms: ['Derivative, Gradient & Gradient Descent', 'Loss (Objective) Function', 'Learning Rate (Step Size)'],
     },
     {
       term: 'Learning Rate (Step Size)',
       symbol: '$\\eta > 0$',
+      category: 'Calculus',
       plainEnglish:
-        'The learning rate controls how big a stride Gradient Descent takes at each step: too tiny means slow crawling, while too big ($\\eta \\ge 2 / L\'\'$) makes you overshoot the valley and diverge!',
+        'The **learning rate** $\\eta$ controls how big a stride Gradient Descent takes at each step: too tiny means slow crawling, while too big ($\\eta \\ge 2 / L\'\'$) makes you overshoot the valley and diverge!',
+      whyItExists:
+        'The derivative tells you *which direction* is downhill, not *how far* to walk before the curve bends back upward. Choosing $\\eta$ inside the stability window controls whether training converges or explodes.',
+      howItWorks: [
+        '**1D Quadratic Stability Window:** On a quadratic bowl with constant curvature $a = L\'\'(w) > 0$, the error multiplies by $(1 - \\eta a)$ every step.',
+        '**Exact Convergence Condition:** $|1 - \\eta a| < 1 \\iff 0 < \\eta < \\frac{2}{a}$ (and $\\eta = \\frac{1}{a}$ jumps to the exact bottom in $1$ step!).',
+      ],
       tinyExample: 'On $L(w) = 4w^2 - 24w + 50$ ($L\'\' = 8$), Gradient Descent converges iff $0 < \\eta < \\frac{2}{8} = 0.25$.',
+      howItConnects:
+        'Key parameter in **GATE DA 2026 Q.29** and quadratic convergence-bound questions in ML optimization.',
+      prerequisiteTerms: ['Gradient Descent & SGD'],
     },
     {
       term: 'MSE vs. MAE ($L_1$) Loss',
       symbol: '$(wx - y)^2 \\text{ vs. } |wx - y|$',
+      category: 'Calculus',
       plainEnglish:
-        'Squared error (MSE) squares the residual and has slope proportional to the error size, whereas Absolute error (MAE / $L_1$) takes $|wx - y|$ and has constant slope $\\pm x$ whenever $wx \\neq y$.',
+        '**Squared error (MSE)** squares the residual and has slope proportional to the error size, whereas **Absolute error (MAE / $L_1$)** takes $|wx - y|$ and has constant slope $\\pm x$ whenever $wx \\neq y$.',
+      whyItExists:
+        'Squaring heavily penalizes outliers (making MSE smooth and strictly convex), while taking absolute value resists outliers at the cost of a non-differentiable corner right at zero error.',
+      howItWorks: [
+        '**MSE Derivative:** $\\frac{d}{dw}(wx - y)^2 = 2x(wx - y)$ — smooth everywhere, shrinks smoothly to $0$ near the minimum.',
+        '**MAE Derivative ($wx \\neq y$):** $\\frac{d}{dw}|wx - y| = x \\cdot \\text{sign}(wx - y)$ — constant magnitude $|x|$, undefined corner right at $wx = y$.',
+      ],
       tinyExample: 'At $(x, y) = (10, 0)$ with $w = 10 > 0$, $|10w - 0| = 10w$ has exact derivative $+10$.',
+      howItConnects:
+        'Directly tested in **GATE DA 2026 Q.29** (1-step SGD on $L_1$/MAE loss) and Week 7 Regression robustness.',
+      prerequisiteTerms: ['Loss (Objective) Function', 'Gradient Descent & SGD'],
     },
     {
       term: 'AM-GM Inequality',
       symbol: '$\\frac{u + v}{2} \\ge \\sqrt{uv}$',
+      category: 'Calculus',
       plainEnglish:
-        'For any two positive numbers $u, v > 0$, their arithmetic mean is always at least their geometric mean, with equality right when $u = v$ — giving a 3-second derivative-free minimum for $ax + b/x$.',
+        'For any two positive numbers $u, v > 0$, their **arithmetic mean** is always at least their **geometric mean**, with equality right when $u = v$ — giving a 3-second derivative-free minimum for $ax + b/x$.',
+      whyItExists:
+        'When minimizing sums of reciprocals or maximizing products with a fixed sum (like $p(1-p) \\le 0.25$), AM-GM beats taking derivatives by a mile and eliminates algebra mistakes.',
+      howItWorks: [
+        '**Positivity Gate:** Requires $u, v > 0$ (never apply AM-GM to negative numbers!).',
+        '**Equality Condition:** Minimum of $u + v$ (or maximum of $uv$) occurs **if and only if** $u = v$.',
+        '**$n$-Variable Form:** $\\frac{u_1 + \\dots + u_n}{n} \\ge (u_1 \\cdots u_n)^{1/n}$ with equality iff $u_1 = \\dots = u_n$.',
+      ],
       tinyExample: 'For $x > 0$, $4x + \\frac{9}{x} \\ge 2\\sqrt{36} = 12$, attained when $4x = \\frac{9}{x} \\implies x = 1.5$.',
+      howItConnects:
+        'Instant shortcut for Calculus optimization, bounding Bernoulli variance $p(1-p) \\le 1/4$, and General Aptitude quant problems.',
     },
   ],
   generatorId: 'closed-interval-extrema-gen',

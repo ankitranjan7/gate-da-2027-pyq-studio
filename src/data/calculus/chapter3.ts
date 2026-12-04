@@ -29,79 +29,193 @@ export const chapter3: ChapterData = {
     {
       term: 'Continuity at a Point',
       symbol: '$\\lim_{x \\to c} f(x) = f(c)$',
+      category: 'Calculus',
       plainEnglish:
-        'Think of continuity at $x = c$ as drawing the graph right through $c$ without lifting your pen: the left limit, the right limit, and the actual dot $f(c)$ all meet at the exact same finite height.',
+        'Think of **continuity** at $x = c$ as drawing the graph right through $c$ without lifting your pen: the left limit, the right limit, and the actual dot $f(c)$ all meet at the exact same finite height.',
+      whyItExists:
+        'Core theorems like derivatives, Gradient Descent, and root-trapping (IVT) break if a curve can suddenly teleport across a gap. Continuity guarantees that tiny nudges in input only cause tiny nudges in output.',
+      howItWorks: [
+        '**The 3-Way Handshake:** $f$ is continuous at $c$ iff (1) $f(c)$ is defined and finite, (2) $\\text{LHL} = \\text{RHL}$ exists finitely, and (3) $\\lim_{x\\to c} f(x) = f(c)$.',
+        '**Automatic Continuity:** Polynomials, $e^x$, $\\sin x$, $\\cos x$, $|x|$, and $\\text{ReLU}(x)$ are continuous everywhere, so you only need to inspect trouble spots (seams, $0$ denominators, $\\lfloor x \\rfloor$).',
+      ],
       tinyExample: '$f(x) = x^2 + 1$ is continuous at $x = 2$ because both one-sided limits equal $f(2) = 5$.',
+      howItConnects:
+        'Mandatory prerequisite before differentiability (Ch.4) and directly separates continuous vs. discrete probability CDFs (**GATE DA 2026 Q.54**).',
     },
     {
       term: 'Removable Discontinuity (Hole)',
       symbol: '$\\text{LHL} = \\text{RHL} \\neq f(c)$',
+      category: 'Calculus',
       plainEnglish:
-        'In plain words, a removable discontinuity is just a tiny pothole: both sides of the road aim at the same height, and only the single dot at $x = c$ is missing or misplaced — so you can patch it by redefining $f(c)$.',
+        'In plain words, a **removable discontinuity** is just a tiny pothole: both sides of the road aim at the same finite height, and only the single dot at $x = c$ is missing or misplaced — so you can patch it by redefining $f(c)$.',
+      whyItExists:
+        'Many rational or trigonometric ratios hit $0/0$ at a single point even though the surrounding curve is completely smooth. Recognizing a removable hole tells you the exact single value needed to heal the function.',
+      howItWorks: [
+        '**Diagnostic Signature:** $\\lim_{x\\to c^-} f(x) = \\lim_{x\\to c^+} f(x) = L$ (finite), yet $f(c)$ is either undefined or set to some value $\\neq L$.',
+        '**The Patch Rule:** Redefining $f(c) := L$ instantly makes $f$ continuous at $c$.',
+      ],
       tinyExample: '$f(x) = \\frac{\\sin(3x)}{x}$ has a hole at $0$ that patches cleanly when we set $f(0) = 3$.',
+      howItConnects:
+        'Classic GATE DA "find $f(0)$ so $f$ is continuous" problem type combining Ch.2 limits with Ch.3 continuity.',
+      prerequisiteTerms: ['Continuity at a Point'],
     },
     {
       term: 'Jump Discontinuity (Step)',
       symbol: '$\\text{LHL} \\neq \\text{RHL}$',
+      category: 'Calculus',
       plainEnglish:
         'Think of a broken drawbridge where the left road and right road end at two different finite heights; no matter where you place the single dot $f(c)$, you can never close that vertical gap.',
+      whyItExists:
+        'Step functions like $\\lfloor x \\rfloor$ and discrete probability CDFs leap upward at specific values. Distinguishing an unfixable jump from a patchable hole prevents impossible gluing attempts.',
+      howItWorks: [
+        '**Diagnostic Signature:** Both $\\lim_{x\\to c^-} f(x)$ and $\\lim_{x\\to c^+} f(x)$ are finite real numbers, yet $\\text{LHL} \\neq \\text{RHL}$.',
+        '**Jump Size:** The vertical step height $|\\text{RHL} - \\text{LHL}|$ cannot be removed by changing $f(c)$ alone.',
+      ],
       tinyExample: 'The floor function $\\lfloor x \\rfloor$ jumps from $0$ to $1$ right at $x = 1$.',
+      howItConnects:
+        'In Probability (Module 3), every jump discontinuity of a CDF $F_X(x)$ literally equals the discrete point mass $P(X = c) = F_X(c) - F_X(c^-)$ (**GATE DA 2026 Q.54**).',
+      prerequisiteTerms: ['Continuity at a Point'],
     },
     {
       term: 'Infinite / Essential Discontinuity',
       symbol: '$f(x) \\to \\pm\\infty$',
+      category: 'Calculus',
       plainEnglish:
-        'This happens when the curve shoots off to $+\\infty$ or $-\\infty$ (or oscillates without settling) near $x = c$, so at least one side never approaches any finite height.',
+        'This happens when the curve shoots off to $+\\infty$ or $-\\infty$ (or oscillates wildly without settling) near $x = c$, so at least one side never approaches any finite height.',
+      whyItExists:
+        'Dividing by zero with a nonzero numerator or oscillating infinitely fast (like $\\sin(1/x)$) breaks both limits and boundedness — flagging spots where theorems like IVT and EVT do NOT apply.',
+      howItWorks: [
+        '**Infinite Blow-up:** At least one one-sided limit is $+\\infty$ or $-\\infty$ (creating a vertical asymptote, like $1/(x-2)$ at $x=2$).',
+        '**Oscillating Essential Break:** Functions like $\\sin(1/x)$ bounce endlessly between $-1$ and $+1$ near $0$, so neither one-sided limit exists at all.',
+      ],
       tinyExample: '$f(x) = \\frac{1}{x - 2}$ blows up to $-\\infty$ on the left and $+\\infty$ on the right of $x = 2$.',
+      howItConnects:
+        'Explains why checking for zero denominators inside $[a, b]$ is mandatory before applying IVT or the Extreme Value Theorem in GATE DA MSQs.',
+      prerequisiteTerms: ['Continuity at a Point'],
     },
     {
       term: 'Right-Continuous Function',
       symbol: '$\\lim_{x \\to c^+} f(x) = f(c)$',
+      category: 'Calculus',
       plainEnglish:
-        'A function is right-continuous at $c$ when the dot $f(c)$ sits cleanly on the right-hand branch, even if there is a step jump coming from the left — a key property of every probability CDF.',
+        'A function is **right-continuous** at $c$ when the dot $f(c)$ sits cleanly on the right-hand branch, even if there is a step jump coming from the left — a key property of every probability CDF.',
+      whyItExists:
+        'Cumulative probability $F_X(x) = P(X \\le x)$ uses an inclusive $\\le$, so its value at a discrete jump already includes that jump’s probability mass and therefore agrees with the right side.',
+      howItWorks: [
+        '**Half-Handshake Rule:** Only the right-hand limit must match the dot: $\\lim_{x\\to c^+} f(x) = f(c)$ (the left limit $\\lim_{x\\to c^-} f(x)$ may be smaller).',
+        '**Visual Clue:** On a staircase graph, each flat step has a solid filled dot on its **left** edge and an open hollow circle on its **right** edge.',
+      ],
       tinyExample: 'At $x = 1$, $\\lim_{x\\to 1^+} \\lfloor x \\rfloor = 1 = \\lfloor 1 \\rfloor$, so $\\lfloor x \\rfloor$ is right-continuous everywhere.',
+      howItConnects:
+        'Directly tested in GATE DA Probability & Calculus MSQs on valid CDF properties (**GATE DA 2026 Q.54**).',
+      prerequisiteTerms: ['Continuity at a Point', 'Jump Discontinuity (Step)'],
     },
     {
       term: 'Piecewise Function',
       symbol: '$f(x) = \\{g(x),\\, h(x)\\}$',
+      category: 'Calculus',
       plainEnglish:
-        'Think of a piecewise function as a curve stitched together from different formulas on different regions of the number line; continuity means checking that adjacent formulas meet at every switching point.',
+        'Think of a **piecewise function** as a curve stitched together from different formulas on different regions of the number line; continuity means checking that adjacent formulas meet at every switching point.',
+      whyItExists:
+        'Real-world models (like ReLU, tax brackets, and spline curves) behave differently across regimes. Gluing the pieces seamlessly lets us find unknown parameters that eliminate jumps and kinks.',
+      howItWorks: [
+        '**Inside Each Piece:** Standard pieces (polynomials, $e^x$, trig) are already continuous inside their open intervals.',
+        '**At Every Seam $x = c$:** Plug $x = c$ into the left formula ($g(c)$) and the right formula ($h(c)$), and force $g(c) = h(c)$ to weld the heights together.',
+      ],
       tinyExample: 'Welding $3x + k$ ($x \\le 1$) to $x^2 + 5$ ($x > 1$) at $x = 1$ forces $3 + k = 6$, so $k = 3$.',
+      howItConnects:
+        'Forms the first equation of every $C^1$ smooth-gluing PYQ like **GATE DA 2024 Q.37** (Ch.4 adds matching slopes $g\'(c) = h\'(c)$).',
+      prerequisiteTerms: ['Continuity at a Point'],
     },
     {
       term: 'Closed, Open & Half-Open Intervals',
       symbol: '$[a,b],\\; (a,b),\\; (a,b]$',
+      category: 'Calculus',
       plainEnglish:
-        'A square bracket `[` or `]` means the endpoint is included in the domain, while a round parenthesis `(` or `)` means you can creep arbitrarily close to that endpoint without ever standing on it.',
+        'A square bracket `[` or `]` means the endpoint is **included** in the domain, while a round parenthesis `(` or `)` means you can creep arbitrarily close to that endpoint without ever standing on it.',
+      whyItExists:
+        'Whether endpoints are included completely changes whether a curve is guaranteed to attain a global maximum or minimum — on an open interval like $(0, 1)$, $f(x) = x$ never achieves a max or min!',
+      howItWorks: [
+        '**Closed $[a, b]$:** $\\{x \\in \\mathbb{R} : a \\le x \\le b\\}$ — required by IVT, Extreme Value Theorem, and closed-interval optimization.',
+        '**Open $(a, b)$:** $\\{x \\in \\mathbb{R} : a < x < b\\}$ — every point has breathing room on both left and right (needed for interior derivatives $f\'(c) = 0$).',
+        '**Half-Open $(a, b]$ or $[a, b)$:** Includes only the square-bracket endpoint; $\\pm\\infty$ ALWAYS gets a round parenthesis because infinity is not a real number.',
+      ],
       tinyExample: 'On $(-1, 3]$, $x = 3$ is included (so $f(3)$ can attain a maximum), whereas $x = -1$ is excluded.',
+      howItConnects:
+        'Crucial for avoiding the #1 GATE DA Calculus trap: testing closed endpoints $f(a), f(b)$ in **GATE DA 2025 Q.49** (Ch.6).',
     },
     {
       term: 'Intermediate Value Theorem (IVT)',
       symbol: '$f(a)f(b) < 0 \\implies f(c) = 0$',
+      category: 'Calculus',
       plainEnglish:
         'In plain words, if a continuous curve starts below sea level at $a$ and finishes above sea level at $b$ (or vice versa), it cannot teleport — it must cross zero height at least once inside $(a, b)$.',
+      whyItExists:
+        'Equations like $e^x + x - 2 = 0$ or $x^5 + x - 1 = 0$ have NO algebraic quadratic-formula solution. IVT proves a root exists and traps it inside a narrow interval using nothing more than two quick plug-ins.',
+      howItWorks: [
+        '**Mandatory Gate:** $f$ MUST be continuous on the entire closed interval $[a, b]$ (a vertical asymptote like $1/x$ on $[-1, 1]$ breaks IVT even though $f(-1)f(1) < 0$!).',
+        '**Sign-Change Shortcut:** Checking $f(a) \\cdot f(b) < 0$ simply checks that $f(a)$ and $f(b)$ have opposite signs, guaranteeing *at least one* root $c \\in (a, b)$.',
+        '**Uniqueness Upgrade:** Pair IVT with monotonicity ($f\'(x) > 0$ or $f\'(x) < 0$ everywhere) to prove there is **exact one** root.',
+      ],
       tinyExample: 'For $f(x) = e^x + x - 2$, $f(0) = -1 < 0$ and $f(1) = e - 1 > 0$, guaranteeing a root in $(0, 1)$.',
+      howItConnects:
+        'Directly solves root-counting PYQs like **GATE DA 2026 Q.27** when combined with derivative sign analysis.',
+      prerequisiteTerms: ['Continuity at a Point', 'Closed, Open & Half-Open Intervals'],
     },
     {
       term: 'Root (Zero) of a Function',
       symbol: '$f(c) = 0$',
+      category: 'Calculus',
       plainEnglish:
-        'A root is simply an input $c$ where the function’s output hits $0$ — visually, a point where the graph touches or crosses the $x$-axis.',
+        'A **root** (or zero) is simply an input $c$ where the function’s output hits $0$ — visually, a point where the graph touches or crosses the $x$-axis.',
+      whyItExists:
+        'Almost every equation $g(x) = h(x)$ — including finding flat stationary points $f\'(x) = 0$ or eigenvalues $\\det(A - \\lambda I) = 0$ — reduces to finding the roots of $f(x) = g(x) - h(x) = 0$.',
+      howItWorks: [
+        '**Equation-to-Root Rewrite:** Move everything to one side so the right-hand side is $0$, then hunt for $x$-axis crossings.',
+        '**Counting Real Roots:** Use IVT sign changes between local peaks and valleys to count exact real roots without solving the polynomial explicitly.',
+      ],
       tinyExample: 'For $f(x) = x^3 - 3x^2 + 2$, plugging $x = 1$ gives $1 - 3 + 2 = 0$, so $x = 1$ is a root.',
+      howItConnects:
+        'Directly tested in **GATE DA 2026 Q.27** (exact number of real roots) and used in Ch.6 optimization ($f\'(x) = 0$) and Linear Algebra characteristic polynomials.',
+      prerequisiteTerms: ['Intermediate Value Theorem (IVT)'],
     },
     {
       term: 'Fixed Point',
       symbol: '$f(c) = c$',
+      category: 'Calculus',
       plainEnglish:
-        'Think of a fixed point as an input that the function leaves completely untouched — visually, where the curve $y = f(x)$ crosses the diagonal line $y = x$.',
+        'Think of a **fixed point** as an input that the function leaves completely untouched — visually, where the curve $y = f(x)$ crosses the diagonal line $y = x$.',
+      whyItExists:
+        'Iterative algorithms (like Gradient Descent, PageRank, and value iteration) stop moving precisely when they reach a fixed point $x_{t+1} = f(x_t) = x_t$.',
+      howItWorks: [
+        '**IVT Conversion Trick:** Define $g(x) = f(x) - x$; then $f(c) = c$ is identical to finding a root $g(c) = 0$.',
+        '**Guaranteed Existence on $[0, 1]$:** If $f: [0, 1] \\to [0, 1]$ is continuous, then $g(0) = f(0) \\ge 0$ and $g(1) = f(1) - 1 \\le 0$, so IVT guarantees at least one fixed point in $[0, 1]$.',
+      ],
       tinyExample: 'Every continuous map $f: [0,1] \\to [0,1]$ has a fixed point $f(c) = c$, proved by applying IVT to $f(x) - x$.',
+      howItConnects:
+        'Classic GATE DA conceptual MSQ on IVT, and echoes fixed points of permutations/involutions in Week 2 Combinatorics.',
+      prerequisiteTerms: ['Intermediate Value Theorem (IVT)', 'Root (Zero) of a Function'],
     },
     {
       term: 'Cumulative Distribution Function (CDF)',
       symbol: '$F_X(x) = P(X \\le x)$',
+      category: 'Calculus',
       plainEnglish:
-        'In Probability, the CDF tracks the running total probability accumulated up to $x$: it is continuous everywhere for continuous random variables, and jumps upward in right-continuous steps for discrete ones.',
+        'In Probability, the **CDF** tracks the running total probability accumulated up to $x$: it is continuous everywhere for continuous random variables, and jumps upward in right-continuous steps for discrete ones.',
+      whyItExists:
+        'CDFs unify both discrete and continuous random variables under a single Calculus curve that starts at $0$ (at $-\\infty$), climbs monotonically, and finishes at $1$ (at $+\\infty$).',
+      howItWorks: [
+        '**Four Universal Axioms:** Non-decreasing, $\\lim_{x\\to -\\infty} F_X(x) = 0$, $\\lim_{x\\to +\\infty} F_X(x) = 1$, and always **right-continuous** everywhere.',
+        '**Continuous vs. Discrete Fingerprint:** Zero jumps everywhere $\\implies$ continuous RV (with PDF $f_X = F_X\'$); vertical step jumps $\\implies$ discrete mass $P(X = c) = F_X(c) - F_X(c^-)$.',
+      ],
       tinyExample: 'For a fair coin ($X \\in \\{0, 1\\}$), $F_X(x)$ jumps by $0.5$ at $x = 0$ and by $0.5$ at $x = 1$.',
+      howItConnects:
+        'Bridges Ch.3 continuity directly to **GATE DA 2026 Q.54** and Module 3’s discrete and continuous distributions.',
+      prerequisiteTerms: [
+        'CDF (Cumulative Distribution Function)',
+        'Right-Continuous Function',
+        'Jump Discontinuity (Step)',
+      ],
     },
   ],
   generatorId: 'piecewise-c1-gen',

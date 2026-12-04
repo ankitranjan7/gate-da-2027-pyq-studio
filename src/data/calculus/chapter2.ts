@@ -30,86 +30,241 @@ export const chapter2: ChapterData = {
     {
       term: 'Limit of a Function',
       symbol: '$\\lim_{x \\to c} f(x) = L$',
+      category: 'Calculus',
       plainEnglish:
-        'Think of a limit as asking where the curve is heading as $x$ gets arbitrarily close to $c$ — without ever caring what happens right at $x = c$ itself.',
-      tinyExample: 'Even though $\\frac{x^2-4}{x-2}$ is undefined at $x = 2$, its limit as $x \\to 2$ is cleanly $4$.',
+        'A **limit** asks where the curve $f(x)$ is *heading* as the input $x$ sneaks arbitrarily close to $c$ — while deliberately **ignoring** whatever happens right at $x = c$ itself.',
+      whyItExists:
+        'Ordinary plug-in arithmetic crashes whenever a formula hits $0/0$ (like instantaneous speed over zero elapsed time). Limits let us inspect the exact height a curve approaches right next to a hole without ever dividing by zero.',
+      howItWorks: [
+        '**Approaching $\\neq$ Arriving:** Inside $\\lim_{x \\to c}$, $x$ is ALWAYS strictly different from $c$ ($x \\neq c$), so canceling $(x-c)/(x-c)$ is 100% legal.',
+        '**Two-Sided Agreement:** The limit $L$ exists only if walking toward $c$ from the left and from the right settle on the **exact same finite number**.',
+      ],
+      tinyExample:
+        'For $f(x) = \\frac{x^2-4}{x-2}$, plugging in $x = 2$ crashes with $0/0$. For any $x \\neq 2$, $\\frac{(x-2)(x+2)}{x-2} = x + 2$: at $x = 1.999$ you get $3.999$, at $x = 2.001$ you get $4.001$, so $\\lim_{x\\to 2} f(x) = 4$.',
+      howItConnects:
+        'Foundation for Continuity (Ch.3), Derivatives (Ch.4), and every Limit PYQ in GATE DA.',
     },
     {
       term: 'Left-Hand & Right-Hand Limits (LHL & RHL)',
       symbol: '$x \\to c^-,\\; x \\to c^+$',
+      category: 'Calculus',
       plainEnglish:
-        'In plain words, LHL checks the height you approach while walking toward $c$ from smaller numbers ($x < c$), and RHL checks from larger numbers ($x > c$); a two-sided limit exists only if both agree.',
-      tinyExample: 'For $\\frac{|x|}{x}$ at $0$, $\\text{LHL} = -1$ and $\\text{RHL} = +1$, so the two-sided limit does not exist.',
+        '**LHL** ($x \\to c^-$) watches where $f(x)$ heads as you approach $c$ from slightly **smaller** numbers ($x < c$). **RHL** ($x \\to c^+$) watches from slightly **larger** numbers ($x > c$).',
+      whyItExists:
+        'Many GATE functions ($|x|$, $\\lfloor x \\rfloor$, $2^{1/x}$, piecewise functions) suddenly jump or switch formulas at a boundary point $c$. Splitting into left and right approaches catches every jump immediately.',
+      howItWorks: [
+        '**Test-Number Trick for LHL ($c^-$):** Plug in $c - 0.001$ (slightly to the left of $c$).',
+        '**Test-Number Trick for RHL ($c^+$):** Plug in $c + 0.001$ (slightly to the right of $c$).',
+        '**Existence Rule:** $\\lim_{x\\to c} f(x)$ exists iff $\\text{LHL} = \\text{RHL} = \\text{finite number}$.',
+      ],
+      tinyExample:
+        'For $f(x) = \\frac{|x|}{x}$ at $c = 0$: at $x = -0.001$, $\\frac{0.001}{-0.001} = -1$ ($\\text{LHL} = -1$); at $x = +0.001$, $\\frac{0.001}{0.001} = +1$ ($\\text{RHL} = +1$). Since $-1 \\neq +1$, the two-sided limit does not exist.',
+      howItConnects:
+        'Directly tested in piecewise continuity/differentiability and one-sided exponential jump problems like $\\lim_{x\\to 0^-} \\frac{1}{1+2^{1/x}}$.',
+      prerequisiteTerms: ['Limit of a Function'],
     },
     {
       term: 'Indeterminate Form',
       symbol: '$\\frac{0}{0},\\; \\frac{\\infty}{\\infty},\\; \\infty - \\infty,\\; 1^{\\infty}$',
+      category: 'Calculus',
       plainEnglish:
-        'An indeterminate form is a tug-of-war where plugging in the limit gives a clash whose winner you cannot tell by sight — you have to rewrite or zoom in to see who wins.',
-      tinyExample: '$\\lim_{t\\to\\infty}(\\sqrt{t^2+t} - t)$ looks like $\\infty - \\infty$, yet actually settles at $0.5$, not $0$.',
+        'An **Indeterminate Form** is a mathematical tug-of-war where plugging in the limit gives two opposing forces whose winner you **cannot** tell at a glance — you must rewrite, simplify, or zoom in to see who wins.',
+      whyItExists:
+        'Beginners often guess "$\\infty - \\infty = 0$" or "$1^\\infty = 1$," which is almost always WRONG! Naming the 7 indeterminate forms flags the exact spots where naive plug-in fails.',
+      howItWorks: [
+        '**The 7 Indeterminate Forms:** $\\frac{0}{0}$, $\\frac{\\infty}{\\infty}$, $0 \\cdot \\infty$, $\\infty - \\infty$, $1^\\infty$, $0^0$, $\\infty^0$.',
+        '**NOT Indeterminate (Decided Immediately!):** $\\frac{5}{0^+} = +\\infty$, $0^\\infty = 0$, $\\infty + \\infty = +\\infty$, and $0.5^\\infty = 0$. Never waste L’Hôpital on these!',
+      ],
+      tinyExample:
+        '$\\lim_{t\\to\\infty}(\\sqrt{t^2+t} - t)$ looks like $\\infty - \\infty$, yet multiplying by the conjugate reveals it settles at **$0.5$** — NOT $0$!',
+      howItConnects:
+        'Every GATE DA limit PYQ (2025 Q.32 $\\infty - \\infty$, $1^\\infty$ exponentials, $0/0$ ratios) starts by diagnosing the indeterminate form.',
+      prerequisiteTerms: ['Limit of a Function'],
     },
     {
       term: 'Algebraic Conjugate (Rationalization)',
       symbol: '$\\sqrt{A} + \\sqrt{B}$',
+      category: 'Calculus',
       plainEnglish:
-        'Think of multiplying and dividing by the conjugate as flipping the minus sign to a plus sign so $(A - B)(A + B) = A^2 - B^2$ erases the square root cleanly.',
-      tinyExample: 'Multiplying $\\sqrt{t^2+t} - t$ by $\\frac{\\sqrt{t^2+t}+t}{\\sqrt{t^2+t}+t}$ turns the numerator into plain $t$.',
+        'Multiplying and dividing by the **conjugate** simply flips the minus sign between two square-root terms into a plus sign so the difference-of-squares rule $(a - b)(a + b) = a^2 - b^2$ erases the square roots cleanly.',
+      whyItExists:
+        'A difference like $\\sqrt{t^2+t} - t$ has no denominator and hides a tiny $+0.5$ inside an $\\infty - \\infty$ clash. The conjugate turns subtraction into a clean fraction you can divide by $t$.',
+      howItWorks: [
+        '**Identity Used:** $(\\sqrt{A} - B)(\\sqrt{A} + B) = A - B^2$.',
+        '**Multiply by 1:** Always multiply **both** top and bottom by $\\sqrt{A} + B$ so you never change the value of the expression.',
+        '**Exam Speed Shortcut:** For $k > 0$, $\\lim_{t\\to+\\infty}(\\sqrt{k^2t^2 + at + b} - kt) = \\frac{a}{2k}$.',
+      ],
+      tinyExample:
+        '$(\\sqrt{t^2+t} - t) \\cdot \\frac{\\sqrt{t^2+t}+t}{\\sqrt{t^2+t}+t} = \\frac{(t^2+t) - t^2}{\\sqrt{t^2+t}+t} = \\frac{t}{\\sqrt{t^2+t}+t} = \\frac{1}{\\sqrt{1 + 1/t} + 1} \\to \\frac{1}{2} = 0.5$.',
+      howItConnects:
+        'Directly solves **GATE DA 2025 · Q.32** ($\\lim_{t\\to+\\infty}(\\sqrt{t^2+t}-t) = 0.5$) in 10 seconds.',
+      prerequisiteTerms: ['Indeterminate Form'],
     },
     {
       term: 'Squeeze (Sandwich) Theorem',
       symbol: '$g(x) \\le f(x) \\le h(x)$',
+      category: 'Calculus',
       plainEnglish:
-        'If a wild function $f(x)$ stays trapped between a floor $g(x)$ and a ceiling $h(x)$ that both pinch together at the same number $L$, then $f(x)$ has no choice but to land at $L$ too.',
-      tinyExample: 'Since $-|x| \\le x\\sin(1/x) \\le |x|$ and both walls hit $0$, $\\lim_{x\\to 0} x\\sin(1/x) = 0$.',
+        'If a wild oscillating function $f(x)$ stays trapped between a lower floor $g(x)$ and an upper ceiling $h(x)$, and both walls pinch together at the exact same number $L$, then $f(x)$ is squeezed straight to $L$ too.',
+      whyItExists:
+        'Functions like $x^2 \\cos(1/x^2)$ oscillate infinitely fast near $0$, so L’Hôpital and direct factoring fail. Trapping the oscillating piece between $-1$ and $+1$ solves them effortlessly.',
+      howItWorks: [
+        '**Step 1 (Bound the wild part):** Use $-1 \\le \\sin(\\text{anything}) \\le 1$ or $-1 \\le \\cos(\\text{anything}) \\le 1$.',
+        '**Step 2 (Multiply by the shrinking factor):** Multiply all three sides by $|x|$ or $x^2$ (note: multiplying by a positive number preserves inequalities).',
+        '**Step 3 (Check both walls):** If both outer walls approach $0$, the middle function MUST approach $0$.',
+      ],
+      tinyExample:
+        'Since $-1 \\le \\sin(1/x) \\le 1$, multiplying by $|x|$ gives $-|x| \\le x\\sin(1/x) \\le |x|$. As $x \\to 0$, both $-|x|$ and $+|x|$ hit $0$, so $\\lim_{x\\to 0} x\\sin(1/x) = 0$.',
+      howItConnects:
+        'Classic GATE MSQ favorite for testing whether oscillating functions have finite limits or derivatives at $x = 0$.',
+      prerequisiteTerms: ['Limit of a Function'],
     },
     {
       term: 'Floor (Greatest Integer) Function',
       symbol: '$\\lfloor x \\rfloor$',
+      category: 'Calculus',
       plainEnglish:
-        'In plain words, $\\lfloor x \\rfloor$ rounds $x$ down to the largest integer less than or equal to $x$, which creates a staircase jump at every integer.',
-      tinyExample: '$\\lfloor 2.9 \\rfloor = 2$, $\\lfloor -0.1 \\rfloor = -1$, and $\\lim_{x\\to 1^-} \\lfloor x \\rfloor = 0 \\neq 1 = \\lim_{x\\to 1^+} \\lfloor x \\rfloor$.',
+        'The **floor function** $\\lfloor x \\rfloor$ rounds $x$ **down** (toward $-\\infty$) to the largest whole number that is $\\le x$, creating a staircase that jumps upward by $1$ at every integer.',
+      whyItExists:
+        'Used constantly in discrete math, binary search midpoints, and GATE continuity/limit traps because it breaks cleanly at every single integer.',
+      howItWorks: [
+        '**Positive numbers:** Simply chop off the decimal ($\\lfloor 2.99 \\rfloor = 2$).',
+        '**Negative numbers (Careful!):** Rounding *down* toward $-\\infty$ makes negative decimals more negative ($\\lfloor -0.1 \\rfloor = -1$, NOT $0$!).',
+        '**Jump at every integer $m$:** $\\lim_{x\\to m^-} \\lfloor x \\rfloor = m - 1$, while $\\lim_{x\\to m^+} \\lfloor x \\rfloor = m$.',
+      ],
+      tinyExample:
+        'At $x = 1$: just left ($x = 0.999$) gives $\\lfloor 0.999 \\rfloor = 0$; just right ($x = 1.001$) gives $\\lfloor 1.001 \\rfloor = 1$. Since $0 \\neq 1$, $\\lim_{x\\to 1}\\lfloor x \\rfloor$ does not exist!',
+      howItConnects:
+        'Shows up in Limit/Continuity MSQ traps and in array/tree indexing formulas across DSA.',
+      prerequisiteTerms: ['Left-Hand & Right-Hand Limits (LHL & RHL)'],
     },
     {
       term: 'L’Hôpital’s Rule',
       symbol: '$\\lim \\frac{f(x)}{g(x)} = \\lim \\frac{f\'(x)}{g\'(x)}$',
+      category: 'Calculus',
       plainEnglish:
-        'When a ratio is genuinely $0/0$ or $\\infty/\\infty$, comparing how fast top and bottom change (their derivatives) gives the same limit — as long as the derivative ratio itself has a limit.',
-      tinyExample: 'For $\\lim_{x\\to 0} \\frac{e^{3x}-1}{x}$ ($0/0$), differentiating top and bottom gives $\\lim_{x\\to 0} \\frac{3e^{3x}}{1} = 3$.',
+        'When a fraction genuinely approaches $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$, comparing **how fast the top and bottom are changing** (their derivatives) gives the exact same limit — provided the new derivative ratio actually settles to a limit.',
+      whyItExists:
+        'Near a $0/0$ clash, both curves behave like tiny straight lines whose heights are proportional to their slopes ($f\'(c)$ and $g\'(c)$). Taking derivatives instantly cancels the common zero.',
+      howItWorks: [
+        '**Safety Check #1:** Confirm the fraction is genuinely $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$ BEFORE differentiating! Differentiating a non-indeterminate fraction like $\\frac{x+2}{x+1}$ at $x=0$ gives a completely wrong answer.',
+        '**Safety Check #2 (One-Way Rule):** If $\\lim \\frac{f\'(x)}{g\'(x)}$ oscillates or fails to exist, that does **NOT** mean the original limit fails to exist — try algebraic division instead!',
+        '**Differentiate top and bottom SEPARATELY** — do NOT use the quotient rule!',
+      ],
+      tinyExample:
+        'For $\\lim_{x\\to 0} \\frac{e^{3x}-1}{x}$: plugging $0$ gives $\\frac{1-1}{0} = \\frac{0}{0}$ (valid!). Differentiate top ($3e^{3x}$) and bottom ($1$): $\\lim_{x\\to 0} \\frac{3e^{3x}}{1} = 3$.',
+      howItConnects:
+        'Core tool for $0/0$ and $\\infty/\\infty$ limits, and a classic GATE MSQ trap when tested on oscillating ratios like $\\frac{x + \\cos x}{x - \\sin x}$.',
+      prerequisiteTerms: ['Indeterminate Form', 'Derivative, Gradient & Gradient Descent'],
     },
     {
       term: 'Asymptotic Growth Order',
       symbol: '$\\ln x \\ll x^p \\ll e^x \\ll n!$',
+      category: 'Calculus',
       plainEnglish:
-        'Think of this as a race to $+\\infty$: logarithms crawl, polynomials jog, exponentials sprint, and factorials fly — so any slower family divided by a faster one always shrinks to $0$.',
-      tinyExample: '$\\lim_{x\\to\\infty} \\frac{x^{50}}{e^x} = 0$ immediately because $e^x$ beats every polynomial.',
+        'Think of functions racing to $+\\infty$: logarithms crawl, powers/polynomials jog, exponentials sprint, and factorials fly — so any slower family divided by a faster family **always collapses to $0$**.',
+      whyItExists:
+        'Applying L’Hôpital 50 times to $\\lim_{x\\to\\infty} \\frac{x^{50}}{e^x}$ is insane. Knowing the growth ladder solves it in 1 second — and is the exact same ladder behind Big-O algorithm complexity!',
+      howItWorks: [
+        '**The Universal Ladder ($x, n \\to +\\infty$):** $(\\ln x)^a \\ll x^b \\ll c^x \\ll n! \\ll n^n$ (for any $a, b > 0$ and $c > 1$).',
+        '**Slower / Faster $\\to 0$**; **Faster / Slower $\\to +\\infty$**.',
+      ],
+      tinyExample:
+        '$\\lim_{x\\to\\infty} \\frac{x^{50}}{e^x} = 0$ immediately because any exponential $e^x$ eventually crushes any polynomial $x^{50}$.',
+      howItConnects:
+        'Saves huge time on $\\infty/\\infty$ limits in Calculus and directly mirrors Big-O runtime hierarchy in Python & DSA.',
+      prerequisiteTerms: ['Asymptotic Complexity (Big-O, Ω, Θ)', 'Euler’s Number & Exponential Function'],
     },
     {
-      term: 'Euler’s Constant',
+      term: 'Euler’s Constant & 1^∞ Exponential Limit',
       symbol: '$e = \\lim_{n\\to\\infty}\\left(1 + \\frac{1}{n}\\right)^n$',
+      category: 'Calculus',
       plainEnglish:
-        'This famous constant ($e \\approx 2.71828$) is what you get from $100\\%$ continuous compounding and anchors every $1^{\\infty}$ exponential limit in Calculus and Probability.',
-      tinyExample: '$\\lim_{n\\to\\infty}\\left(1 - \\frac{\\lambda}{n}\\right)^n = e^{-\\lambda}$.',
+        '$e \\approx 2.71828$ is the exact limit of $(1 + 1/n)^n$ as $n \\to \\infty$. More generally, whenever a base $u$ approaches $1$ while an exponent $v$ shoots to $\\infty$, the tug-of-war collapses to $e^{\\lim v(u-1)}$.',
+      whyItExists:
+        'Handles every $1^\\infty$ limit in one line — and explains why Binomial probabilities with huge $n$ and tiny $p = \\lambda/n$ turn into $e^{-\\lambda}$ in the Poisson distribution!',
+      howItWorks: [
+        '**Core Formula:** If $u(x) \\to 1$ and $v(x) \\to \\pm\\infty$, then $\\lim u(x)^{v(x)} = e^{\\lim v(x)(u(x) - 1)}$.',
+        '**Why It Works:** Taking $\\ln$ gives $v \\ln(u)$; since $u$ is very close to $1$, $\\ln(u) \\approx u - 1$, so the log approaches $\\lim v(u - 1)$, and undoing $\\ln$ puts it on top of $e$!',
+      ],
+      tinyExample:
+        '$\\lim_{n\\to\\infty}\\left(1 - \\frac{\\lambda}{n}\\right)^n$: base $u = 1 - \\lambda/n \\to 1$, exponent $v = n \\to \\infty$. Compute $v(u - 1) = n(-\\lambda/n) = -\\lambda$, so the limit is $e^{-\\lambda}$!',
+      howItConnects:
+        'Links $1^\\infty$ Calculus limits directly to the derivation of the Poisson distribution in Probability.',
+      prerequisiteTerms: ['Euler’s Number & Exponential Function', 'Indeterminate Form'],
     },
     {
-      term: 'Poisson PMF',
+      term: 'Poisson PMF (Inside Calculus Limits)',
       symbol: '$P(X=k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'The Poisson probability mass function gives the exact chance of seeing $k$ random arrivals when the average arrival count is $\\lambda$; it shows up disguised inside factorial limits.',
-      tinyExample: 'For $\\lambda = n$, $\\sum_{k=0}^{n} \\frac{e^{-n}n^k}{k!}$ is literally $P(\\text{Poisson}(n) \\le n)$.',
+        'The **Poisson PMF** is a discrete probability formula that gives the exact chance of seeing **$k$ random, independent arrivals** (like café customers in an hour) when the average arrival count is **$\\lambda$**. When $\\lambda = n$, it looks like $\\frac{e^{-n}n^k}{k!}$ — which is why it hides inside Calculus factorial limits!',
+      whyItExists:
+        'Pure Calculus cannot easily evaluate $\\lim_{n\\to\\infty} \\sum_{k=0}^{n} \\frac{e^{-n}n^k}{k!}$ because $n$ appears both inside the formula and as the upper stopping bound. Recognizing this exact expression as a Poisson probability turns an impossible limit into a 10-second symmetry argument.',
+      howItWorks: [
+        '**Why All Terms Sum to 1:** From the Taylor series $e^n = \\sum_{k=0}^\\infty \\frac{n^k}{k!}$, multiplying by $e^{-n}$ gives $\\sum_{k=0}^\\infty \\frac{e^{-n}n^k}{k!} = 1$ — so these terms form a 100% valid probability bar chart (PMF)!',
+        '**Where the Peak Sits:** Comparing term $k$ to term $k-1$ gives ratio $\\frac{n}{k}$, which is $> 1$ for $k < n$ (climbing up) and $< 1$ for $k > n$ (going down). So the hill peaks right at $k = n$!',
+        '**Why Stopping at $k = n$ Gives $P(X \\le n)$:** Adding the PMF bars from $k = 0$ up to $k = n$ literally computes the cumulative probability (CDF) that a $\\text{Poisson}(n)$ count lands at or below its own mean $n$.',
+      ],
+      tinyExample:
+        'Check $n = 2$: the sum $\\sum_{k=0}^2 \\frac{e^{-2}2^k}{k!} = e^{-2}(1 + 2 + 2) = 5e^{-2} \\approx 0.677$ (not $1$!). As $n$ grows ($n = 10 \\to 0.583$, $n = 1000 \\to 0.504$), it settles onto exact **$0.5$**.',
+      howItConnects:
+        'This is the exact disguise used in **GATE DA 2026 · Q.45** ($\\lim_{n\\to\\infty}\\sum_{k=0}^n \\frac{e^{-n}n^k}{k!} = 0.5$). Click the prerequisite chips below if "Random Variable", "Distribution", or "PMF" are new to you!',
+      prerequisiteTerms: [
+        'Random Variable',
+        'Probability Distribution',
+        'PMF (Probability Mass Function)',
+        'CDF (Cumulative Distribution Function)',
+        'Poisson Distribution',
+        'Summation Notation (Sigma)',
+        'Euler’s Number & Exponential Function',
+      ],
     },
     {
       term: 'Central Limit Theorem (CLT)',
       symbol: '$\\frac{S_n - n\\mu}{\\sigma\\sqrt{n}} \\to \\mathcal{N}(0, 1)$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'In plain words, adding many independent random pieces together always smooths out into a symmetric Normal bell curve centered at the total mean $n\\mu$.',
-      tinyExample: 'Since $\\text{Poisson}(n)$ is the sum of $n$ iid $\\text{Poisson}(1)$ variables, it looks bell-shaped around $n$ for large $n$.',
+        'Add together **$n$ independent copies** of *any* random process ($S_n = Y_1 + \\dots + Y_n$). Even if one single copy is lopsided, as $n \\to \\infty$ the total $S_n$ **magically smooths into a perfectly mirror-symmetric bell curve** centered at its total mean $n\\mu$.',
+      whyItExists:
+        'Explains why the truncated Poisson sum $\\sum_{k=0}^n \\frac{e^{-n}n^k}{k!}$ converges to **exact $0.5$** instead of some messy irrational number — because a symmetric bell curve has exact $50\\%$ of its area on each side of its center!',
+      howItWorks: [
+        '**Split $\\text{Poisson}(n)$ into $n$ Pieces:** Watching an $n$-hour window at rate $1$/hour is identical to adding $n$ separate, independent 1-hour $\\text{Poisson}(1)$ counts: $S_n = Y_1 + Y_2 + \\dots + Y_n$ (each has mean $\\mu = 1$ and variance $\\sigma^2 = 1$).',
+        '**Total Center & Spread:** $S_n$ has total mean $n\\mu = n$ and total standard deviation $\\sigma\\sqrt{n} = \\sqrt{n}$.',
+        '**Standardize & Take $n \\to \\infty$:** Subtract the mean $n$ and divide by $\\sqrt{n}$: $P(S_n \\le n) = P\\!\\left(\\frac{S_n - n}{\\sqrt{n}} \\le 0\\right) \\to P(Z \\le 0) = \\Phi(0) = 0.5$!',
+      ],
+      tinyExample:
+        '1 single $\\text{Poisson}(1)$ hour is skewed (peaks at $0,1$ with a long right tail). Add $n = 1000$ independent $\\text{Poisson}(1)$ hours and the histogram around $1000$ becomes an almost perfect mirror-symmetric bell curve — so $P(S_{1000} \\le 1000) \\approx 0.504 \\to 0.5$!',
+      howItConnects:
+        'Completes the proof of **GATE DA 2026 · Q.45** in Calculus Ch.2 and returns as a core pillar of Sampling & Inference in Track 2.',
+      prerequisiteTerms: [
+        'Independent & Identically Distributed (i.i.d.)',
+        'Mean (Expected Value), Variance & Standard Deviation',
+        'Poisson Distribution',
+        'Normal (Gaussian) Bell Curve & Standard Normal Φ(z)',
+      ],
     },
     {
-      term: 'Standard Normal CDF',
+      term: 'Standard Normal CDF Φ(z)',
       symbol: '$\\Phi(z) = P(Z \\le z)$',
+      category: 'Probability & Stats',
       plainEnglish:
-        'Think of $\\Phi(z)$ as the total area under the standard bell curve to the left of $z$; because the bell curve is symmetric around $0$, exactly half the area sits left of $0$.',
-      tinyExample: '$\\Phi(0) = 0.5$ and $\\Phi(1) \\approx 0.8413$.',
+        '$\\Phi(z)$ ("Phi of $z$") is simply the **total area under the Standard Normal bell curve $\\mathcal{N}(0, 1)$ to the left of $z$**. Because the bell curve has total area $1$ and is perfectly mirror-symmetric around $0$, $\\Phi(0)$ is always exact **$0.5$**.',
+      whyItExists:
+        'After the Central Limit Theorem converts a scary sum into a Standard Normal $Z$, $\\Phi(z)$ is the final one-line lookup that hands you the numeric probability.',
+      howItWorks: [
+        '**Mirror Symmetry at $0$:** Total area $= 1$, left half $=$ right half $\\implies \\Phi(0) = 0.5$.',
+        '**Flip Rule:** $\\Phi(-z) = 1 - \\Phi(z)$.',
+        '**One Standard Deviation Above Mean:** $\\Phi(1) \\approx 0.8413$.',
+      ],
+      tinyExample:
+        'When we standardize $S_n \\le n$ to $\\frac{S_n - n}{\\sqrt{n}} \\le 0$, the cutoff is $z = 0$, so the probability converges directly to $\\Phi(0) = 0.5$!',
+      howItConnects:
+        'Final step of GATE DA 2026 Q.45 and every Normal/CLT/z-test calculation in GATE DA.',
+      prerequisiteTerms: [
+        'CDF (Cumulative Distribution Function)',
+        'Normal (Gaussian) Bell Curve & Standard Normal Φ(z)',
+      ],
     },
   ],
   generatorId: 'rationalize-limit-gen',
@@ -556,9 +711,10 @@ export const chapter2: ChapterData = {
       correctOptions: ['B'],
       triggerHint: 'Look closely at each term $\\frac{e^{-n}n^k}{k!}$ — you are looking at the Poisson($n$) PMF summed from $0$ right up to its own mean $\\mu = n$! What does the Central Limit Theorem say about half of a bell curve?',
       intuitiveSolution: [
-        '1. Let $X_n \\sim \\text{Poisson}(n)$, which is the sum of $n$ iid $\\text{Poisson}(1)$ random variables (mean $1$, variance $1$).',
-        '2. The sum equals $P(X_n \\le n) = P\\!\\left(\\frac{X_n - n}{\\sqrt{n}} \\le 0\\right)$.',
-        '3. By the Central Limit Theorem, $\\frac{X_n - n}{\\sqrt{n}} \\stackrel{d}{\\to} \\mathcal{N}(0,1)$, so $L = \\Phi(0) = 0.5$.',
+        '1. **See the hidden hill (no probability needed yet):** Since $e^n = \\sum_{k=0}^\\infty \\frac{n^k}{k!}$, multiplying by $e^{-n}$ shows all terms $\\frac{e^{-n}n^k}{k!}$ from $k=0$ to $\\infty$ are positive and add up to **$1$**. Comparing term $k$ to term $k-1$ gives ratio $\\frac{n}{k}$ ($> 1$ before $n$, $< 1$ after $n$), so the hill peaks right at **$k = n$** — stopping at $k = n$ slices the hill right through its peak (throwing away the entire downhill right half!).',
+        '2. **Spot the Poisson disguise:** In Probability, a **Poisson($\\lambda$)** distribution counts random arrivals averaging $\\lambda$, and its formula for seeing exactly $k$ arrivals (its PMF) is $P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$. With $\\lambda = n$, our sum $\\sum_{k=0}^n \\frac{e^{-n}n^k}{k!}$ is literally $P(S_n \\le n)$ — the probability that a $\\text{Poisson}(n)$ random count lands at or below its own average $n$.',
+        '3. **Break $n$ into $n$ independent pieces:** A $\\text{Poisson}(n)$ count (e.g., customers over $n$ hours averaging $1$/hour) equals the sum of $n$ independent $\\text{Poisson}(1)$ counts: $S_n = Y_1 + Y_2 + \\dots + Y_n$ (each having mean $\\mu = 1$ and variance $\\sigma^2 = 1$). So $S_n$ has total mean $n$ and standard deviation $\\sqrt{n}$.',
+        '4. **Apply the Central Limit Theorem (CLT):** Adding $n$ independent random pieces smooths out any lopsidedness into a **perfectly mirror-symmetric Normal bell curve** centered at its mean $n$ as $n \\to \\infty$. Standardizing gives $P(S_n \\le n) = P\\!\\left(\\frac{S_n - n}{\\sqrt{n}} \\le 0\\right) \\to \\Phi(0) = \\mathbf{0.5}$ (exact half the total area of $1$!). *(Open the **Deep-Dive Glossary & Prerequisites** panel right below to unpack Random Variable, Distribution, PMF, Poisson, or CLT from scratch!)*',
       ],
       directShortcutUsed: 'Poisson($n$) CDF at its mean $\\to \\Phi(0) = 0.5$ via CLT.',
     },

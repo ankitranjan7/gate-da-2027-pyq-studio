@@ -35,72 +35,168 @@ export const MODULE_16_CHAPTERS: ChapterData[] = [
       {
         term: 'Percentage Change & Successive Multipliers',
         symbol: '$\\text{Net } \\%\\Delta = a + b + \\frac{ab}{100}$',
+        category: 'General Aptitude',
         plainEnglish:
           'Every percentage change acts as a multiplier $(1 + a/100)$ rather than a plain addition. That is why going up $20\\%$ and then down $20\\%$ does NOT bring you back to where you started — the second cut hits the bigger base!',
+        whyItExists:
+          'Treating consecutive percentage changes as ordinary addition (“$+20\\% - 20\\% = 0\\%$”) is the #1 quantitative trap in aptitude exams; thinking in multipliers guarantees exact answers for any chain of changes.',
+        howItWorks: [
+          '**Multiplier Product Rule:** Applying $+a\\%$ then $+b\\%$ multiplies the starting quantity by $\\left(1 + \\frac{a}{100}\\right)\\left(1 + \\frac{b}{100}\\right) = 1 + \\frac{a + b + ab/100}{100}$.',
+          '**Equal Up/Down Shortcut:** Going $+x\\%$ and then $-x\\%$ ALWAYS causes a net loss of $\\frac{x^2}{100}\\%$ (never $0\\%$!).',
+        ],
         tinyExample: 'Price $100 \\xrightarrow{+20\\%} 120 \\xrightarrow{-20\\%} 96$ (net $-4\\%$, matching $20 - 20 - 400/100 = -4\\%$).',
+        howItConnects:
+          'Powers percentage scaling and area/volume proportionality problems across **GATE DA 2024–2026** General Aptitude.',
       },
       {
         term: 'Effective Base (Denominator Discipline)',
         symbol: '$\\text{Base}_{\\text{eff}} = \\text{Total} - \\text{Invalid}$',
+        category: 'General Aptitude',
         plainEnglish:
           'Whenever you read a percentage in a word problem, pause and ask: "$x\\%$ of WHAT?" In elections or surveys, percentages of *valid* votes must only multiply the valid pool, never the raw total.',
+        whyItExists:
+          'Word problems intentionally introduce two competing totals (registered vs. polled vs. valid votes, marked price vs. cost price); locking onto the exact denominator prevents instant $10\\%$–$20\\%$ off-base answers.',
+        howItWorks: [
+          '**Base Lock Check:** Underline the exact noun right after the word “of” (e.g., “$45\\%$ of **valid** votes”) before multiplying.',
+          '**Sequential Filtering:** Subtract invalid, absent, or discarded items FIRST to build $\\text{Base}_{\\text{eff}}$, then compute winner/loser shares on that cleaned pool.',
+        ],
         tinyExample: 'With $1{,}15{,}000$ polled votes and $5{,}000$ invalid, $45\\%$ of valid votes is $0.45 \\times 1{,}10{,}000 = 49{,}500$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2024 Q.5** (election vote counting with invalid votes) and Data Interpretation tables in Ch.2.',
+        prerequisiteTerms: ['Percentage Change & Successive Multipliers'],
       },
       {
         term: 'Work–Rate Law & LCM Unit Method',
         symbol: '$W = \\text{LCM}(t_1, t_2, \\dots)$',
+        category: 'General Aptitude',
         plainEnglish:
           'Instead of wrestling with fractions like $\\frac{1}{12} + \\frac{1}{15} - \\frac{1}{20}$, pretend the whole job equals $\\text{LCM}(t_1, t_2, \\dots)$ bricks or liters. Every worker’s rate instantly becomes a neat whole number you can add or subtract!',
+        whyItExists:
+          'Workers’ *rates* (not completion times) add linearly when working together; setting total work to the LCM eliminates every messy common-denominator slip under exam pressure.',
+        howItWorks: [
+          '**3-Step LCM Recipe:** (1) Set $W = \\text{LCM}(t_1, t_2, \\dots)$; (2) Compute integer rates $r_i = W / t_i$ (positive for filling/building, negative for draining/leaks); (3) Total time $= W / \\sum r_i$.',
+          '**Staggered Start/Stop:** If worker A works alone for $h$ hours first, simply subtract $h \\cdot r_A$ from $W$ and divide the remaining units by the active team’s combined rate.',
+        ],
         tinyExample: 'For pipes taking $12, 15, 20$ hrs, set tank $= 60\\text{ L}$: rates are $+5, +4, -3\\text{ L/hr} \\implies$ net $+6\\text{ L/hr} \\implies 10\\text{ hrs}$.',
+        howItConnects:
+          'Standard 30-second banking method for GATE GA pipe, cistern, and multi-worker scheduling questions.',
       },
       {
         term: 'Relative Speed & Harmonic Average Speed',
         symbol: '$v_{\\text{avg}} = \\frac{2v_1 v_2}{v_1 + v_2}$',
+        category: 'General Aptitude',
         plainEnglish:
           'When two objects move toward each other their relative speed adds ($v_1 + v_2$); in the same direction it subtracts ($|v_1 - v_2|$). And when one traveler covers two EQUAL distances at speeds $v_1$ and $v_2$, average speed is always the harmonic mean, never $\\frac{v_1 + v_2}{2}$.',
+        whyItExists:
+          'You always spend *more time* traveling at the slower speed over equal distances, which pulls the true average speed below the arithmetic midpoint.',
+        howItWorks: [
+          '**Always Use Total Distance / Total Time:** $v_{\\text{avg}} = \\frac{D_{\\text{total}}}{T_{\\text{total}}}$; for two equal legs of length $d$, $\\frac{2d}{d/v_1 + d/v_2} = \\frac{2v_1 v_2}{v_1 + v_2}$.',
+          '**Relative Speed Sign:** Opposite directions (approaching/separating) $\\implies v_1 + v_2$; same direction (chasing/overtaking) $\\implies |v_1 - v_2|$.',
+        ],
         tinyExample: 'Driving $60\\text{ km/h}$ out and $40\\text{ km/h}$ back over the same road averages $\\frac{2(60)(40)}{100} = 48\\text{ km/h}$, not $50$.',
+        howItConnects:
+          'Appears in GATE GA travel/meeting problems and shares the exact harmonic-mean algebra of the ML $F_1$-score ($\\frac{2PR}{P+R}$)!',
       },
       {
         term: 'Divisibility & Modular Arithmetic (Mod 3 / Mod 9)',
         symbol: '$N \\equiv \\text{digit sum}(N) \\pmod 3$',
+        category: 'General Aptitude',
         plainEnglish:
           'An integer leaves the exact same remainder modulo $3$ (or $9$) as the sum of its decimal digits. In counting puzzles, checking which single omitted digit preserves divisibility by $3$ beats listing permutations every time.',
+        whyItExists:
+          'Because $10 \\equiv 1 \\pmod 3$ and $10 \\equiv 1 \\pmod 9$, every power $10^k$ collapses to $1$, letting you test divisibility of huge multi-digit permutations purely from their digit sum.',
+        howItWorks: [
+          '**Omission Trick:** If $k$ available digits sum to $S$, choosing $(k - 1)$ digits whose sum is divisible by $3$ is identical to discarding a digit $d \\equiv S \\pmod 3$.',
+          '**Permute Survivors:** Once you find $m$ valid digit subsets of size $r$ (all distinct, no leading $0$), multiply by $r!$ to count all valid numbers instantly.',
+        ],
         tinyExample: 'Digits $\\{1,3,4,6,7\\}$ sum to $21 \\equiv 0 \\pmod 3$, so keeping $4$ digits divisible by $3$ means omitting $3$ or $6$ ($2 \\times 4! = 48$).',
+        howItConnects:
+          'Directly solves **GATE DA 2024 Q.3** (counting 4-digit multiples of $3$ from a 5-digit set) in 20 seconds.',
+        prerequisiteTerms: ['Factorial'],
       },
       {
         term: 'Prime Factorization Sieve',
         symbol: '$N = p_1^{a_1} p_2^{a_2} \\cdots p_k^{a_k}$',
+        category: 'General Aptitude',
         plainEnglish:
           'Breaking a target product into prime building blocks instantly narrows down which single digits ($1..9$) can multiply together to make it, without brute-forcing combinations.',
+        whyItExists:
+          'The Fundamental Theorem of Arithmetic guarantees every positive integer has ONE unique prime factorization, turning open-ended digit-product riddles into tiny exact factor sets.',
+        howItWorks: [
+          '**Single-Digit Ceiling ($\\le 9$):** After factoring $N$ into primes, any prime factor $\\ge 11$ makes a digit-product solution impossible, and primes $5$ and $7$ can NEVER combine with any factor $\\ge 2$ (since $5\\times 2 = 10 > 9$ and $7\\times 2 = 14 > 9$)!',
+          '**Factor Counting Bonus:** Total positive divisors of $p_1^{a_1} \\cdots p_k^{a_k}$ equals $(a_1 + 1)(a_2 + 1) \\cdots (a_k + 1)$.',
+        ],
         tinyExample: 'Since $70 = 2 \\times 5 \\times 7$ and $2 \\times 5 = 10$ cannot be a single digit, any 3-digit number with digit product $70$ MUST use $\\{2, 5, 7\\}$.',
+        howItConnects:
+          'Directly solves **GATE DA 2026 Q.2** (3-digit numbers with digit product $70$) with zero trial and error.',
       },
       {
         term: 'Exponent–Logarithm Swap Identity',
         symbol: '$n^{\\log_b m} = m^{\\log_b n}$',
+        category: 'General Aptitude',
         plainEnglish:
           'Taking $\\log_b$ of both sides turns a scary nested power into the symmetric product $(\\log_b m)(\\log_b n)$. Because multiplication is commutative, swapping the outer base $n$ and the inner argument $m$ never changes the value!',
+        whyItExists:
+          'GATE GA loves intimidating nested exponential/logarithm expressions designed to look unsolvable unless you spot the underlying log-symmetry or common-base rewrite.',
+        howItWorks: [
+          '**One-Line Proof:** For $m, n > 0$ and $b > 0, b \\neq 1$, $\\log_b(n^{\\log_b m}) = (\\log_b m)(\\log_b n) = (\\log_b n)(\\log_b m) = \\log_b(m^{\\log_b n})$.',
+          '**Common-Base Companion:** Whenever bases are powers of one prime (like $3, 9, 27$), rewrite everything in base $3$ ($3^{x^2} = 3^3 \\cdot 3^{2x} = 3^{2x+3}$) and equate exponents directly!',
+        ],
         tinyExample: 'For any $m, n > 0$, $10^{\\log_{10} 100} = 10^2 = 100$ equals $100^{\\log_{10} 10} = 100^1 = 100$.',
+        howItConnects:
+          'Directly solves **GATE DA 2026 Q.4** ($n^{\\log_{10} m}$ identity) and pairs with **2025 Q.9** (common-base exponent matching).',
+        prerequisiteTerms: ['Euler’s Number & Exponential Function'],
       },
       {
         term: 'Interleaved Infinite Geometric Series',
         symbol: '$\\sum_{k=0}^{\\infty} a r^k = \\frac{a}{1 - r} \\; (|r| < 1)$',
+        category: 'General Aptitude',
         plainEnglish:
           'When an infinite sum alternates between two different denominators (like powers of $1/2$ and powers of $1/3$), split it into two separate geometric series and apply $\\frac{\\text{first term}}{1 - r}$ to each — splitting any leading integer like $2 = 1 + 1$ so both series start cleanly.',
+        whyItExists:
+          'Mixed alternating series look non-geometric at first glance until you group like denominators together; separating them turns an infinite puzzle into two 5-second fractions.',
+        howItWorks: [
+          '**Convergence Condition:** $\\sum_{k=0}^{\\infty} a r^k = \\frac{a}{1 - r}$ holds strictly when $|r| < 1$ (where $a$ = first term, $r$ = constant ratio between consecutive terms).',
+          '**Leading Constant Split:** Check whether a leading constant (like $2 = 1 + 1$) supplies the $k = 0$ starting term for both interleaved series!',
+        ],
         tinyExample: '$2 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4} + \\frac{1}{8} + \\frac{1}{9} + \\dots = \\frac{1}{1-1/2} + \\frac{1}{1-1/3} = 2 + 1.5 = 3.5$.',
+        howItConnects:
+          'Directly solves **GATE DA 2024 Q.4** and reinforces Calculus Ch.1 infinite geometric series.',
+        prerequisiteTerms: ['Summation Notation (Sigma)'],
       },
       {
         term: 'Telescoping Series',
         symbol: '$\\frac{1}{k(k+d)} = \\frac{1}{d}\\left(\\frac{1}{k} - \\frac{1}{k+d}\\right)$',
+        category: 'General Aptitude',
         plainEnglish:
           'A telescoping sum collapses like a folding spyglass when partial fractions make consecutive terms cancel pairwise, leaving only the very first and very last pieces.',
+        whyItExists:
+          'Adding $100$ or $\\infty$ rational fractions directly is impossible by hand, whereas rewriting each term as a difference cancels almost every intermediate term automatically.',
+        howItWorks: [
+          '**Partial Fraction Split:** Factor denominator $k(k+d)$ and remember the outer scale factor $\\frac{1}{d}$ (if $d = 2$, divide by $2$!).',
+          '**Surviving Ends:** Write out the first $2$–$3$ terms and the last $2$ terms explicitly so you see the exact surviving head and tail without guessing.',
+        ],
         tinyExample: '$\\sum_{k=1}^{9} \\left(\\frac{1}{k} - \\frac{1}{k+1}\\right) = 1 - \\frac{1}{10} = 0.9$.',
+        howItConnects:
+          'Classic GATE GA finite/infinite sum shortcut and links directly to Calculus Ch.1 series convergence.',
+        prerequisiteTerms: ['Summation Notation (Sigma)'],
       },
       {
         term: 'Binomial Probability & Unique-Mode Squeezing',
         symbol: '$P(X=k) = \\binom{n}{k} p^k (1-p)^{n-k}$',
+        category: 'General Aptitude',
         plainEnglish:
           'For $n$ independent yes/no trials, count ALL valid orderings with $\\binom{n}{k}$ (don’t treat outcome counts as equally likely!). And for constrained mean/median/mode puzzles, lock the strictest ceiling (median and unique mode) from the top down before filling remaining slots.',
+        whyItExists:
+          'In quick aptitude probability and statistics riddles, forgetting ordering counts ($\\binom{n}{k}$) or missing a unique-mode tie constraint creates classic plausible-looking wrong options.',
+        howItWorks: [
+          '**Binomial Counting:** $\\binom{n}{k} = \\frac{n!}{k!(n-k)!}$ counts all ways to place $k$ successes among $n$ ordered trials.',
+          '**Mean–Median–Mode Squeezing:** Sort the $n$ values $x_1 \\le \\dots \\le x_n$, fix the total sum $= n \\cdot \\text{mean}$, pin the middle slot(s) to the median, and ensure the unique mode appears strictly more often than every other distinct value.',
+        ],
         tinyExample: 'In a $3$-child family, $2$ girls and $1$ boy occurs in $\\binom{3}{2} = 3$ orderings out of $2^3 = 8$, giving probability $3/8$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2026 Q.7** (constrained mean/median/mode puzzle) and reinforces Module 2–3 Binomial probability.',
+        prerequisiteTerms: ['Binomial Distribution', 'Factorial', 'Mean (Expected Value), Variance & Standard Deviation'],
       },
     ],
     generatorId: 'ga-quant-series-gen',
@@ -564,72 +660,166 @@ export const MODULE_16_CHAPTERS: ChapterData[] = [
       {
         term: 'Working-Origin (Shifted) Histogram Mean',
         symbol: '$\\bar{X} = x_0 + \\frac{1}{N}\\sum_i f_i(x_i - x_0)$',
+        category: 'General Aptitude',
         plainEnglish:
           'Instead of multiplying big bin values by large counts, pick a central bin $x_0$ as your zero point, sum the tiny positive and negative deviations $f_i(x_i - x_0)$, divide by $N$, and add back to $x_0$.',
+        whyItExists:
+          'Computing weighted histogram averages raw by hand invites arithmetic mistakes on 4-digit products; shifting the origin makes deviations tiny ($-2, -1, 0, +1, +2$) so sums cancel mentally in seconds.',
+        howItWorks: [
+          '**Symbol Decoding:** $x_0$ = chosen central reference bin, $f_i$ = bar height (count) of bin $x_i$, $N = \\sum_i f_i$ = total count across all bars.',
+          '**Linear Payoff Bonus:** If earnings follow $E = c(X - k)$, compute $\\bar{X}$ once and plug straight into $\\bar{E} = c(\\bar{X} - k)$ by linearity of expectation!',
+        ],
         tinyExample: 'Around $x_0 = 6$ with $100$ shifts and net deviation $+30$, $\\bar{X} = 6 + 30/100 = 6.3$ in seconds.',
+        howItConnects:
+          'Directly speeds up **GATE DA 2025 Q.10** (Dr. Gita shift-earnings bar histogram) with zero messy multiplication.',
+        prerequisiteTerms: ['Summation Notation (Sigma)', 'Mean (Expected Value), Variance & Standard Deviation'],
       },
       {
         term: 'Column-Cancellation Difference Trick',
         symbol: '$\\Delta A \\cdot r_A = \\Delta \\text{Return}$',
+        category: 'General Aptitude',
         plainEnglish:
           'When two rows in a Data Interpretation table share identical amounts in all columns except one, simply subtract the two rows! Every shared unknown vanishes immediately, isolating the one column you care about.',
+        whyItExists:
+          'Setting up and solving a full $3 \\times 3$ linear system on a multi-column investment or pricing table wastes 4 minutes when two rows already differ in just one entry.',
+        howItWorks: [
+          '**Scan Before Writing Equations:** Compare rows pairwise to spot matching (or simple-multiple) columns first.',
+          '**Row Subtraction:** Subtracting Row 1 from Row 2 leaves $\\Delta(\\text{Column }A) \\cdot r_A = \\Delta(\\text{Total})$, giving $r_A$ in one division.',
+        ],
         tinyExample: 'If Investor Y holds the exact same Funds B and C as X, plus $\\text{Rs. } 10{,}000$ extra in Fund A earning $\\text{Rs. } 500$ more, $r_A = 500/10{,}000 = 5\\%$.',
+        howItConnects:
+          'Directly solves **GATE DA 2024 Q.8** (multi-fund investment return table) in 15 seconds.',
       },
       {
         term: 'Complement Threshold Counting',
         symbol: '$\\#(U \\le t) = N_{\\text{total}} - \\#(U > t)$',
+        category: 'General Aptitude',
         plainEnglish:
           'When counting cells in a grid or matrix that satisfy a threshold (like $U \\le 4$), count whichever side is rarer and subtract from $N_{\\text{total}}$ — always double-checking whether the boundary is inclusive ($\\le$) or strict ($<$).',
+        whyItExists:
+          'Tallying $20$ qualifying cells inside a $5 \\times 5$ table is far more error-prone than spotting the $5$ cells that fail and subtracting from $25$.',
+        howItWorks: [
+          '**Pick the Smaller Tail:** Count whichever condition has fewer matching entries, then subtract from $N_{\\text{total}}$ (rows $\\times$ cols).',
+          '**Boundary Literalism:** Circle whether the prompt says “at most $t$” ($\\le t$) vs. “strictly less than $t$” ($< t$) before scanning!',
+        ],
         tinyExample: 'In a $4 \\times 4$ matrix ($16$ cells) where $5$ pixels have $U > 4$, exactly $16 - 5 = 11$ pixels satisfy $U \\le 4$.',
+        howItConnects:
+          'Prevents off-by-one miscounts on GATE DA grid/matrix DI questions and confusion-table totals.',
       },
       {
         term: 'Venn Inclusion–Exclusion Principle',
         symbol: '$|A \\cup B \\cup C| = \\sum |A| - \\sum |A \\cap B| + |A \\cap B \\cap C|$',
+        category: 'General Aptitude',
         plainEnglish:
           'When counting people in overlapping circles, adding the individual circles double-counts the pairwise overlaps, so we subtract them — and because that removes the triple center one too many times, we add $|A \\cap B \\cap C|$ back in.',
+        whyItExists:
+          'Survey and cohort problems always contain overlapping memberships; Inclusion–Exclusion guarantees exact union and intersection counts without double-counting.',
+        howItWorks: [
+          '**2-Set Form:** $|A \\cup B| = |A| + |B| - |A \\cap B|$ (and $\\text{Neither} = N_{\\text{total}} - |A \\cup B|$).',
+          '**3-Set Alternating Signs:** Add single sets ($+$), subtract all $3$ pairwise intersections ($-$), add back the triple intersection ($+$).',
+        ],
         tinyExample: 'If $60$ like Python, $50$ like SQL, and $85$ like at least one, then $60 + 50 - 85 = 25$ like both.',
+        howItConnects:
+          'Standard tool for GA survey puzzles and probability union formulas ($P(A \\cup B)$) in Modules 2–3.',
       },
       {
         term: 'Additive Overlap Region Diagram',
         symbol: '$\\text{Region}(R \\cap T \\cap E) = R + T + E$',
+        category: 'General Aptitude',
         plainEnglish:
           'Some visual puzzles assign a secret number to each shape and show the *sum* of all shapes covering a point (different from Venn set counts!). Peel these puzzles from the outermost single-shape region inward.',
+        whyItExists:
+          'Confusing an additive-value overlap diagram with a Venn cardinality diagram leads to subtracting where you should peel off shape constants—recognizing the puzzle type immediately unlocks every shape’s value.',
+        howItWorks: [
+          '**Outside-In Peeling:** Read any pure single-shape region first to lock its constant (e.g., Rectangle $R = 6$), subtract it from adjacent $2$-shape overlaps to unlock the next shape, and sum all shapes covering the center.',
+          '**Verification Check:** Check every remaining labeled region against your unlocked shape values—zero contradictions confirms 100% accuracy.',
+        ],
         tinyExample: 'If $R$-only $= 6$ and $(R \\cap T)\\setminus E = 11$, then $T = 11 - 6 = 5$ immediately.',
+        howItConnects:
+          'Directly solves **GATE DA 2025 Q.4** (overlapping geometric shape sum puzzle) in under 30 seconds.',
+        prerequisiteTerms: ['Venn Inclusion–Exclusion Principle'],
       },
       {
         term: 'Unimodal Straddle Property',
         symbol: '$x_1 < x_2,\\; f(x_1) = f(x_2) \\implies x_1 < x^* < x_2$',
+        category: 'General Aptitude',
         plainEnglish:
           'If a curve strictly climbs up to a single peak $x^*$ and strictly falls afterward, two different inputs can NEVER hit the same height on the same side of the peak — one must sit left of $x^*$ and one must sit right (without assuming symmetry!).',
+        whyItExists:
+          'Graph-reading questions often withhold the exact formula of a curve and ask what inequality *must* hold for two equal-height points; monotonicity on each side of the peak locks in $x_1 < x^* < x_2$ immediately.',
+        howItWorks: [
+          '**Why Same Side Is Impossible:** Strictly increasing on $(-\\infty, x^*]$ means $x_1 < x_2 \\le x^* \\implies f(x_1) < f(x_2)$ (cannot be equal!); same contradiction on $[x^*, \\infty)$.',
+          '**Don’t Assume Symmetry:** $x_1 < x^* < x_2$ is guaranteed, whereas $\\frac{x_1 + x_2}{2} = x^*$ is **NOT** guaranteed unless the curve is explicitly symmetric!',
+        ],
         tinyExample: 'If weight rises strictly until age $50$ and falls strictly after, equal weights at ages $a_1 < a_2$ force $a_1 < 50 < a_2$.',
+        howItConnects:
+          'Directly solves **GATE DA 2025 Q.7** (unimodal age-weight curve deduction) while dodging the symmetry distractor.',
       },
       {
         term: 'Cryptarithmetic Parity & Bound Sieve',
         symbol: '$n^2 + (n+1)^2 \\equiv 1 \\pmod 2$',
+        category: 'General Aptitude',
         plainEnglish:
           'Instead of testing dozens of letter-to-digit assignments by trial and error, stack three fast filters first: digit-length bounds, even/odd parity on the units digit, and distinct-letter carry rules.',
+        whyItExists:
+          'Brute-forcing letter-to-digit puzzles eats 8 minutes on exam day; combining magnitude bounds with mod-2 parity eliminates 95% of candidates in 15 seconds.',
+        howItWorks: [
+          '**Filter 1 (Magnitude Bound):** Bound the left-hand side by the right-hand side’s digit count (e.g., a 3-digit sum is $< 1000$).',
+          '**Filter 2 (Parity & Units Digit):** Consecutive integers have opposite parity, so $n^2 + (n+1)^2$ is ALWAYS odd—locking the units digit immediately!',
+          '**Filter 3 (Distinct Letters & Leading Non-Zero):** Different letters represent distinct digits ($0..9$), and leading letters of multi-digit numbers cannot be $0$.',
+        ],
         tinyExample: 'In $(PQ)^2 + (RS)^2 = XYP$ with consecutive $PQ, RS$, $2(PQ)^2 < 1000$ gives $PQ \\le 22$, odd parity forces $P = 1$, and $R \\neq 1$ forces $19, 20$.',
+        howItConnects:
+          'Directly solves **GATE DA 2026 Q.9** ($(PQ)^2 + (RS)^2 = XYP$ cryptarithmetic puzzle).',
       },
       {
         term: 'Knockout Tournament Invariant',
         symbol: '$\\text{Total matches} = N - 1$',
+        category: 'General Aptitude',
         plainEnglish:
           'In any single-elimination tournament with $N$ players and no draws, every match sends home exactly $1$ loser. Since $N - 1$ players must be eliminated to crown $1$ champion, there are ALWAYS $N - 1$ total matches — regardless of bracket shape or byes!',
+        whyItExists:
+          'Drawing brackets with awkward non-power-of-2 player counts (like $N = 23$ with byes) wastes time; tracking the invariant “$1$ match $= 1$ elimination” gives the exact answer for ANY $N$ instantly.',
+        howItWorks: [
+          '**Single-Elimination Law:** $N$ players $\\implies N - 1$ losers $\\implies$ exactly $N - 1$ matches (even with irregular byes!).',
+          '**Round-Robin Contrast:** If every pair plays once, total matches $= \\binom{N}{2} = \\frac{N(N-1)}{2}$ and total wins across all players equals total matches.',
+        ],
         tinyExample: 'A $16$-player knockout tournament plays exactly $16 - 1 = 15$ matches ($8 + 4 + 2 + 1$).',
+        howItConnects:
+          'Directly drives tournament win-count and scheduling deduction puzzles such as **GATE DA 2026 Q.8**.',
       },
       {
         term: 'Chromatic Number & Odd-Wheel Coloring',
         symbol: '$\\chi(\\text{odd cycle}) = 3,\\; \\chi(\\text{odd wheel}) = 4$',
+        category: 'General Aptitude',
         plainEnglish:
           'The chromatic number is the fewest colors needed so no two adjacent map regions share a color. An even ring needs only $2$ colors, an odd ring needs $3$, and if a central hub touches every region in an odd ring, it forces a $4$-th color.',
+        whyItExists:
+          'Visual map-coloring puzzles look tricky until you convert regions to graph vertices and spot an odd ring or central hub—locking in the exact minimum color count in 10 seconds.',
+        howItWorks: [
+          '**Cycle Parity Rule:** An even cycle $C_{2k}$ alternates cleanly in $2$ colors ($\\chi = 2$); an odd cycle $C_{2k+1}$ clashes on the closing edge and requires $3$ colors ($\\chi = 3$).',
+          '**Wheel Hub Rule:** Adding a center region touching every spoke of a cycle adds $+1$ color: $\\chi(W_{\\text{even ring}}) = 3$, $\\chi(W_{\\text{odd ring}}) = 4$.',
+        ],
         tinyExample: 'A $5$-region outer ring touching a central pentagon hub forms an odd wheel requiring $3 + 1 = 4$ colors.',
+        howItConnects:
+          'Directly solves **GATE DA 2024 Q.2** (minimum map-coloring symmetry puzzle) and connects to Module 10 Graph Theory.',
       },
       {
         term: 'Syllogism & Set-Containment Deduction',
         symbol: '$A \\subseteq B,\\; B \\subseteq C \\implies A \\subseteq C$',
+        category: 'General Aptitude',
         plainEnglish:
           'A syllogism tests whether a conclusion is *forced* in EVERY valid Venn diagram matching the premises ("All A are B", "Some B are C"). A single valid counter-diagram where the conclusion fails is enough to reject it.',
+        whyItExists:
+          'Everyday English invites jumping from “Some B are C” to “Some A are C”; drawing minimal counter-example Venn diagrams eliminates logical fallacies completely.',
+        howItWorks: [
+          '**Translating Quantifiers:** “All $A$ are $B$” $\\implies A \\subseteq B$; “No $A$ is $B$” $\\implies A \\cap B = \\emptyset$; “Some $A$ are $B$” $\\implies A \\cap B \\neq \\emptyset$ (at least one, possibly all!).',
+          '**Counter-Example Disproof:** To reject a proposed conclusion, try to draw $A$ and $C$ disjoint while still obeying every premise—if you can, that conclusion does NOT logically follow.',
+        ],
         tinyExample: 'From "All dogs are mammals" and "Some mammals swim", you cannot conclude "Some dogs swim" because the swimmers could all be whales.',
+        howItConnects:
+          'Reinforces Module 11 First-Order Logic and Ch.3 Reading Comprehension strict-inference discipline.',
+        prerequisiteTerms: ['Venn Inclusion–Exclusion Principle'],
       },
     ],
     generatorId: 'ga-quant-series-gen',
@@ -1088,69 +1278,162 @@ export const MODULE_16_CHAPTERS: ChapterData[] = [
       {
         term: 'Regular $n$-gon Central Wedge Area',
         symbol: '$A_{\\text{wedge}} = \\frac{1}{2} r^2 \\sin\\!\\left(\\frac{360^\\circ}{n}\\right)$',
+        category: 'General Aptitude',
         plainEnglish:
           'Connect the center of a circle to all $n$ corners of an inscribed regular polygon to slice it into $n$ identical pizza wedges, each with two radius sides $r$ enclosing central angle $360^\\circ/n$.',
+        whyItExists:
+          'Memorizing separate area formulas for octagons, decagons, and dodecagons is brittle; slicing from the center turns ANY regular $n$-gon into $n$ identical isosceles triangles using one universal formula.',
+        howItWorks: [
+          '**Total Area Formula:** $A_{n\\text{-gon}} = \\frac{n}{2} r^2 \\sin\\!\\left(\\frac{360^\\circ}{n}\\right)$ where $r$ is the circumradius.',
+          '**Area Conservation Trick:** For cut-and-reassemble puzzles (“how many unit shapes equal the polygon?”), simply compute $A_{\\text{total}} / A_{\\text{piece}}$!',
+        ],
         tinyExample: 'A regular $12$-gon in radius $r$ has $12$ wedges of area $\\frac{1}{2}r^2\\sin 30^\\circ = \\frac{r^2}{4}$, totaling $3r^2$ ($3$ squares).',
+        howItConnects:
+          'Directly solves **GATE DA 2025 Q.8** (regular dodecagon decomposed into $3$ squares of side $r$) in 15 seconds.',
       },
       {
         term: 'Inscribed-to-Central Angle Theorem',
         symbol: '$\\angle POR = 2\\angle PQR$',
+        category: 'General Aptitude',
         plainEnglish:
           'When an angle sits on the rim of a circle (inscribed $\\angle PQR = \\theta$), the angle standing on the exact same arc at the center $O$ is ALWAYS twice as big ($2\\theta$).',
+        whyItExists:
+          'Circle geometry puzzles routinely give an angle at the circumference while needing sector/triangle angles at the center $O$; doubling $\\theta \\to 2\\theta$ bridges rim and center immediately.',
+        howItWorks: [
+          '**Same-Arc Requirement:** Confirm both $\\angle PQR$ (vertex $Q$ on circumference) and $\\angle POR$ (vertex $O$ at center) subtend the **exact same arc** $PR$.',
+          '**Reflex Angle Companion:** The outer reflex angle around $O$ is $360^\\circ - 2\\theta$, and any angle inscribed in a semicircle ($2\\theta = 180^\\circ$) is automatically $90^\\circ$!',
+        ],
         tinyExample: 'If $\\angle PQR = 45^\\circ$ on a circle, the minor central angle is $\\angle POR = 90^\\circ$, leaving $270^\\circ$ for the reflex angle.',
+        howItConnects:
+          'Directly solves **GATE DA 2026 Q.10** (inscribed-angle non-convex arrowhead area inside a circle).',
+        prerequisiteTerms: ['Regular $n$-gon Central Wedge Area'],
       },
       {
         term: 'Opposite-Face Exclusion in 3D Cube Nets',
         symbol: '$A \\text{ adjacent to } B \\implies \\text{not } 1\\text{-gap opposite}$',
+        category: 'General Aptitude',
         plainEnglish:
           'In any unfolded 2D cube net, two squares separated by one middle square in a straight strip (or a Z-step) fold onto OPPOSITE sides of the cube — so they can never touch in any 3D view.',
+        whyItExists:
+          'Mentally folding 6-square nets in 3D is exhausting and error-prone under exam stress; identifying the 3 opposite face pairs eliminates 2 or 3 wrong options in 10 seconds.',
+        howItWorks: [
+          '**Strip & Z-Step Rules:** In any straight 3-square line `[A][M][B]`, $A$ and $B$ are opposite; in any 4-square Z-zig-zag, the two outer tips are opposite.',
+          '**Instant Elimination:** If two faces are visible together in a 3D view of the cube, they are **adjacent**—immediately cross out any net making them opposite!',
+        ],
         tinyExample: 'If a 3D die shows faces $2$ and $3$ touching at an edge, immediately cross out any net placing $2\\text{-}1\\text{-}3$ in a straight row.',
+        howItConnects:
+          'First fast elimination step in 3D cube/die folding questions like **GATE DA 2024 Q.9**.',
       },
       {
         term: 'Handedness & Mirror Chirality',
+        category: 'General Aptitude',
         plainEnglish:
           'Two nets can have identical opposite faces and still be mirror-image twins that fold inside-out! Always verify the clockwise cycle of three faces meeting at one shared 3D corner ($F_1 \\to F_2 \\to F_3$).',
+        whyItExists:
+          'GATE examiners frequently leave two options with valid opposite-face pairs—one true 3D cube and one mirror-flipped twin—catching anyone who stops after opposite-face checking.',
+        howItWorks: [
+          '**Shared-Corner Clockwise Rule:** Pick $3$ mutually adjacent faces visible on the 3D cube and read their clockwise order looking from outside (e.g., Top $\\to$ Right $\\to$ Front).',
+          '**Net Verification:** Fold the net so printed symbols face **outward** (or inward consistently) and confirm the exact same 3 faces cycle clockwise in the identical order.',
+        ],
         tinyExample: 'Just like your left and right hands share the same finger adjacency yet cannot overlap by rotation alone, chiral nets have reversed clockwise order.',
+        howItConnects:
+          'Decisive tie-breaker in **GATE DA 2024 Q.9** separating the true folded cube from its mirror-image distractor.',
+        prerequisiteTerms: ['Opposite-Face Exclusion in 3D Cube Nets'],
       },
       {
         term: 'Mirror & Paper-Folding Symmetry',
         symbol: '$2^k \\text{ symmetric copies}$',
+        category: 'General Aptitude',
         plainEnglish:
           'Every fold line acts like a mirror when you unfold the paper in reverse order: distances reflect perpendicularly across the crease, and each non-overlapping fold doubles an interior punched hole.',
+        whyItExists:
+          'Instead of guessing the full unfolded pattern at once, reversing folds one crease at a time turns paper-cutting puzzles into deterministic mirror reflections.',
+        howItWorks: [
+          '**Reverse-Order Unfolding:** Undo the **last** fold first, reflecting every cut perpendicularly across that crease line, then repeat for each earlier crease.',
+          '**Crease-Cut Special Case:** A punch strictly inside the folded stack doubles ($\\times 2$) per fold, whereas a notch cut right *on* a fold crease opens into a single larger symmetric shape across the crease.',
+        ],
         tinyExample: 'Folding a square sheet once horizontally and once vertically and punching $1$ interior hole produces $2^2 = 4$ symmetric holes.',
+        howItConnects:
+          'Standard GATE Spatial Aptitude pattern tested alongside 2D piece assembly (**GATE DA 2026 Q.3**).',
       },
       {
         term: 'Double-Cone Cross-Section (Rhombus)',
+        category: 'General Aptitude',
         plainEnglish:
           'Join two identical right circular cones base-to-base and slice straight through both tips: all four outer edges trace cone slant generators of equal length $s$, forming a rhombus (and only a square if $h = r$).',
+        whyItExists:
+          '3D cross-section questions test whether you verify exact edge lengths and angles mathematically instead of eyeballing a drawing and jumping to “square” or “rectangle.”',
+        howItWorks: [
+          '**Equal Slant Edges:** Each side of the axial slice equals the slant height $s = \\sqrt{r^2 + h^2}$, so all $4$ sides are strictly equal $\\implies$ always a **rhombus**.',
+          '**Unequal Diagonals:** The diagonals are $2h$ (tip-to-tip axis) and $2r$ (base diameter), perpendicular to each other—making it a square ONLY in the special case $h = r$.',
+        ],
         tinyExample: 'For tall cones with $h = 10, r = 1$, the slice is a slender rhombus with $4$ equal sides $\\sqrt{101}$ and unequal diagonals $20$ and $2$.',
+        howItConnects:
+          'Directly solves **GATE DA 2024 Q.10** (3D cross-section of base-joined identical cones).',
       },
       {
         term: 'Degree-of-Intensity & Polarity Analogy',
         symbol: '$A : B :: C : D$',
+        category: 'General Aptitude',
         plainEnglish:
           'Crack any word analogy systematically by checking three locks in order: (1) Relationship type (synonym, antonym, or escalating intensity), (2) Direction, and (3) Part of Speech (noun, verb, or adjective).',
+        whyItExists:
+          'Verbal analogy options deliberately include traps with the right theme but reversed direction or mismatched part of speech; checking all 3 locks eliminates distractors cleanly.',
+        howItWorks: [
+          '**Bridge Sentence Test:** Write a crisp 5-word sentence linking $A$ and $B$ (e.g., “$B$ is an extreme degree of $A$”), then plug each option $(C, D)$ into that exact sentence.',
+          '**POS & Polarity Lock:** Noun : Noun must match Noun : Noun (reject Noun : Adjective!), and Mild : Extreme must not flip to Extreme : Mild.',
+        ],
         tinyExample: '*Verbosity : Brevity* (antonym nouns) pairs directly with *Insolence : Respect* (antonym nouns), rejecting adjective *Rude*.',
+        howItConnects:
+          'Directly solves Verbal analogy and polarity questions across **GATE DA 2024 Q.1, 2025 Q.1, and 2026 Q.1**.',
       },
       {
         term: 'Past Perfect Continuous Tense',
         symbol: '$\\text{had been} + \\text{V-ing}$',
+        category: 'General Aptitude',
         plainEnglish:
           'Use `had been + V-ing` whenever an ongoing action had already been running for some duration *before* a second past event interrupted or happened.',
+        whyItExists:
+          'English grammar blanks in GATE test precise timeline alignment between two past clauses—distinguishing an action merely happening at that moment (`was V-ing`) from one carrying prior duration (`had been V-ing`).',
+        howItWorks: [
+          '**Two Timeline Signals:** Look for (1) a past anchor event (`arrived`, `before it rained`) paired with (2) a duration marker (`for forty minutes`, `since morning`).',
+          '**Tense Contrast:** Use simple past / past continuous when no prior duration is specified; switch to `had been + V-ing` whenever duration leads right up to a past cutoff.',
+        ],
         tinyExample: '*"By the time the coach arrived, the team **had been practicing** for forty minutes."*',
+        howItConnects:
+          'Directly tested in GATE DA grammar fill-in-the-blank items (**2025 Q.2, 2025 Q.6, 2026 Q.6**).',
       },
       {
         term: 'Counterfactual Conditional & Contrapositive',
         symbol: '$P \\implies Q \\equiv \\neg Q \\implies \\neg P$',
+        category: 'General Aptitude',
         plainEnglish:
           'A contrapositive flips and negates an implication while keeping exact logical truth. Meanwhile, a past counterfactual (*"Had $X$ happened, $Y$ would have happened"*) strictly tells you two facts: $X$ did NOT happen, and $Y$ did NOT happen.',
+        whyItExists:
+          'Short verbal deduction sentences pack compressed logic into conditional grammar; knowing exact counterfactual and contrapositive rules prevents flipping cause and effect.',
+        howItWorks: [
+          '**Valid Contrapositive vs. Fallacies:** From $P \\implies Q$, ONLY $\\neg Q \\implies \\neg P$ is guaranteed—NEVER assume the converse ($Q \\implies P$) or inverse ($\\neg P \\implies \\neg Q$)!',
+          '**Inverted Past Counterfactual:** “Had $P$ occurred, $Q$ would (not) have occurred” asserts the factual reality $\\neg P$ and $\\neg Q$ (or $Q$ if negated).',
+        ],
         tinyExample: '*"Had the captain checked the forecast, they would not have practiced outdoors"* implies he did NOT check and they DID practice outdoors.',
+        howItConnects:
+          'Unifies Module 11 Propositional Logic directly with GATE Verbal Aptitude deduction questions.',
       },
       {
         term: 'Reading-Inference Scope Lock',
+        category: 'General Aptitude',
         plainEnglish:
           'Treat GATE Reading Comprehension like a math proof: a valid inference MUST follow strictly from the passage alone. Reject any choice that brings in outside facts, reverses cause and effect, or upgrades *some/favored* to *all/never*.',
+        whyItExists:
+          'Smart technical students often pick an option that sounds true in real life yet is unsupported by the paragraph; locking strictly to passage scope banks easy 2-mark Verbal points.',
+        howItWorks: [
+          '**Extreme-Quantifier Red Flags:** Distractors love words like *always, never, only, all, proves* when the passage used hedged words like *often, favored, may, suggests*.',
+          '**Cause–Effect Direction Check:** Confirm who caused whom—if the passage says $A$ favored $B$, immediately eliminate any option claiming $B$ caused $A$!',
+        ],
         tinyExample: 'From *"Dairy farming favored a mutation for milk digestion,"* never infer *"All ancient adults drank milk"* or *"The mutation caused dairy farming."* ',
+        howItConnects:
+          'Directly secures 2-mark Reading Comprehension questions such as **GATE DA 2024 Q.6** and **2026 Q.5**.',
+        prerequisiteTerms: ['Counterfactual Conditional & Contrapositive'],
       },
     ],
     generatorId: 'ga-quant-series-gen',

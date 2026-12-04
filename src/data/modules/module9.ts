@@ -37,79 +37,217 @@ export const MODULE_9_CHAPTERS: ChapterData[] = [
       {
         term: 'Rooted Binary Tree',
         symbol: '$N = I + L$',
+        category: 'Python & DSA',
         plainEnglish:
           'Think of a family tree starting from one top root where every node has at most two distinct slots — a **left** child and a **right** child — and every tree on $N$ nodes has exactly $N - 1$ edges.',
-        tinyExample: 'A single root node has $N = 1$, $0$ edges, and height $H = 0$.',
+        whyItExists:
+          'Flat lists cannot represent hierarchies or fast logarithmic splitting; rooted binary trees give an ordered, cycle-free branching structure used by expression parsers, BSTs, heaps, and ML decision trees.',
+        howItWorks: [
+          '**Left $\\neq$ Right:** A node with a lone left child is a *different* binary tree from a node with a lone right child.',
+          '**Universal Edge Law:** Every node except the root has exactly one parent edge entering from above, locking total edges to $E = N - 1$.',
+          '**Node Partition:** Every node is either an internal node ($I$) or a leaf ($L$), so $N = I + L$ always.',
+        ],
+        tinyExample:
+          'A single root node has $N = 1$, $0$ edges, $I = 0$ internal nodes, $L = 1$ leaf, and height $H = 0$.',
+        howItConnects:
+          'Foundation for all tree inequality proofs (**GATE DA 2024 Q.52**), traversals, BSTs, and Decision Trees in Module 14.',
       },
       {
         term: 'Height & Depth',
         symbol: '$H \\ge 0$',
+        category: 'Python & DSA',
         plainEnglish:
           'Depth counts the edges from the root down to a node, while the **height** $H$ of the tree is the number of edges along the single longest root-to-leaf path (so a lone root has $H = 0$).',
-        tinyExample: 'A chain of $4$ nodes (`1 -> 2 -> 3 -> 4`) has height $H = 3$ edges.',
+        whyItExists:
+          'Tree height directly governs worst-case search, insertion, and recursion stack depth — knowing whether $H$ scales like $\\log_2 N$ or $N$ decides whether an algorithm is instant or quadratic.',
+        howItWorks: [
+          '**Edge-Count Convention (GATE / CLRS):** Root has depth $0$; a tree with only a root has height $H = 0$ ($0$ edges), and an empty tree has height $-1$.',
+          '**Level Capacity:** Level $d$ (nodes at depth $d$) holds at most $2^d$ nodes, and no node at depth $H$ can have children.',
+          '**Tight Node Bracket:** For any binary tree of height $H$, $H + 1 \\le N \\le 2^{H+1} - 1$.',
+        ],
+        tinyExample:
+          'A chain of $4$ nodes (`1 -> 2 -> 3 -> 4`) has root depth $0$, bottom-node depth $3$, and tree height $H = 3$ edges.',
+        howItConnects:
+          'Directly tested in **GATE DA 2024 Q.52** structural inequalities and drives BST worst-case $O(H)$ search complexity.',
+        prerequisiteTerms: ['Rooted Binary Tree'],
       },
       {
         term: 'Leaf vs. Internal Node',
         symbol: '$L = n_0,\\; I = n_1 + n_2$',
+        category: 'Python & DSA',
         plainEnglish:
           'A leaf sits at the bottom with $0$ children, while an internal node has at least $1$ child; in EVERY binary tree, edge counting guarantees $L = n_2 + 1 \\le I + 1$.',
-        tinyExample: 'A skewed 4-node chain has $I = 3$ internal nodes and only $L = 1$ leaf.',
+        whyItExists:
+          'Splitting nodes by child count ($n_0, n_1, n_2$) turns messy tree drawings into two clean algebraic equations that instantly prove or refute universal GATE MSQ inequalities.',
+        howItWorks: [
+          '**Count Nodes:** $N = n_0 + n_1 + n_2$, where $L = n_0$ (leaves) and $I = n_1 + n_2$ (internal nodes).',
+          '**Count Edges Two Ways:** Total edges $= N - 1 = n_1 + 2n_2$; substituting $N$ cancels $n_1$ and proves $n_0 = n_2 + 1$ (so $L = n_2 + 1$).',
+          '**Universal Bound:** Since $n_2 \\le n_1 + n_2 = I$, EVERY binary tree satisfies $L \\le I + 1$ (with equality iff $n_1 = 0$).',
+        ],
+        tinyExample:
+          'A skewed 4-node chain (`A -> B -> C -> D`) has $n_2 = 0, n_1 = 3$ ($I = 3$ internal nodes) and $L = n_2 + 1 = 1$ leaf.',
+        howItConnects:
+          'Solves **GATE DA 2024 Q.52** ($L \\le I + 1$, $H \\le I \\le 2^H - 1$) and counts leaf regions in Module 14 Decision Trees.',
+        prerequisiteTerms: ['Rooted Binary Tree'],
       },
       {
         term: 'Full (Strict) Binary Tree',
         symbol: '$n_1 = 0,\\; L = I + 1,\\; N = 2L - 1$',
+        category: 'Python & DSA',
         plainEnglish:
           'In GATE terminology, a full (or strict/proper) binary tree forbids 1-child nodes completely — every single node has either $0$ or $2$ children, locking $L = I + 1$ and $N = 2L - 1$.',
-        tinyExample: 'A full binary tree with $17$ leaves automatically has $I = 16$ internal nodes and $N = 33$ total nodes.',
+        whyItExists:
+          'Removing 1-child nodes eliminates left-vs-right ambiguity, making node counts deterministic from leaf counts alone and allowing unique reconstruction from Preorder + Postorder.',
+        howItWorks: [
+          '**Strict $0$-or-$2$ Rule:** $n_1 = 0$, so every internal node has degree $2$ ($I = n_2$).',
+          '**Exact Identities:** Plugging $n_1 = 0$ into $L = n_2 + 1$ locks $L = I + 1$ and $N = 2I + 1 = 2L - 1$ (always an odd number of nodes!).',
+          '**Full $\\neq$ Perfect:** A full tree does NOT need all leaves at the same depth — it can still be lopsided as long as no node has $1$ child.',
+        ],
+        tinyExample:
+          'A full binary tree with $L = 17$ leaves automatically has $I = 16$ internal nodes and $N = 2(17) - 1 = 33$ total nodes regardless of its shape.',
+        howItConnects:
+          'Directly tested in **GATE DA 2024 Q.28** & **2026 Q.25** (why Preorder + Postorder uniquely reconstructs a full binary tree).',
+        prerequisiteTerms: ['Rooted Binary Tree', 'Leaf vs. Internal Node'],
       },
       {
         term: 'Perfect vs. Skewed Binary Tree',
         symbol: '$N = 2^{H+1} - 1 \\text{ vs. } N = H + 1$',
+        category: 'Python & DSA',
         plainEnglish:
           'These are the two extreme shapes of height $H$: a **perfect** tree packs every single level completely full ($L = 2^H$), whereas a **skewed** chain stretches linearly with only $L = 1$ leaf.',
-        tinyExample: 'At height $H = 3$, a skewed chain has $4$ nodes while a perfect tree has $15$ nodes.',
+        whyItExists:
+          'Any claimed inequality over "all binary trees of height $H$" can be stress-tested in 5 seconds by checking just these two extreme boundary shapes.',
+        howItWorks: [
+          '**Perfect Tree (Maximum Nodes):** Holds $2^0 + 2^1 + \\dots + 2^H = 2^{H+1} - 1$ nodes, $I = 2^H - 1$ internal nodes, and $L = 2^H$ leaves.',
+          '**Skewed Tree (Minimum Nodes):** One node per level gives $N = H + 1$, $I = H$, and $L = 1$ — turning a BST into a linked list.',
+          '**MSQ Elimination Shortcut:** Plug both extremes at $H = 2$ (skewed $N=3, I=2, L=1$ vs perfect $N=7, I=3, L=4$) to instantly kill false options.',
+        ],
+        tinyExample:
+          'At height $H = 3$, a skewed chain has $N = 4$ nodes ($L = 1$) while a perfect binary tree has $N = 2^4 - 1 = 15$ nodes ($L = 8$).',
+        howItConnects:
+          'Fastest counterexample generator for **GATE DA 2024 Q.52** and worst-case vs best-case BST height analysis.',
+        prerequisiteTerms: ['Height & Depth', 'Leaf vs. Internal Node'],
       },
       {
         term: 'Preorder Traversal',
         symbol: '$\\text{Root} \\to \\text{Left} \\to \\text{Right}$',
+        category: 'Python & DSA',
         plainEnglish:
           'Visit the root FIRST, then sweep the entire left subtree, then the right subtree — making Preorder your instant beacon for identifying the root of every subtree at index `0`.',
-        tinyExample: 'For root `A` with left `B` and right `C`, Preorder prints `[A, B, C]`.',
+        whyItExists:
+          'Preorder lets you clone a tree top-down, print prefix expressions, or pinpoint the root of any subtree immediately during unique tree reconstruction.',
+        howItWorks: [
+          '**Exact Order:** Emit `node.val` immediately on entry, then recurse left, then recurse right.',
+          '**Root Beacon:** The very first element of any Preorder slice is ALWAYS that subtree’s root.',
+          '**Time & Stack Space:** Visits every node once in $\\Theta(N)$ time and $O(H)$ recursion stack space.',
+        ],
+        tinyExample:
+          'For root `A` with left child `B` and right child `C`, Preorder prints `[A, B, C]` — root `A` sits right at index `0`.',
+        howItConnects:
+          'Paired with Inorder (or Postorder on full trees) in **GATE DA 2024 Q.28** & **2026 Q.25** reconstruction questions.',
+        prerequisiteTerms: ['Rooted Binary Tree'],
       },
       {
         term: 'Inorder Traversal',
         symbol: '$\\text{Left} \\to \\text{Root} \\to \\text{Right}$',
+        category: 'Python & DSA',
         plainEnglish:
           'Visit the entire left subtree, then the root in the middle, then the right subtree — acting like a GPS anchor that separates left from right (and printing any BST in sorted ascending order!).',
-        tinyExample: 'For root `15` with left `10` and right `20`, Inorder prints `[10, 15, 20]`.',
+        whyItExists:
+          'Knowing which nodes belong strictly to the left subtree vs. the right subtree of a root is impossible from Preorder or Postorder alone on general trees — Inorder splits them cleanly.',
+        howItWorks: [
+          '**Exact Order:** Recurse left completely, then emit `node.val`, then recurse right.',
+          '**Left/Right Divider:** Once you locate a root inside the Inorder array, everything to its left is its left subtree and everything to its right is its right subtree.',
+          '**BST Superpower:** Because every left key $<$ root $<$ every right key, Inorder of any valid BST outputs all keys in strictly ascending sorted order!',
+        ],
+        tinyExample:
+          'For BST root `15` with left child `10` and right child `20`, Inorder prints `[10, 15, 20]` — sorted automatically.',
+        howItConnects:
+          'Essential for reconstructing any binary tree uniquely and verifying BST validity in Module 9 Ch.1.',
+        prerequisiteTerms: ['Rooted Binary Tree'],
       },
       {
         term: 'Postorder & Level-Order Traversal',
         symbol: '$\\text{Left} \\to \\text{Right} \\to \\text{Root}$',
+        category: 'Python & DSA',
         plainEnglish:
           'Postorder visits both children before the root (putting the root at the very LAST position), while Level-Order sweeps the tree floor-by-floor from top to bottom using a FIFO Queue.',
-        tinyExample: 'For root `A` with left `B` and right `C`, Postorder is `[B, C, A]` and Level-Order is `[A, B, C]`.',
+        whyItExists:
+          'Postorder is mandatory whenever a parent needs results from its children first (deleting trees, computing subtree heights, Minimax backups), while Level-Order explores breadth-first by depth.',
+        howItWorks: [
+          '**Postorder (`L -> R -> Root`):** Children finish before their parent, so the subtree root ALWAYS sits at the very last index of its Postorder slice.',
+          '**Level-Order (BFS):** Enqueue the root in a FIFO queue; repeatedly pop a node, emit it, and enqueue its left then right children.',
+        ],
+        tinyExample:
+          'For root `A` with left `B` and right `C`, Postorder is `[B, C, A]` (root last) while Level-Order is `[A, B, C]` (floor 0 then floor 1).',
+        howItConnects:
+          'Postorder powers bottom-up Minimax evaluation (Module 10 Ch.3), and Level-Order generalizes directly to Graph BFS (Module 10 Ch.1).',
+        prerequisiteTerms: ['Rooted Binary Tree', 'Preorder Traversal'],
       },
       {
         term: 'Unique Tree Reconstruction',
         symbol: '$\\text{Pre+In},\\; \\text{In+Post}$',
+        category: 'Python & DSA',
         plainEnglish:
           'With distinct keys, pairing Inorder with either Preorder or Postorder ALWAYS nails down one unique binary tree; Preorder + Postorder fails on general trees (1-child ambiguity) but succeeds on **full** binary trees.',
-        tinyExample: 'Root `1` with left `2` and root `1` with right `2` share Pre `[1,2]` and Post `[2,1]`, until Inorder separates them.',
+        whyItExists:
+          'Flattening a tree to save or transmit it loses branch structure unless you know which traversal pairs carry enough information to rebuild the exact original shape.',
+        howItWorks: [
+          '**Pre + In (or Post + In):** Pre/Post pins down the root (first or last element); Inorder splits remaining nodes into exact left and right subtrees, recursing uniquely.',
+          '**Why Pre + Post Fails Generally:** If a node has only 1 child, both "left child" and "right child" yield identical Preorder and Postorder!',
+          '**Full-Tree Exception:** In a full binary tree ($n_1 = 0$), every internal node has 2 children, so the element right after the root in Preorder is guaranteed to be the left child’s root — making Pre + Post unique!',
+        ],
+        tinyExample:
+          'Root `1` with left child `2` and root `1` with right child `2` both share Pre `[1, 2]` and Post `[2, 1]` — only Inorder (`[2, 1]` vs `[1, 2]`) separates them.',
+        howItConnects:
+          'Directly tested in **GATE DA 2024 Q.28** and **GATE DA 2026 Q.25** (and remember: for a BST, Preorder or Postorder ALONE suffices because sorting gives Inorder!).',
+        prerequisiteTerms: [
+          'Preorder Traversal',
+          'Inorder Traversal',
+          'Postorder & Level-Order Traversal',
+          'Full (Strict) Binary Tree',
+        ],
       },
       {
         term: 'Binary Search Tree (BST) Property',
         symbol: '$\\forall u \\in L(x),\\; u < x < v\\;(\\forall v \\in R(x))$',
+        category: 'Python & DSA',
         plainEnglish:
           'A global ordering rule — EVERY key anywhere inside a node’s left subtree must be strictly smaller than the node, and EVERY key anywhere inside its right subtree must be strictly larger, allowing $O(H)$ search.',
-        tinyExample: 'Inserting sorted keys `1, 2, 3, ..., N` builds a height $N-1$ skewed BST where search degrades to $\\Theta(N)$.',
+        whyItExists:
+          'A sorted array gives $O(\\log n)$ search but $O(n)$ insertion; a BST aims for fast search, insert, and delete by discarding an entire subtree at every comparison.',
+        howItWorks: [
+          '**Global Subtree Check (Not Just Immediate Children!):** Checking `left.val < x < right.val` locally is NOT enough — a right grandchild inside the left subtree must STILL stay $< x$.',
+          '**Height-Dependent Speed:** Search, insert, and delete take $O(H)$ time — $O(\\log n)$ when balanced, but $\\Theta(n)$ if skewed.',
+          '**BST + Preorder Shortcut:** Because a BST’s Inorder is simply its sorted keys, Preorder (or Postorder) alone uniquely determines any BST!',
+        ],
+        tinyExample:
+          'Inserting already-sorted keys `1, 2, 3, ..., N` into an unbalanced BST produces a right-skewed chain of height $N - 1$, degrading search to $\\Theta(N)$.',
+        howItConnects:
+          'Generalizes directly to multi-way balanced $B^+$ Trees in Module 12 DBMS (**GATE DA 2026 Q.32 & Q.41**).',
+        prerequisiteTerms: ['Rooted Binary Tree', 'Inorder Traversal'],
       },
       {
         term: 'Inorder Successor & Predecessor',
         symbol: '$\\min(\\text{right}),\\; \\max(\\text{left})$',
+        category: 'Python & DSA',
         plainEnglish:
           'When deleting a BST node that has two children, you cleanly swap its key with either the smallest key in its right subtree (**inorder successor**) or the largest key in its left subtree (**inorder predecessor**).',
-        tinyExample: 'In a BST with `30` having right child `40` and `40`’s left child `35`, the inorder successor of `30` is `35`.',
+        whyItExists:
+          'You cannot simply erase an internal BST node that has two children without detaching its subtrees; replacing it with its immediate sorted neighbor preserves the global BST property everywhere.',
+        howItWorks: [
+          '**Inorder Successor:** Step once to `node.right`, then go left as far as possible (`min` of right subtree) — guaranteed to have **no left child**.',
+          '**Inorder Predecessor:** Step once to `node.left`, then go right as far as possible (`max` of left subtree) — guaranteed to have **no right child**.',
+          '**Clean Deletion:** Copy the successor/predecessor key into `node`, then delete that successor/predecessor using the trivial 0- or 1-child deletion case.',
+        ],
+        tinyExample:
+          'In a BST where `30` has right child `40` and `40` has left child `35`, the inorder successor of `30` is `35` (the leftmost node in `30`’s right subtree).',
+        howItConnects:
+          'Standard GATE BST deletion trace question — note that replacing with successor vs predecessor can produce two distinct valid post-deletion BST shapes!',
+        prerequisiteTerms: [
+          'Binary Search Tree (BST) Property',
+          'Inorder Traversal',
+        ],
       },
     ],
     generatorId: 'bsearch-depth-gen',
@@ -650,72 +788,198 @@ export const MODULE_9_CHAPTERS: ChapterData[] = [
       {
         term: 'Binary Search',
         symbol: '$F(n) = F(\\lfloor n/2 \\rfloor) + 1 = \\lfloor \\log_2 n \\rfloor + 1$',
+        category: 'Python & DSA',
         plainEnglish:
           'A halving search strategy on a sorted random-access array: compare your target against the middle element `A[mid]` and throw away half of the remaining candidates on every step.',
-        tinyExample: 'On $n = 1000$ sorted keys ($2^9 \\le 1000 < 2^{10}$), worst-case 3-way comparisons equal $9 + 1 = 10$.',
+        whyItExists:
+          'Linear scan checks up to $n$ items one by one; binary search exploits sorted order to cut the search space in half every step, turning a million checks into just $20$.',
+        howItWorks: [
+          '**Two Preconditions:** Requires BOTH a **sorted** collection AND **$O(1)$ random access** (contiguous array).',
+          '**Exact Worst-Case Recurrence:** Comparing against `A[mid]` eliminates `mid` itself and leaves at most $\\lfloor n / 2 \\rfloor$ elements, giving $F(n) = F(\\lfloor n/2 \\rfloor) + 1$ with $F(0) = 0$.',
+          '**Exact Closed Form:** Worst-case 3-way comparisons equal $\\lfloor \\log_2 n \\rfloor + 1 = \\lceil \\log_2(n+1) \\rceil$ — stepping up at every exact power of $2$.',
+        ],
+        tinyExample:
+          'On $n = 1000$ sorted keys ($2^9 = 512 \\le 1000 < 1024 = 2^{10}$), worst-case 3-way comparisons equal $\\lfloor \\log_2 1000 \\rfloor + 1 = 9 + 1 = 10$.',
+        howItConnects:
+          'Tested directly in **GATE DA 2024 Q.40** & **2026 Q.31** (exact comparisons) and used inside $B^+$ Tree blocks in Module 12.',
+        prerequisiteTerms: [
+          'Asymptotic Complexity (Big-O, Ω, Θ)',
+          'Random Access Requirement',
+        ],
       },
       {
         term: 'Loop Invariant',
         symbol: '$\\text{target} \\in A[\\text{lo}..\\text{hi}]$',
+        category: 'Python & DSA',
         plainEnglish:
           'A rock-solid promise that stays true before and after every iteration of a loop — in binary search, if the target exists anywhere in the array, it MUST live inside the shrinking window `[lo, hi]`.',
-        tinyExample: 'In Selection Sort after pass $k$, the invariant promises `A[0..k-1]` holds the $k$ smallest items in final order.',
+        whyItExists:
+          'Loops fail silently from tiny boundary bugs (`lo < hi` vs `lo <= hi`, `mid` vs `mid + 1`); a loop invariant proves an algorithm is 100% correct and always terminates.',
+        howItWorks: [
+          '**Initialization:** True right before the first iteration begins (e.g., `lo = 0, hi = n - 1` covers the entire array).',
+          '**Maintenance:** If true before an iteration, the loop body’s updates (`lo = mid + 1` or `hi = mid - 1`) keep it true afterward while strictly shrinking the window.',
+          '**Termination:** When the loop ends (`lo > hi`), the empty window proves the target cannot exist anywhere in `A`.',
+        ],
+        tinyExample:
+          'In Selection Sort after pass $k$, the loop invariant promises `A[0..k-1]` holds the $k$ smallest items in their exact final sorted positions.',
+        howItConnects:
+          'Underpins pass-by-pass sorting traces (**GATE DA 2024 Q.45**) and off-by-one proof questions in searching and sorting.',
+        prerequisiteTerms: ['Binary Search'],
       },
       {
         term: '3-Way Comparison',
         symbol: '$<,\\; ==,\\; >$',
+        category: 'Python & DSA',
         plainEnglish:
           'A single check comparing `target` against `A[mid]` that tells you immediately whether `target` is smaller, equal, or larger — allowing binary search to eliminate `mid` itself and recurse on at most $\\lfloor n/2 \\rfloor$ elements.',
-        tinyExample: 'For $n = 4$ (`[10, 20, 30, 40]`), worst-case 3-way comparisons equal $\\lfloor \\log_2 4 \\rfloor + 1 = 3$ (not $\\lceil \\log_2 4 \\rceil = 2$!).',
+        whyItExists:
+          'Distinguishing one 3-way probe from two separate 2-way (`==` then `<`) checks avoids the #1 GATE off-by-one trap between $\\lceil \\log_2 n \\rceil$ and $\\lfloor \\log_2 n \\rfloor + 1$.',
+        howItWorks: [
+          '**Even $n$ Split:** On $n = 4$ items, checking `mid` removes `1` item, splitting the other `3` into halves of size `1` and `2` ($= \\lfloor 4/2 \\rfloor$).',
+          '**Worst Case = Absent Key:** Always enters the larger half, yielding $F(4) = 1 + F(2) = 2 + F(1) = 3$ (NOT $\\lceil \\log_2 4 \\rceil = 2$!).',
+        ],
+        tinyExample:
+          'For $n = 4$ (`[10, 20, 30, 40]`) searching for `45`, you check `mid = 1` (`20`), then `mid = 2` (`30`), then `mid = 3` (`40`) — exact $3 = \\lfloor \\log_2 4 \\rfloor + 1$ comparisons.',
+        howItConnects:
+          'Directly resolves the exact-power-of-2 comparison count trap in **GATE DA 2024 Q.40** and **GATE DA 2026 Q.31**.',
+        prerequisiteTerms: ['Binary Search'],
       },
       {
         term: 'Random Access Requirement',
         symbol: '$A[\\text{mid}] \\text{ in } O(1)$',
+        category: 'Python & DSA',
         plainEnglish:
           'Binary search only reaches $O(\\log n)$ time when jumping directly to `A[mid]` costs $O(1)$ (a contiguous array); on any linked list, walking pointers to the midpoint costs $\\Theta(n)$!',
-        tinyExample: 'Binary search on a sorted singly or doubly linked list runs in $\\Theta(n)$, never $O(\\log n)$.',
+        whyItExists:
+          'Even if data is perfectly sorted, halving the problem is useless if finding the middle element takes linear time — the first midpoint lookup alone already blows past $O(\\log n)$.',
+        howItWorks: [
+          '**Contiguous Array:** Computes `base + mid * size` in 1 CPU step ($O(1)$), keeping total search at $O(\\log n)$.',
+          '**Singly or Doubly Linked List:** Reaching the middle requires $n/2$ pointer hops, then $n/4$, then $n/8$, summing to $n/2 + n/4 + \\dots = \\Theta(n)$!',
+        ],
+        tinyExample:
+          'Binary search on a sorted singly or doubly linked list of $n = 1000$ elements still walks $\\approx 1000$ pointers ($\\Theta(n)$), never $O(\\log n)$!',
+        howItConnects:
+          'Directly tested by the notorious single-option MSQ trap in **GATE DA 2025 Q.27**.',
+        prerequisiteTerms: ['Asymptotic Complexity (Big-O, Ω, Θ)'],
       },
       {
         term: 'Inversion',
         symbol: '$I_{\\text{inv}} = |\\{(i, j) : i < j,\\; A[i] > A[j]\\}|$',
+        category: 'Python & DSA',
         plainEnglish:
           'An inversion is any pair of elements sitting in the wrong relative order (bigger number appearing earlier than smaller number); every single adjacent swap removes exactly $1$ inversion.',
-        tinyExample: 'In `[5, 3, 4, 1, 2]`, `5` beats $4$ items, `3` beats $2$, `4` beats $2$, giving $I_{\\text{inv}} = 8$.',
+        whyItExists:
+          'Inversions give an exact mathematical yardstick for how unsorted an array is — ranging from $0$ (already sorted) to $\\binom{n}{2}$ (reverse sorted) — and directly measure Kendall’s $\\tau$ rank correlation in Data Science.',
+        howItWorks: [
+          '**Index Order Matters:** Pair $(i, j)$ is an inversion iff $i < j$ AND $A[i] > A[j]$ (strictly greater, so equal elements never form an inversion).',
+          '**Adjacent-Swap Law:** Swapping two out-of-order neighbors `A[k] > A[k+1]` decreases $I_{\\text{inv}}$ by **exact $1$** without affecting any other pair.',
+          '**Instant Exam Formula:** Both Insertion Sort and Bubble Sort perform **exact $I_{\\text{inv}}$ swaps** on EVERY input array!',
+        ],
+        tinyExample:
+          'In `[5, 3, 4, 1, 2]`, `5` beats $4$ items to its right, `3` beats $2$ (`1, 2`), and `4` beats $2$ (`1, 2`), giving $I_{\\text{inv}} = 4 + 2 + 2 = 8$.',
+        howItConnects:
+          'Turns **GATE DA 2025 Q.29** and **2026 Q.49 & Q.58** swap-count problems into 10-second sums, and scales to $O(n \\log n)$ in Ch.3 Mergesort.',
+        prerequisiteTerms: ['Summation Notation (Sigma)'],
       },
       {
         term: 'Insertion Sort',
         symbol: '$\\Theta(n + I_{\\text{inv}})$',
+        category: 'Python & DSA',
         plainEnglish:
           'Just like sorting playing cards in your hand, Insertion Sort picks each new card `A[i]` and slides it left across larger cards in the already-sorted prefix `A[0..i-1]`; it is **stable** and **adaptive**.',
-        tinyExample: 'On `[1, 2, 3, 5, 4]` ($1$ inversion), Insertion Sort makes only $1$ swap and $5$ comparisons.',
+        whyItExists:
+          'When an array is tiny or nearly sorted (few inversions), Insertion Sort runs in linear $\\Theta(n)$ time with tiny constant overhead — which is why real-world hybrid sorts like Python’s Timsort use it on small runs.',
+        howItWorks: [
+          '**Prefix Invariant:** Before step `i`, `A[0..i-1]` is sorted (among its own elements, though not necessarily in global final slots yet).',
+          '**Exact Cost:** Performs exact $I_{\\text{inv}}$ shifts/swaps and at most $(n - 1) + I_{\\text{inv}}$ comparisons — $\\Theta(n)$ best case (sorted), $\\Theta(n^2)$ worst case (reverse sorted).',
+          '**Stability:** Stops sliding when `A[j] <= key` (never jumps past equal keys), preserving original arrival order.',
+        ],
+        tinyExample:
+          'On `[1, 2, 3, 5, 4]` ($I_{\\text{inv}} = 1$), Insertion Sort makes only $1$ swap (shifting `5` right for `4`) and $5$ total comparisons.',
+        howItConnects:
+          'Tested in **GATE DA 2025 Q.29** & **2026 Q.49** comparing near-sorted performance against Bubble and Selection Sort.',
+        prerequisiteTerms: ['Inversion', 'Asymptotic Complexity (Big-O, Ω, Θ)'],
       },
       {
         term: 'Selection Sort',
         symbol: '$\\Theta(n^2)\\text{ comps},\\; \\le n - 1\\text{ swaps}$',
+        category: 'Python & DSA',
         plainEnglish:
           'On pass $i$, Selection Sort scans the entire unsorted suffix to find the global minimum and locks it into slot $i$ with at most ONE long-distance swap — minimizing writes, yet always $\\Theta(n^2)$ comparisons and **unstable**.',
-        tinyExample: 'On `[4, 3, 2, 1, 5]`, Selection Sort swaps `4<->1` then `3<->2`, finishing in just $2$ passes!',
+        whyItExists:
+          'When memory writes are expensive (like flash/EEPROM storage), Selection Sort guarantees at most $n - 1$ swaps total — far fewer than Insertion or Bubble Sort’s $O(n^2)$ swaps.',
+        howItWorks: [
+          '**Always $\\frac{n(n-1)}{2}$ Comparisons:** Never exits early, even if the array is already sorted — completely **non-adaptive**.',
+          '**One Swap Per Pass:** Locks the global minimum of `A[i..n-1]` straight into its permanent final slot `A[i]`.',
+          '**Why Unstable:** That single long-distance swap can teleport an earlier duplicate past a later duplicate.',
+        ],
+        tinyExample:
+          'On `[4, 3, 2, 1, 5]`, Pass 1 swaps `4 <-> 1` (`[1, 3, 2, 4, 5]`) and Pass 2 swaps `3 <-> 2` (`[1, 2, 3, 4, 5]`) — sorted in just $2$ swaps!',
+        howItConnects:
+          'Directly tested in **GATE DA 2024 Q.45** (pass-by-pass state identification) and stability/write-count MSQs.',
+        prerequisiteTerms: [
+          'Loop Invariant',
+          'Asymptotic Complexity (Big-O, Ω, Θ)',
+        ],
       },
       {
         term: 'Bubble Sort (with Early-Exit)',
         symbol: '$\\text{Swaps} = I_{\\text{inv}}$',
+        category: 'Python & DSA',
         plainEnglish:
           'Bubble Sort sweeps left-to-right swapping adjacent out-of-order pairs so the largest remaining key bubbles to the right end on each pass; with an early-exit flag, it stops after confirming one clean $0$-swap pass.',
-        tinyExample: 'On `[1, 2, 3, 5, 4]`, early-exit Bubble makes $4$ comparisons on Pass 1 ($1$ swap) plus $3$ on Pass 2 ($0$ swaps) $= 7$.',
+        whyItExists:
+          'Bubble Sort illustrates how pure adjacent swaps reduce inversions by $1$ per swap and how a simple `swapped` flag upgrades best-case runtime on sorted arrays from $\\Theta(n^2)$ to $\\Theta(n)$.',
+        howItWorks: [
+          '**Suffix Locking:** After pass $k$, the $k$ largest keys sit permanently locked in the last $k$ slots `A[n-k..n-1]`.',
+          '**Exact Swaps:** Always performs exact $I_{\\text{inv}}$ adjacent swaps — identical to Insertion Sort’s swap count!',
+          '**Early-Exit Flag:** If an entire pass makes $0$ swaps, the array is guaranteed sorted and Bubble Sort halts (giving $n - 1$ comparisons on sorted input).',
+        ],
+        tinyExample:
+          'On `[1, 2, 3, 5, 4]`, early-exit Bubble makes $4$ comparisons on Pass 1 ($1$ swap `5 <-> 4`) plus $3$ comparisons on Pass 2 ($0$ swaps, halt) $= 7$ total comparisons.',
+        howItConnects:
+          'Directly links to **GATE DA 2026 Q.58** (adjacent-swap recursion = exact $I_{\\text{inv}}$ swaps) and early-exit pass counting.',
+        prerequisiteTerms: ['Inversion', 'Asymptotic Complexity (Big-O, Ω, Θ)'],
       },
       {
         term: 'Adaptive Sorting Algorithm',
         symbol: '$\\Theta(n)\\text{ on sorted input}$',
+        category: 'Python & DSA',
         plainEnglish:
           'An algorithm is adaptive when it takes advantage of existing order in the input, speeding up to $\\Theta(n)$ on already-sorted or nearly-sorted arrays (Insertion Sort and early-exit Bubble Sort are adaptive; Selection Sort is NOT).',
-        tinyExample: 'On a sorted array of $1000$ items, Insertion Sort makes $999$ comparisons while Selection Sort still makes $499{,}500$.',
+        whyItExists:
+          'Real-world datasets (time-series logs, updated rankings) are often mostly sorted already; an adaptive algorithm finishes in near-linear time instead of wasting $O(n^2)$ or $O(n \\log n)$ work.',
+        howItWorks: [
+          '**Adaptive Examples:** Insertion Sort ($\\Theta(n + I_{\\text{inv}})$) and early-exit Bubble Sort run in $\\Theta(n)$ when $I_{\\text{inv}} = O(n)$.',
+          '**Non-Adaptive Examples:** Selection Sort always scans every pair ($\\Theta(n^2)$), and standard Mergesort always splits and merges ($\\Theta(n \\log n)$) even on sorted input.',
+        ],
+        tinyExample:
+          'On an already-sorted array of $1000$ items, Insertion Sort finishes in $999$ comparisons ($\\Theta(n)$), while Selection Sort still performs $499{,}500$ comparisons ($\\Theta(n^2)$).',
+        howItConnects:
+          'High-frequency GATE DA comparison table property tested in **GATE DA 2025 Q.29** & **2026 Q.49**.',
+        prerequisiteTerms: [
+          'Insertion Sort',
+          'Bubble Sort (with Early-Exit)',
+          'Selection Sort',
+        ],
       },
       {
         term: 'Stable vs. Unstable Sort',
         symbol: '$A[i] = A[j] \\;(i < j) \\text{ stays ordered}$',
+        category: 'Python & DSA',
         plainEnglish:
           'A sort is **stable** if equal keys keep their original left-to-right arrival order after sorting; adjacent swaps with strict `>` keep Insertion & Bubble stable, whereas Selection Sort’s long jump can flip equal keys.',
-        tinyExample: 'On `[2_a, 2_b, 1]`, Selection Sort swaps `2_a` with `1` into `[1, 2_b, 2_a]`, proving it is unstable.',
+        whyItExists:
+          'When sorting spreadsheet rows or database tables by multiple columns (e.g., sort by Name, then by Department), stability guarantees the second sort does not scramble the first sort’s tie order!',
+        howItWorks: [
+          '**Preservation Rule:** Whenever `key(A[i]) == key(A[j])` with `i < j`, a stable sort guarantees `A[i]` still appears before `A[j]` in the output.',
+          '**Adjacent vs. Long-Range Swaps:** Algorithms that only swap adjacent pairs on strict `>` (Insertion, Bubble) or break merge ties left-first (`<=`, Mergesort) are stable; long-range swaps (Selection, in-place Quicksort, Heapsort) are unstable.',
+        ],
+        tinyExample:
+          'On `[2_a, 2_b, 1]`, Selection Sort swaps `2_a` with the minimum `1` to produce `[1, 2_b, 2_a]` — flipping `2_b` ahead of `2_a` and proving Selection Sort is unstable.',
+        howItConnects:
+          'Recurring GATE DA MSQ classification axis spanning Ch.2 elementary sorts, Ch.3 Mergesort/Quicksort, and SQL `ORDER BY`.',
+        prerequisiteTerms: ['Insertion Sort', 'Selection Sort'],
       },
     ],
     generatorId: 'bsearch-depth-gen',
@@ -1170,72 +1434,204 @@ export const MODULE_9_CHAPTERS: ChapterData[] = [
       {
         term: 'Divide-and-Conquer',
         symbol: '$\\text{Split} \\to \\text{Recurse} \\to \\text{Combine}$',
+        category: 'Python & DSA',
         plainEnglish:
           'A classic three-step algorithm blueprint: split a big array into smaller subproblems, sort each subproblem recursively, and combine the pieces cleanly (as in Mergesort and Quicksort).',
-        tinyExample: 'Mergesort divides in $O(1)$ and combines in $\\Theta(n)$, while Quicksort partitions in $\\Theta(n)$ and combines in $O(1)$.',
+        whyItExists:
+          'Elementary loops compare pairs one at a time and get trapped at $O(n^2)$; splitting the input recursively shrinks the problem depth to $\\log_2 n$ levels and breaks through to $O(n \\log n)$.',
+        howItWorks: [
+          '**Three Phases:** **Divide** the input into smaller subproblems, **Conquer** each recursively until hitting base size $1$, and **Combine** sub-solutions into the full answer.',
+          '**Two Opposite Trade-Offs:** Mergesort does trivial $O(1)$ division and heavy $\\Theta(n)$ combining; Quicksort does heavy $\\Theta(n)$ partitioning up front and trivial $O(1)$ combining.',
+        ],
+        tinyExample:
+          'Mergesort cuts an $n$-item array at `mid` in $O(1)$ and zips the halves in $\\Theta(n)$, while Quicksort partitions around a pivot in $\\Theta(n)$ and combines in $O(1)$.',
+        howItConnects:
+          'Directly bridges Module 8 Master Theorem recurrences to Ch.3 Mergesort and Quicksort PYQs.',
+        prerequisiteTerms: ['Asymptotic Complexity (Big-O, Ω, Θ)'],
       },
       {
         term: 'Mergesort',
         symbol: '$T(n) = 2T(n/2) + \\Theta(n) = \\Theta(n \\log n)$',
+        category: 'Python & DSA',
         plainEnglish:
           'Mergesort always cuts the array straight down the middle, sorts both halves recursively, and zips them back together in a single linear pass — guaranteeing $\\Theta(n \\log n)$ in best, average, AND worst cases.',
-        tinyExample: 'Merging two sorted 4-item halves takes between $4$ (best) and $4 + 4 - 1 = 7$ (worst) comparisons.',
+        whyItExists:
+          'When worst-case performance and stability are non-negotiable (e.g., sorting massive external files or database tables), Mergesort guarantees zero $\\Theta(n^2)$ blowups regardless of input order.',
+        howItWorks: [
+          '**Guaranteed Balanced Tree:** Splitting blindly at `mid = n // 2` always gives depth $\\lceil \\log_2 n \\rceil$ with $\\Theta(n)$ merge work per level $\\implies \\Theta(n \\log n)$ always.',
+          '**Exact Merge Comparisons:** Merging two sorted arrays of sizes $m$ and $k$ takes at least $\\min(m, k)$ comparisons and at most $m + k - 1$ comparisons.',
+          '**Space & Stability:** Stable (using `L[i] <= R[j]`), but requires $\\Theta(n)$ auxiliary scratch buffer on arrays.',
+        ],
+        tinyExample:
+          'Merging two sorted 4-item halves takes at least $4$ comparisons (one half drains first) and at most $4 + 4 - 1 = 7$ comparisons (alternating picks).',
+        howItConnects:
+          'Prime **2027 GATE DA Sleeping Giant** — untested directly in 2024–2026 and the only core sort that is simultaneously stable and worst-case $O(n \\log n)$.',
+        prerequisiteTerms: [
+          'Divide-and-Conquer',
+          'Asymptotic Complexity (Big-O, Ω, Θ)',
+        ],
       },
       {
         term: 'Cross-Inversion Batch Count',
         symbol: '$\\text{inv} \\mathrel{+}= (\\text{mid} - i + 1)$',
+        category: 'Python & DSA',
         plainEnglish:
           'While merging sorted `L` and `R`, whenever `R[j] < L[i]`, you know `R[j]` is smaller than `L[i]` AND every element after `L[i]` in `L` — letting you count an entire batch of inversions in one $O(1)$ subtraction!',
-        tinyExample: 'Merging `L = [3, 4, 5]` and `R = [1, 2]`: `1 < 3` adds $+3$ and `2 < 3` adds $+3$ ($6$ cross-inversions).',
+        whyItExists:
+          'Counting inversions with nested loops takes $O(n^2)$ time (useless for $n = 10^6$); piggybacking on Mergesort’s `merge()` counts all inversions across a million items in $O(n \\log n)$.',
+        howItWorks: [
+          '**Total Decomposition:** Total inversions $=$ inversions inside `L` $+$ inversions inside `R` $+$ cross-inversions between `L` and `R`.',
+          '**$O(1)$ Batch Trigger:** Because `L` is already sorted ascending, `R[j] < L[i]` guarantees `R[j]` is strictly smaller than all remaining elements `L[i..mid]`, adding `len(L) - i` ($= \\text{mid} - i + 1$) at once!',
+          '**Tie Guard:** Only trigger on strict `<` (`R[j] < L[i]`), never `<=`, because equal elements do NOT form an inversion.',
+        ],
+        tinyExample:
+          'Merging `L = [3, 4, 5]` and `R = [1, 2]`: `1 < 3` adds $+3$ (beats `3, 4, 5`) and `2 < 3` adds $+3$ (beats `3, 4, 5`), totaling $6$ cross-inversions in two $O(1)$ additions.',
+        howItConnects:
+          'Directly speeds up the inversion-count problem from **GATE DA 2026 Q.58** from $O(n^2)$ to $O(n \\log n)$ and computes Kendall’s $\\tau$ in ML.',
+        prerequisiteTerms: ['Mergesort'],
       },
       {
         term: 'Auxiliary Space vs. In-Place Sort',
         symbol: '$O(n) \\text{ vs. } O(\\log n)\\text{ stack}$',
+        category: 'Python & DSA',
         plainEnglish:
           'Standard array Mergesort needs an $O(n)$ temporary scratch array during `merge()`, so it is NOT in-place; in-place Quicksort uses zero scratch array, needing only $O(\\log n)$ average (or $O(n)$ worst-case) call-stack frames.',
-        tinyExample: 'Do not say Mergesort uses $O(\\log n)$ extra space — its merge scratch buffer always takes $\\Theta(n)$!',
+        whyItExists:
+          'Sorting billions of records in tight RAM depends heavily on extra working memory — distinguishing auxiliary scratch arrays from recursion stack frames avoids classic space-complexity traps.',
+        howItWorks: [
+          '**Auxiliary Space:** Extra memory allocated *beyond* the input array itself, including both scratch buffers AND recursion call-stack frames.',
+          '**Mergesort Space:** Needs $\\Theta(n)$ temporary merge array $+ O(\\log n)$ call stack $= \\Theta(n)$ auxiliary space (NOT $O(\\log n)$!).',
+          '**Quicksort Space:** Uses $O(1)$ extra array variables, so its auxiliary space equals its recursion stack depth: $O(\\log n)$ average, $O(n)$ worst case.',
+        ],
+        tinyExample:
+          'Do not say Mergesort uses $O(\\log n)$ extra space or Quicksort uses $O(1)$ extra space — Mergesort’s scratch buffer is $\\Theta(n)$ and recursive Quicksort’s stack is $O(\\log n)$ average / $O(n)$ worst!',
+        howItConnects:
+          'High-frequency GATE DA MSQ trap comparing Mergesort, Quicksort, and elementary $O(1)$-space sorts side-by-side.',
+        prerequisiteTerms: ['Mergesort', 'Quicksort & Pivot'],
       },
       {
         term: 'Quicksort & Pivot',
         symbol: '$T(k) + T(n - k - 1) + \\Theta(n)$',
+        category: 'Python & DSA',
         plainEnglish:
           'Quicksort picks one element as the **pivot**, rearranges the array so smaller items sit on the pivot’s left and larger items on its right, and then recursively sorts the two sides of sizes $k$ and $n - k - 1$.',
-        tinyExample: 'With last-element pivot on already-sorted `[60, 70, 80, 90, 100]`, every split is $(n-1, 0)$ — $\\Theta(n^2)$ time yet $0$ swaps!',
+        whyItExists:
+          'Quicksort is often the fastest practical general-purpose sort because it operates in-place with excellent CPU cache locality — provided pivots avoid lopsided splits.',
+        howItWorks: [
+          '**One Element Locked Per Call:** After partitioning, the pivot sits in its exact final sorted slot, leaving subproblems of sizes $k$ and $n - k - 1$.',
+          '**Best/Balanced Split:** Splits near $n/2$ give $T(n) = 2T(n/2) + \\Theta(n) = \\Theta(n \\log n)$.',
+          '**Worst-Case Collapse:** Picking the min or max element every time (e.g., first/last pivot on already-sorted or all-equal input) creates $(n-1, 0)$ splits $\\implies T(n) = T(n-1) + \\Theta(n) = \\Theta(n^2)$!',
+        ],
+        tinyExample:
+          'With last-element pivot on already-sorted `[60, 70, 80, 90, 100]`, every split is $(n-1, 0)$ — taking $\\Theta(n^2)$ comparisons yet performing $0$ swaps!',
+        howItConnects:
+          'Directly tested in **GATE DA 2024 Q.30** (Quicksort swaps on a sorted array = 0) and **GATE DA 2026 Q.15**.',
+        prerequisiteTerms: [
+          'Divide-and-Conquer',
+          'Asymptotic Complexity (Big-O, Ω, Θ)',
+        ],
       },
       {
         term: 'Partitioning (Lomuto / Hoare)',
         symbol: '$\\Theta(n)\\text{ in-place pass}$',
+        category: 'Python & DSA',
         plainEnglish:
           'Partitioning is the linear-time subroutine inside Quicksort that sweeps pointers across the subarray to place the pivot in its exact final sorted home — and its long-range swaps are what make in-place Quicksort **unstable**.',
-        tinyExample: 'Lomuto partition on `[4_a, 4_b, 1]` around pivot `1` swaps `4_a` and `1` into `[1, 4_b, 4_a]`.',
+        whyItExists:
+          'Partitioning does all the actual element rearrangement in Quicksort using only two pointers and $O(1)$ extra memory in a single $\\Theta(n)$ scan.',
+        howItWorks: [
+          '**Lomuto Partition:** Picks `A[hi]` as pivot and scans `j` left-to-right, swapping any `A[j] <= pivot` into the growing left zone; ends by swapping `pivot` into slot `i + 1`.',
+          '**Hoare Partition:** Scans two pointers inward from both ends, swapping inversions across the pivot (fewer swaps on average, ~3x faster).',
+          '**Instability Source:** Swapping elements across large gaps jumps equal keys over one another, destroying their original arrival order.',
+        ],
+        tinyExample:
+          'Lomuto partition on `[4_a, 4_b, 1]` around pivot `1` places `1` at index `0` by swapping `4_a <-> 1`, producing `[1, 4_b, 4_a]` — proving Quicksort is unstable.',
+        howItConnects:
+          'Explains **GATE DA 2024 Q.30** swap counts and why in-place Quicksort is never stable.',
+        prerequisiteTerms: ['Quicksort & Pivot'],
       },
       {
         term: 'Randomized Quicksort',
         symbol: '$T(n) = \\frac{1}{n}\\sum_{k=0}^{n-1}[T(k)+T(n-k-1)] + \\Theta(n)$',
+        category: 'Python & DSA',
         plainEnglish:
           'Picking the pivot uniformly at random defeats adversarial sorted inputs: each rank $k \\in \\{0,\\dots,n-1\\}$ occurs with probability $1/n$, guaranteeing $\\Theta(n \\log n)$ expected time on EVERY input.',
-        tinyExample: 'Even a constant $1:9$ split at every level still stays $\\Theta(n \\log n)$!',
+        whyItExists:
+          'Deterministic Quicksort can be forced into $\\Theta(n^2)$ by a sorted or crafted input; randomizing the pivot makes bad worst-case inputs impossible to engineer in advance.',
+        howItWorks: [
+          '**Exact Expected Recurrence:** Each of the $n$ elements is equally likely ($1/n$) to be chosen as pivot of rank $k$, giving $T(n) = \\frac{1}{n}\\sum_{k=0}^{n-1}[T(k) + T(n-k-1)] + O(n) = \\frac{2}{n}\\sum_{k=0}^{n-1} T(k) + O(n)$.',
+          '**Robust Balance:** Even a constant lopsided $1:9$ split at every level still stays $\\Theta(n \\log n)$!',
+          '**Worst Case Still Exists:** Randomization makes $\\Theta(n \\log n)$ the *expected* time on every input, though the theoretical worst-case (unluckiest coin flips) remains $\\Theta(n^2)$.',
+        ],
+        tinyExample:
+          'Even if random pivots only ever land in the middle $80\\%$ (giving $1:9$ splits), tree depth stays $\\log_{10/9} n = \\Theta(\\log n)$ and total time stays $\\Theta(n \\log n)$!',
+        howItConnects:
+          'Exact recurrence formula tested verbatim in **GATE DA 2026 Q.15**!',
+        prerequisiteTerms: [
+          'Quicksort & Pivot',
+          'Mean (Expected Value), Variance & Standard Deviation',
+          'Summation Notation (Sigma)',
+        ],
       },
       {
         term: 'Stable Sort (Tie-Breaking Rule)',
         symbol: '$\\texttt{L[i] <= R[j]} \\implies \\text{pick } \\texttt{L[i]}$',
+        category: 'Python & DSA',
         plainEnglish:
           'A sorting algorithm stays stable when equal keys preserve their original left-to-right order; in Mergesort, choosing the left element on ties (`<=`) guarantees stability, while strict `<` would break it.',
-        tinyExample: 'Among the 5 core GATE DA sorts, only **Mergesort** is simultaneously comparison-based, stable, and $O(n \\log n)$ worst-case.',
+        whyItExists:
+          'A single flipped character (`<` instead of `<=`) inside a `merge()` loop silently destroys stability and breaks multi-key sorting pipelines.',
+        howItWorks: [
+          '**Left-First Tie Rule:** Every item in `L` originally appeared strictly before every item in `R`, so writing `if L[i] <= R[j]` always outputs `L`’s copy first on ties.',
+          '**GATE 5-Sort Stability Map:** **Stable:** Insertion, Bubble, Mergesort. **Unstable:** Selection, in-place Quicksort (and Heapsort).',
+        ],
+        tinyExample:
+          'Among the 5 core GATE DA sorts, **Mergesort** is the ONLY algorithm that is simultaneously comparison-based, stable, and guaranteed $O(n \\log n)$ worst-case.',
+        howItConnects:
+          'Decisive tie-breaker on GATE DA algorithm-selection MSQs comparing Mergesort vs Quicksort vs Selection Sort.',
+        prerequisiteTerms: ['Mergesort', 'Partitioning (Lomuto / Hoare)'],
       },
       {
         term: 'Comparison Decision Tree',
         symbol: '$L \\ge n! \\implies 2^H \\ge n!$',
+        category: 'Python & DSA',
         plainEnglish:
           'Think of any pairwise comparison sort as a giant binary game of 20 Questions where each node asks `a < b?` and each of the $n!$ input orderings must end up at its own unique leaf.',
-        tinyExample: 'For $n = 3$ ($3! = 6$ permutations), $2^H \\ge 6$ forces tree height $H \\ge 3$ comparisons.',
+        whyItExists:
+          'Proving that *no future genius* can ever invent an $O(n)$ comparison sort requires a universal geometric model that captures every possible comparison-based algorithm at once.',
+        howItWorks: [
+          '**Internal Nodes = Comparisons:** Each yes/no test `A[i] <= A[j]` branches left or right (a binary tree).',
+          '**Leaves = Output Permutations:** All $n!$ possible input permutations require distinct re-orderings, so the tree MUST have at least $L \\ge n!$ leaves.',
+          '**Height = Worst-Case Comparisons:** A binary tree of height $H$ has at most $2^H$ leaves, forcing $2^H \\ge L \\ge n!$.',
+        ],
+        tinyExample:
+          'For $n = 3$ elements ($3! = 6$ permutations), $2^H \\ge 6$ forces tree height $H \\ge \\lceil \\log_2 6 \\rceil = 3$ worst-case comparisons.',
+        howItConnects:
+          'Directly proves the $\\Omega(n \\log n)$ lower bound and solves exact minimum-comparison NAT questions for small $n$.',
+        prerequisiteTerms: ['Factorial'],
       },
       {
         term: 'Comparison Sorting Lower Bound',
         symbol: '$H_{\\min}(n) \\ge \\lceil \\log_2(n!) \\rceil = \\Omega(n \\log n)$',
+        category: 'Python & DSA',
         plainEnglish:
           'Because a binary tree with at least $n!$ leaves must have height at least $\\lceil \\log_2(n!) \\rceil$, NO comparison-based sorting algorithm — deterministic or randomized — can ever beat $\\Omega(n \\log n)$ worst-case comparisons.',
-        tinyExample: 'For $n = 5$ ($5! = 120$), since $2^6 = 64 < 120 \\le 128 = 2^7$, at least $7$ worst-case comparisons are mandatory.',
+        whyItExists:
+          'Tells algorithm designers immediately that Mergesort and randomized Quicksort are asymptotically optimal for comparison sorting, so beating $O(n \\log n)$ requires extra assumptions about the keys (like bounded integers).',
+        howItWorks: [
+          '**Exact Minimum Comparisons:** Always compute $\\lceil \\log_2(n!) \\rceil$ for small $n$ (via $2^{H-1} < n! \\le 2^H$).',
+          '**Stirling / Half-Product Proof:** Since $n! \\ge (n/2)^{n/2}$, taking $\\log_2$ gives $\\log_2(n!) \\ge \\frac{n}{2}\\log_2(n/2) = \\Omega(n \\log n)$.',
+          '**Scope Caveat:** Applies ONLY to comparison-based sorting (not non-comparison methods like Counting/Radix sort on bounded keys) and bounds the *worst* and *average* case (not best case!).',
+        ],
+        tinyExample:
+          'For $n = 5$ ($5! = 120$), since $2^6 = 64 < 120 \\le 128 = 2^7$, EVERY comparison sort must perform at least $7$ comparisons in the worst case.',
+        howItConnects:
+          'Classic GATE DA theoretical NAT & MSQ staple tying together binary tree height bounds (Ch.1), factorials, and optimal sorting.',
+        prerequisiteTerms: [
+          'Comparison Decision Tree',
+          'Factorial',
+          'Asymptotic Complexity (Big-O, Ω, Θ)',
+        ],
       },
     ],
     generatorId: 'sort-swaps-gen',

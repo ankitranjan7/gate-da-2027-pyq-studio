@@ -34,75 +34,186 @@ export const MODULE_15_CHAPTERS: ChapterData[] = [
     glossary: [
       {
         term: 'Unsupervised Learning & Clustering',
+        category: 'Machine Learning',
         plainEnglish:
           'Unlike supervised learning, unsupervised clustering receives no class labels $y$ at all — its job is to group similar observations together so points inside the same cluster sit close while different clusters stay well separated.',
+        whyItExists:
+          'Labeling millions of customer profiles, sensor logs, or documents by hand is costly or impossible; clustering discovers natural latent groups purely from feature similarity.',
+        howItWorks: [
+          '**Zero Target Labels:** Input is strictly $\\{x_1, \\dots, x_n\\} \\subset \\mathbb{R}^d$ (no $y_i$); there is no single ground-truth accuracy metric without external labels.',
+          '**Two Main Families:** **Partitional** clustering ($k$-Means, $k$-Medoids) requires choosing $k$ upfront, whereas **Hierarchical** clustering grows a full nested merge tree across every $k = n \\dots 1$.',
+        ],
         tinyExample: 'Grouping $4$ highway shops at $\\{1, 3, 9, 11\\}$ into two delivery zones $\\{1, 3\\}$ and $\\{9, 11\\}$ with zero pre-assigned labels.',
+        howItConnects:
+          'Sets up $k$-Means, $k$-Medoids, and Hierarchical Linkage tested across **GATE DA 2024 Q.19, 2024 Q.42, 2025 Q.30, and 2026 Q.36**.',
       },
       {
         term: 'Within-Cluster Sum of Squares (WCSS / k-Means Objective)',
         symbol: '$J = \\sum_{j=1}^k \\sum_{x \\in C_j} \\|x - \\mu_j\\|_2^2$',
+        category: 'Machine Learning',
         plainEnglish:
           'WCSS is the energy score k-Means tries to shrink: for every point, measure its squared Euclidean distance to its own cluster center $\\mu_j$, then add them all up. Tighter, more compact clusters produce a smaller WCSS.',
+        whyItExists:
+          'Clustering needs a concrete mathematical score to optimize rather than vague visual intuition; WCSS turns “compact spherical groups” into a clean sum-of-squares objective.',
+        howItWorks: [
+          '**Symbol Decoding:** $C_j$ = set of points assigned to cluster $j$, $\\mu_j$ = cluster $j$’s center, and $\\|x - \\mu_j\\|_2^2$ = squared Euclidean distance.',
+          '**Monotone Decay:** As $k$ grows from $1$ to $n$, optimal WCSS strictly decreases until $J = 0$ at $k = n$ (every point is its own cluster), so raw WCSS cannot pick $k$ without an Elbow check.',
+        ],
         tinyExample: 'For $C_1=\\{0,2\\}$ ($\\mu_1=1$) and $C_2=\\{6\\}$ ($\\mu_2=6$), $\\text{WCSS} = 1^2 + 1^2 + 0^2 = 2$.',
+        howItConnects:
+          'Directly explains why Lloyd’s algorithm uses arithmetic means and why $k$-Means always terminates in finitely many steps.',
+        prerequisiteTerms: ['Unsupervised Learning & Clustering', 'Vector, Norm & Dot Product', 'Summation Notation (Sigma)'],
       },
       {
         term: 'Centroid & Lloyd’s Algorithm',
         symbol: '$\\mu_j = \\frac{1}{|C_j|} \\sum_{x \\in C_j} x$',
+        category: 'Machine Learning',
         plainEnglish:
           'A centroid is the arithmetic average (center of mass) of a cluster’s points — it does not have to be an actual data point. Lloyd’s algorithm alternates two steps: assign each point to its closest centroid, then move each centroid to the new cluster mean, until nothing changes.',
+        whyItExists:
+          'Testing all $k^n$ partitions to globally minimize WCSS is NP-hard; Lloyd’s alternating coordinate-descent loop drops WCSS rapidly in $O(nkd)$ time per iteration.',
+        howItWorks: [
+          '**Step 1 (Assignment):** Assign every point $x$ to $\\arg\\min_j \\|x - \\mu_j\\|_2^2$ (strictly lowers or preserves $J$).',
+          '**Step 2 (Update):** Recompute $\\mu_j = \\frac{1}{|C_j|}\\sum_{x \\in C_j} x$ (the unique minimizer of squared Euclidean deviation inside $C_j$).',
+          '**Guaranteed Halting:** Because $J$ never rises and only finitely many partitions of $n$ points exist, Lloyd’s algorithm ALWAYS converges in finitely many iterations.',
+        ],
         tinyExample: 'The centroid of $\\{1, 3\\}$ is $\\mu = 2$, even though no shop sits at mile marker $2$.',
+        howItConnects:
+          'Standard hand-trace algorithm for $k$-Means iterations and contrasted against $k$-Medoids in **GATE DA 2026 Q.23**.',
+        prerequisiteTerms: ['Within-Cluster Sum of Squares (WCSS / k-Means Objective)', 'Mean (Expected Value), Variance & Standard Deviation'],
       },
       {
         term: 'Voronoi Cell & Convexity',
         symbol: '$\\lambda x_a + (1-\\lambda)x_b \\in C_j$',
+        category: 'Machine Learning',
         plainEnglish:
           'In converged Euclidean k-Means, each cluster occupies a Voronoi cell bounded by straight perpendicular bisectors between centroids. Because intersecting flat half-spaces always produces a convex polygon, the entire straight line segment between any two points in Cluster $j$ stays inside Cluster $j$.',
+        whyItExists:
+          'Knowing that $k$-Means clusters are always convex polygons immediately reveals both a powerful geometric invariant (midpoints stay in the same cluster!) and $k$-Means’ blind spot (it fails on concentric rings or crescents).',
+        howItWorks: [
+          '**Linear Half-Space Proof:** $\\|x - \\mu_j\\|_2^2 \\le \\|x - \\mu_m\\|_2^2$ cancels $\\|x\\|_2^2$ on both sides, leaving linear inequalities whose intersection is strictly convex.',
+          '**Convex Combination Test:** For any $x_a, x_b \\in C_j$ and any $0 \\le \\lambda \\le 1$, $\\lambda x_a + (1 - \\lambda)x_b$ MUST also belong to $C_j$.',
+        ],
         tinyExample: 'If $[1,1]^T$ and $[-1,1]^T$ both lie in Cluster 3, their midpoint $[0,1]^T$ is mathematically forced into Cluster 3 too.',
+        howItConnects:
+          'Directly solves **GATE DA 2024 Q.19** ($k$-Means convex combination membership test) in 5 seconds!',
+        prerequisiteTerms: ['Centroid & Lloyd’s Algorithm', 'Vector, Norm & Dot Product'],
       },
       {
         term: 'Local vs. Global Optimum in k-Means',
+        category: 'Machine Learning',
         plainEnglish:
           'Every step of Lloyd’s algorithm lowers (or keeps equal) the WCSS, so it always halts in finitely many steps — yet because WCSS is non-convex, a poor starting choice of centroids can trap it in a suboptimal local minimum.',
+        whyItExists:
+          'Prevents the classic misconception that “converges in finite steps” means “finds the globally optimal clustering”—explaining why practitioners run multiple random restarts or $k$-Means++.',
+        howItWorks: [
+          '**Convergence $\\neq$ Global Optimality:** Lloyd’s algorithm guarantees a **local** minimum of WCSS, never the global minimum.',
+          '**Initialization Sensitivity:** Different random initial seeds can converge to completely different clusterings and different final WCSS scores.',
+        ],
         tinyExample: 'On $4$ corners of a wide rectangle, bad initial centers on the short sides can freeze in a worse WCSS than starting along the long sides.',
+        howItConnects:
+          'High-frequency conceptual statement in GATE DA $k$-Means MSQs testing initialization sensitivity vs. convergence.',
+        prerequisiteTerms: ['Within-Cluster Sum of Squares (WCSS / k-Means Objective)', 'Centroid & Lloyd’s Algorithm'],
       },
       {
         term: 'k-Medoids (PAM) & Exemplar Constraint',
         symbol: '$m_j \\in C_j \\subset \\mathcal{D}$',
+        category: 'Machine Learning',
         plainEnglish:
           'k-Medoids works like k-Means except every cluster center $m_j$ MUST be an actual data point from the dataset, minimizing unsquared dissimilarity $\\sum d(x, m_j)$. That makes it immune to extreme outliers and compatible with any arbitrary distance matrix.',
+        whyItExists:
+          'One billionaire income outlier drags a $k$-Means arithmetic average far away from normal points, and non-Euclidean data (like text edit distance or categorical rows) has no meaningful “average”; $k$-Medoids solves both by picking real exemplars.',
+        howItWorks: [
+          '**Actual-Point Rule:** Center $m_j$ must be an existing member of dataset $\\mathcal{D}$ (never a synthetic midpoint).',
+          '**Outlier Robustness:** Minimizing unsquared $L_1$ or arbitrary $d(x, m_j)$ behaves like a median rather than a squared-error mean, resisting extreme outliers.',
+        ],
         tinyExample: 'On incomes $\\{1, 2, 3, 100\\}$, k-Means gets dragged to $26.5$, while the k-Medoid stays calmly at $2$ (or $3$).',
+        howItConnects:
+          'Directly tested in **GATE DA 2026 Q.23** contrasting $k$-Medoids vs. $k$-Means robustness and exemplar properties.',
+        prerequisiteTerms: ['Centroid & Lloyd’s Algorithm', 'Manhattan ($L_1$) vs. Euclidean ($L_2$) Distance'],
       },
       {
         term: 'Manhattan ($L_1$) vs. Euclidean ($L_2$) Distance',
         symbol: '$d_{L_1} = \\sum |x_r - y_r| \\text{ vs. } d_{L_2} = \\sqrt{\\sum (x_r - y_r)^2}$',
+        category: 'Machine Learning',
         plainEnglish:
           'Euclidean distance measures straight-line ("as the crow flies") separation, while Manhattan distance adds up axis-aligned block steps like driving along a city grid. Always check which metric the GATE stem asks for!',
+        whyItExists:
+          'Clustering and $k$-NN depend entirely on how “closeness” is defined—and swapping $L_1$ for $L_2$ changes pairwise distance rankings, tie-breakers, and hierarchical merge order.',
+        howItWorks: [
+          '**$L_1$ (City-Block) Formula:** Sum absolute coordinate gaps $\\sum_{r=1}^d |x_r - y_r|$ (always an integer on integer coordinates!).',
+          '**$L_2$ (Euclidean) Formula:** $\\sqrt{\\sum_{r=1}^d (x_r - y_r)^2}$; note $d_{L_2}(x, y) \\le d_{L_1}(x, y) \\le \\sqrt{d}\\, d_{L_2}(x, y)$.',
+        ],
         tinyExample: 'Between $(1,3,2)$ and $(2,1,3)$, $d_{L_1} = 1+2+1 = 4$, whereas $d_{L_2} = \\sqrt{1+4+1} = \\sqrt{6}$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2026 Q.36** (3D Manhattan $L_1$ hierarchical linkage) vs. **2024 Q.42 / 2025 Q.30** ($L_2$ Euclidean linkage).',
+        prerequisiteTerms: ['Vector, Norm & Dot Product', 'Summation Notation (Sigma)'],
       },
       {
         term: 'Agglomerative Hierarchical Clustering',
+        category: 'Machine Learning',
         plainEnglish:
           'Instead of choosing $k$ up front, agglomerative clustering starts with every data point in its own 1-element cluster and greedily merges the two closest clusters $n - 1$ times until everything unites into one big tree.',
+        whyItExists:
+          'When you don’t know the right number of clusters $k$ beforehand, building the full bottom-up hierarchy lets you inspect structure at every scale and slice the tree at any desired $k$ afterward.',
+        howItWorks: [
+          '**Bottom-Up Merge Loop:** Start with $n$ singleton clusters; at each step find the smallest inter-cluster distance, merge those two clusters, and update distances using the chosen linkage rule.',
+          '**Exact Merge Count:** Always performs exactly $n - 1$ merges (going from $n$ clusters down to $1$), with no random initialization—deterministic modulo ties.',
+        ],
         tinyExample: 'On $5$ objects $\\{A,B,C,D,E\\}$, agglomerative clustering always performs exactly $5 - 1 = 4$ merges.',
+        howItConnects:
+          'Tested in three consecutive years (**GATE DA 2024 Q.42, 2025 Q.30, 2026 Q.36**) via small distance-matrix hand traces.',
+        prerequisiteTerms: ['Unsupervised Learning & Clustering', 'Manhattan ($L_1$) vs. Euclidean ($L_2$) Distance'],
       },
       {
         term: 'Single, Complete & Average Linkage',
         symbol: '$\\min d,\\; \\max d,\\; \\frac{1}{|A||B|}\\sum d$',
+        category: 'Machine Learning',
         plainEnglish:
           'These three rules decide how to measure distance between two multi-point clusters $A$ and $B$: Single picks the closest pair (creating long chains), Complete picks the farthest pair (creating tight compact balls), and Average averages all $|A|\\cdot|B|$ cross-pairs.',
+        whyItExists:
+          'Once two points merge into a cluster, you need a crisp rule to compute distances between multi-point sets—and each rule creates dramatically different cluster shapes and outlier sensitivity.',
+        howItWorks: [
+          '**Single Linkage ($\\min_{a\\in A, b\\in B} d(a,b)$):** Can separate non-convex shapes (like rings) but suffers from the **chaining effect** (one noisy bridge merges two separate clouds).',
+          '**Complete Linkage ($\\max_{a\\in A, b\\in B} d(a,b)$):** Forces compact spherical clusters (no chaining), yet is sensitive to extreme outliers.',
+          '**Average Linkage (UPGMA):** Exact unweighted average $\\frac{1}{|A||B|}\\sum_{a\\in A, b\\in B} d(a,b)$ across ALL cross-pairs (wait: weight by cluster sizes when updating incrementally!).',
+        ],
         tinyExample: 'For $A=\\{0,2\\}$ and $B=\\{7,10\\}$, Single $= 5$, Complete $= 10$, and Average $= (7+10+5+8)/4 = 7.5$.',
+        howItConnects:
+          'Core numerical engine behind **GATE DA 2024 Q.42, 2025 Q.30, and 2026 Q.36** hierarchical clustering traces.',
+        prerequisiteTerms: ['Agglomerative Hierarchical Clustering'],
       },
       {
         term: 'Dendrogram & Merge Height',
+        category: 'Machine Learning',
         plainEnglish:
           'A dendrogram is the upside-down tree recording every merge in hierarchical clustering, where the vertical height of each horizontal bar equals the inter-cluster distance at that merge. Slicing horizontally at any height immediately gives $k$ clusters.',
+        whyItExists:
+          'Turns a sequence of $n - 1$ matrix merges into a single readable visual map showing both *which* items joined and *how dissimilar* they were when forced together.',
+        howItWorks: [
+          '**Height Monotonicity:** Under Single, Complete, and Average linkage, merge heights satisfy $h_1 \\le h_2 \\le \\dots \\le h_{n-1}$ (never drop downward—no dendrogram inversions!).',
+          '**Horizontal Cut Rule:** Drawing a horizontal line across the dendrogram that crosses $k$ vertical branches partitions the dataset into exactly $k$ clusters.',
+        ],
         tinyExample: 'For Single, Complete, and Average linkage, merge heights never decrease as you move up the dendrogram (no inversions).',
+        howItConnects:
+          'Visual output of agglomerative traces and tested whenever GATE asks for cluster sets at a given merge step or threshold height.',
+        prerequisiteTerms: ['Agglomerative Hierarchical Clustering', 'Single, Complete & Average Linkage'],
       },
       {
         term: 'Single-Linkage ↔ Kruskal’s MST Equivalence',
+        category: 'Machine Learning',
         plainEnglish:
           'Every time Single-Linkage merges the two clusters with the shortest cross-edge, it picks the exact same edge that Kruskal’s Minimum Spanning Tree algorithm adds! Cutting a Single-Linkage tree into $k$ clusters equals deleting the $k - 1$ heaviest MST edges.',
+        whyItExists:
+          'Rewriting $5 \\times 5$ distance matrices four times under exam pressure invites silly copying mistakes; recognizing Kruskal’s MST equivalence lets you trace Single-Linkage in one sorted edge pass.',
+        howItWorks: [
+          '**Identical Greedy Rule:** Kruskal adds the shortest edge connecting two distinct components; Single-Linkage merges the two clusters sharing the shortest cross-pair—they execute the exact same sequence of merges!',
+          '**$k$-Cluster Cut Shortcut:** Build the MST ($n - 1$ edges), delete the $k - 1$ longest edges, and the surviving $k$ connected components are your exact Single-Linkage clusters.',
+        ],
         tinyExample: 'To trace Single-Linkage on $5$ points, just sort all pairwise distances ascending and run Union-Find — no matrix rewriting needed!',
+        howItConnects:
+          'Unifies Module 10 Graph MSTs directly with Module 15 Single-Linkage traces and cross-topic synthesis in Module 17.',
+        prerequisiteTerms: ['Single, Complete & Average Linkage', 'Dendrogram & Merge Height'],
       },
     ],
     generatorId: 'pca-variance-gen',
@@ -637,72 +748,172 @@ export const MODULE_15_CHAPTERS: ChapterData[] = [
       {
         term: 'Dimensionality Reduction & PCA',
         symbol: '$\\mathbb{R}^d \\to \\mathbb{R}^k \\;(k < d)$',
+        category: 'Machine Learning',
         plainEnglish:
           'PCA compresses a $d$-dimensional cloud into $k$ clean orthogonal coordinates by keeping the directions where the data spreads out the most and discarding the flat directions that mostly carry noise.',
+        whyItExists:
+          'High-dimensional datasets suffer from correlated redundant features, slow training, and the curse of dimensionality; PCA rotates the axes to capture maximum signal in far fewer dimensions—without needing any class labels.',
+        howItWorks: [
+          '**Two Equivalent Goals:** Maximizing total projected variance along $k$ orthonormal directions is mathematically **identical** to minimizing average squared reconstruction error!',
+          '**Unsupervised Nature:** PCA looks purely at feature covariance $S$ (ignoring $y$), unlike Fisher LDA which uses class labels.',
+        ],
         tinyExample: 'Projecting a flat tilted 3D pancake onto its 2D plane keeps almost $100\\%$ of the variance using only $k = 2$ coordinates.',
+        howItConnects:
+          'Tested across **GATE DA 2025 Q.60** and **2026 Q.11 / Q.52 / Q.65** combining covariance eigenvalues, centering matrices, and orthogonality.',
+        prerequisiteTerms: ['Vector, Norm & Dot Product', 'Eigenvalue & Eigenvector'],
       },
       {
         term: 'Mean Centering & Centering Matrix',
         symbol: '$H = I_n - \\frac{1}{n}\\mathbf{1}\\mathbf{1}^T$',
+        category: 'Machine Learning',
         plainEnglish:
           'Before running PCA, you subtract the sample mean $\\bar{x}$ from every point so the cloud sits right over the origin. Multiplying data rows $X$ on the left by $H$ performs this centering in one matrix step ($\\tilde{X} = HX$).',
+        whyItExists:
+          'If a cloud floats far away from the origin (like around $(100, 100)$), uncentered $\\frac{1}{n}X^T X$ points its top axis straight toward the cloud’s offset instead of its true direction of spread.',
+        howItWorks: [
+          '**Symbol Decoding:** $I_n$ = $n \\times n$ identity, $\\mathbf{1} = [1, \\dots, 1]^T \\in \\mathbb{R}^n$, so $\\frac{1}{n}\\mathbf{1}\\mathbf{1}^T$ replaces every row with the column mean vector $\\bar{x}^T$, and $HX = X - \\mathbf{1}\\bar{x}^T$.',
+          '**Covariance Shortcut:** Centered sample covariance writes compactly as $S = \\frac{1}{n}\\tilde{X}^T\\tilde{X} = \\frac{1}{n}X^T H^T H X = \\frac{1}{n}X^T H X$.',
+        ],
         tinyExample: 'Centering $(10,10), (11,11), (12,12)$ shifts them to $(-1,-1), (0,0), (1,1)$ so the offset $(11,11)$ does not hijack PC1.',
+        howItConnects:
+          'Directly tested twice in **GATE DA 2026 Q.52 & Q.65** through the centering matrix $H$’s trace, powers, and Rayleigh maximum.',
+        prerequisiteTerms: ['Matrix as a Linear Transformation', 'Mean (Expected Value), Variance & Standard Deviation'],
       },
       {
         term: 'Idempotent Projection Matrix',
         symbol: '$H^T = H,\\; H^2 = H,\\; \\text{tr}(H) = n - 1$',
+        category: 'Machine Learning',
         plainEnglish:
           'Centering an already-centered dataset changes nothing, which is why $H^2 = H$ (idempotent). Because $H$ kills the all-ones vector ($H\\mathbf{1} = 0$) and leaves every zero-sum vector intact, its eigenvalues are one $0$ and $(n - 1)$ ones.',
+        whyItExists:
+          'Recognizing $H$ as an orthogonal projection lets you read off its rank, trace, determinant, powers ($H^k = H$), and Rayleigh quotient in 2 seconds without multiplying $n \\times n$ matrices.',
+        howItWorks: [
+          '**Exact Spectrum of $H$:** Eigenvalue $0$ (multiplicity $1$, eigenvector $\\mathbf{1}$) and eigenvalue $1$ (multiplicity $n - 1$, all vectors $v \\perp \\mathbf{1}$).',
+          '**Four Instant Invariants:** $H^k = H$ for all $k \\ge 1$, $\\det(H) = 0$ (singular), $\\text{rank}(H) = \\text{tr}(H) = n - 1$, and $\\max_{\\|x\\|=1} x^T H x = 1$.',
+        ],
         tinyExample: 'For $n = 5$, $\\text{tr}(H) = 4$, $\\det(H) = 0$, and $\\max_{\\|x\\|=1} x^T H x = \\lambda_{\\max}(H) = 1$.',
+        howItConnects:
+          'Directly solves **GATE DA 2026 Q.52** and **2026 Q.65** and reappears in Module 17 synthesis (projection vs. orthogonal matrix trap).',
+        prerequisiteTerms: ['Mean Centering & Centering Matrix', 'Eigenvalue & Eigenvector'],
       },
       {
         term: 'Sample Covariance Matrix',
         symbol: '$S = \\frac{1}{n}\\tilde{X}^T \\tilde{X} \\in \\mathbb{R}^{d \\times d}$',
+        category: 'Machine Learning',
         plainEnglish:
           'Each diagonal entry $S_{jj}$ records the variance of feature $j$, while each off-diagonal entry $S_{ij}$ records how features $i$ and $j$ move together. Because $S$ is real symmetric and positive semi-definite, all its eigenvalues are real and non-negative ($\\lambda_j \\ge 0$).',
+        whyItExists:
+          'Individual feature variances alone miss diagonal correlations across features; the $d \\times d$ covariance matrix captures the complete ellipsoidal shape of a multivariate point cloud.',
+        howItWorks: [
+          '**PSD Proof:** For any $u \\in \\mathbb{R}^d$, $u^T S u = \\frac{1}{n}\\|\\tilde{X} u\\|_2^2 \\ge 0$ (variance of projection along $u$ can never be negative!).',
+          '**Total Variance Conservation:** $\\text{tr}(S) = \\sum_{j=1}^d S_{jj} = \\sum_{j=1}^d \\lambda_j$ — rotating into PCA axes rearranges spread without creating or destroying total variance.',
+        ],
         tinyExample: 'If $S = \\begin{bmatrix}5 & 3\\\\ 3 & 5\\end{bmatrix}$, total variance is $\\text{tr}(S) = 5 + 5 = 10$ and eigenvalues are $8$ and $2$.',
+        howItConnects:
+          'The exact matrix whose eigenvectors give PCA directions and whose eigenvalues give PCA variances.',
+        prerequisiteTerms: ['Mean Centering & Centering Matrix', 'Mean (Expected Value), Variance & Standard Deviation', 'Eigenvalue & Eigenvector'],
       },
       {
         term: 'Rayleigh Quotient',
         symbol: '$\\max_{\\|u\\|_2 = 1} u^T S u = \\lambda_{\\max}(S)$',
+        category: 'Machine Learning',
         plainEnglish:
           'Projecting centered data onto any unit direction $u$ gives empirical variance $u^T S u$. The Rayleigh Quotient theorem guarantees that sweeping $u$ over the unit sphere can never beat the largest eigenvalue $\\lambda_1$ — and hits $\\lambda_1$ exactly along the top eigenvector $v_1$.',
+        whyItExists:
+          'Turns a constrained multivariable calculus problem ($\\max u^T S u$ subject to $u^T u = 1$) into a single spectral lookup: the maximum is $\\lambda_{\\max}$ and the minimum is $\\lambda_{\\min}$.',
+        howItWorks: [
+          '**General Form:** For any real symmetric $A$ and nonzero $x$, $\\lambda_{\\min}(A) \\le \\frac{x^T A x}{x^T x} \\le \\lambda_{\\max}(A)$.',
+          '**Successive PCA Directions:** Restricting $u \\perp v_1$ lowers the ceiling to $\\lambda_2$ (achieved at $v_2$), continuing down to $\\lambda_d$.',
+        ],
         tinyExample: 'Even in $100$ dimensions, if $\\lambda_i = 100^{2-i}$, the maximum projected variance is immediately $\\lambda_1 = 100$.',
+        howItConnects:
+          'Directly solves **GATE DA 2025 Q.60** (max PCA projected variance) and **2026 Q.65** (max $x^T H x$ over unit vectors) in 10 seconds.',
+        prerequisiteTerms: ['Sample Covariance Matrix', 'Eigenvalue & Eigenvector'],
       },
       {
         term: 'Principal Component (Direction vs. Score)',
         symbol: '$S v_k = \\lambda_k v_k,\\; z_k = \\tilde{X} v_k$',
+        category: 'Machine Learning',
         plainEnglish:
           'The $k$-th principal direction $v_k$ is the unit eigenvector of $S$ for the $k$-th largest eigenvalue $\\lambda_k$, while the principal scores $z_k = \\tilde{X} v_k$ are the new uncorrelated coordinates of your samples along $v_k$ (having variance $\\lambda_k$).',
+        whyItExists:
+          'Separating the loading vector $v_k \\in \\mathbb{R}^d$ (an axis direction) from the projected score vector $z_k \\in \\mathbb{R}^n$ (sample coordinates along that axis) eliminates the most common dimension-mismatch error in PCA.',
+        howItWorks: [
+          '**Sign Ambiguity Is Harmless:** Both $+v_k$ and $-v_k$ are equally valid unit eigenvectors defining the exact same line and variance $\\lambda_k$.',
+          '**Zero Cross-Covariance:** Projected score columns $z_i$ and $z_j$ ($i \\neq j$) satisfy $\\text{Cov}(z_i, z_j) = v_i^T S v_j = \\lambda_j v_i^T v_j = 0$ (completely uncorrelated!).',
+        ],
         tinyExample: 'For $S = \\begin{bmatrix}2.5 & 2\\\\ 2 & 2.5\\end{bmatrix}$, PC1 points along $v_1 = \\frac{1}{\\sqrt{2}}[1, 1]^T$ with variance $\\lambda_1 = 4.5$.',
+        howItConnects:
+          'Core vocabulary for computing 1D/2D PCA projections and verifying uncorrelated reduced features.',
+        prerequisiteTerms: ['Sample Covariance Matrix', 'Rayleigh Quotient'],
       },
       {
         term: 'Orthogonality of Principal Components',
         symbol: '$v_i^T v_j = 0 \\;(\\theta = 90^\\circ)$',
+        category: 'Machine Learning',
         plainEnglish:
           'Because $S$ is real symmetric, the Spectral Theorem guarantees we can choose all principal directions mutually perpendicular ($90^\\circ$ apart) and unit-length, making the projected features completely uncorrelated.',
+        whyItExists:
+          'Perpendicular axes guarantee zero redundant overlap between PC1, PC2, ..., PC$k$ so every retained component adds genuinely new variance information.',
+        howItWorks: [
+          '**Spectral Theorem Guarantee:** Eigenvectors of any real symmetric matrix $S$ belonging to distinct eigenvalues are automatically orthogonal ($v_i^T v_j = 0$), and repeated eigenspaces admit an orthonormal basis.',
+          '**Angle Identity:** $\\cos\\theta = \\frac{v_i^T v_j}{\\|v_i\\|\\|v_j\\|} = 0 \\implies \\theta = 90^\\circ$ ($\\pi/2$ radians) for ANY distinct pair $(i, j)$!',
+        ],
         tinyExample: 'Reducing $100\\text{D}$ to $10\\text{D}$ via PCA always puts the 1st and 10th principal components at exactly $90^\\circ$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2026 Q.11** (exact angle between two distinct principal components).',
+        prerequisiteTerms: ['Principal Component (Direction vs. Score)', 'Vector, Norm & Dot Product'],
       },
       {
         term: 'Explained Variance Ratio (EVR)',
         symbol: '$\\text{EVR}_k = \\frac{\\sum_{i=1}^k \\lambda_i}{\\text{tr}(S)}$',
+        category: 'Machine Learning',
         plainEnglish:
           'EVR tells you what percentage of the dataset’s total spread survives when you keep only the top $k$ principal components. Remember the Trace Shortcut: $\\sum_{j=1}^d \\lambda_j = \\text{tr}(S)$, so you never need to compute tail eigenvalues just to get the denominator!',
+        whyItExists:
+          'Practitioners choose $k$ by setting a variance retention target (such as $\\ge 90\\%$ or $95\\%$); EVR gives the exact fraction retained by the top $k$ components.',
+        howItWorks: [
+          '**Numerator & Denominator:** Top-$k$ variance $= \\sum_{i=1}^k \\lambda_i$ (sorted $\\lambda_1 \\ge \\lambda_2 \\ge \\dots \\ge \\lambda_d \\ge 0$); total variance $= \\sum_{j=1}^d \\lambda_j = \\text{tr}(S)$.',
+          '**Complement Link:** Fraction of variance **lost** $= 1 - \\text{EVR}_k = \\frac{\\sum_{j=k+1}^d \\lambda_j}{\\text{tr}(S)}$.',
+        ],
         tinyExample: 'With eigenvalues $(7, 2, 1)$, keeping $k = 2$ components preserves $(7 + 2)/(7 + 2 + 1) = 90\\%$ of total variance.',
+        howItConnects:
+          'High-yield GATE NAT formula for choosing minimum $k$ to achieve a target percentage of explained variance.',
+        prerequisiteTerms: ['Sample Covariance Matrix', 'Summation Notation (Sigma)'],
       },
       {
         term: 'Reconstruction Error (PCA MSE)',
         symbol: '$\\text{MSE}_{\\text{recon}}(k) = \\sum_{j=k+1}^d \\lambda_j$',
+        category: 'Machine Learning',
         plainEnglish:
           'When you compress points to $k$ dimensions and then project back into $d$-dimensional space, the average squared distance you lost equals the exact sum of ALL discarded eigenvalues — no square root and not just $\\lambda_{k+1}$ alone.',
+        whyItExists:
+          'Measures exactly how faithfully a low-dimensional PCA compression reconstructs the original $d$-dimensional data points.',
+        howItWorks: [
+          '**Reconstruction Formula:** Reconstructed point is $\\hat{x}^{(i)} = \\bar{x} + \\sum_{m=1}^k (v_m^T \\tilde{x}^{(i)}) v_m$, and $\\frac{1}{n}\\sum_{i=1}^n \\|x^{(i)} - \\hat{x}^{(i)}\\|_2^2 = \\sum_{j=k+1}^d \\lambda_j$.',
+          '**Zero-Error Boundary:** If $k \\ge \\text{rank}(\\tilde{X})$, all remaining eigenvalues are $0$, giving exact $0$ reconstruction error!',
+        ],
         tinyExample: 'With eigenvalues $(7, 2, 1)$ and $k = 1$, discarding $\\lambda_2$ and $\\lambda_3$ incurs reconstruction MSE $= 2 + 1 = 3$.',
+        howItConnects:
+          'Pairs directly with EVR and Eckart–Young low-rank SVD approximation from Module 7 Linear Algebra.',
+        prerequisiteTerms: ['Explained Variance Ratio (EVR)', 'Principal Component (Direction vs. Score)'],
       },
       {
         term: 'SVD–PCA Connection & Scale Sensitivity',
         symbol: '$\\tilde{X} = U\\Sigma V^T \\implies \\lambda_j = \\frac{\\sigma_j^2}{n}$',
+        category: 'Machine Learning',
         plainEnglish:
           'Running SVD on the centered matrix $\\tilde{X}$ hands you PCA’s directions in $V$ and eigenvalues via $\\sigma_j^2/n$ directly. Just watch out: raw PCA is NOT scale-invariant — converting one column from meters to millimeters inflates its variance $10^6\\times$ and hijacks PC1 unless you standardize first.',
+        whyItExists:
+          'Computing $S = \\frac{1}{n}\\tilde{X}^T\\tilde{X}$ explicitly squares numerical rounding errors and blows up when $d \\gg n$; SVD computes PCA safely—while remembering scale sensitivity prevents unit bugs.',
+        howItWorks: [
+          '**Algebraic Bridge:** Plugging $\\tilde{X} = U\\Sigma V^T$ into $S = \\frac{1}{n}\\tilde{X}^T\\tilde{X}$ gives $S = V\\left(\\frac{1}{n}\\Sigma^2\\right)V^T$ — so right singular vectors $V$ ARE the principal directions and $\\lambda_j = \\sigma_j^2 / n$ (or $\\sigma_j^2/(n-1)$ for unbiased covariance).',
+          '**Scale Trap:** Multiplying one column by $c$ multiplies its variance by $c^2$; standardize features via Z-score (Module 13) before PCA whenever units differ!',
+        ],
         tinyExample: 'If $\\tilde{X}$ has singular values $\\sigma_1 = 6, \\sigma_2 = 2$ over $n = 4$ rows, covariance eigenvalues are $36/4 = 9$ and $4/4 = 1$.',
+        howItConnects:
+          'Unifies Module 7 SVD, Module 13 Z-Score Standardization, and Module 15 PCA into one cohesive Linear-Algebra-to-ML workflow.',
+        prerequisiteTerms: ['Sample Covariance Matrix', 'Principal Component (Direction vs. Score)'],
       },
     ],
     generatorId: 'pca-variance-gen',
@@ -1180,79 +1391,188 @@ export const MODULE_15_CHAPTERS: ChapterData[] = [
       {
         term: 'Directed Acyclic Graph (DAG)',
         symbol: '$G = (V, E)$',
+        category: 'AI & Logic',
         plainEnglish:
           'A DAG is a graph with one-way arrows between random variables and zero directed cycles — so you can never follow arrows in a loop back to where you started, which guarantees a clean parent-before-child topological ordering.',
+        whyItExists:
+          'Probabilistic factorization $P(X_1, \\dots, X_n) = \\prod P(X_i \\mid \\text{Pa}(X_i))$ breaks down into circular contradictions if $A$ depends on $B$ and $B$ depends back on $A$; forbidding cycles keeps the joint distribution mathematically valid.',
+        howItWorks: [
+          '**Symbol Decoding:** $V$ = set of random variable nodes, $E$ = directed edges $U \\to W$ denoting direct probabilistic influence ($U \\in \\text{Pa}(W)$).',
+          '**Topological Order:** Every DAG admits an ordering $X_1, \\dots, X_n$ where all parents of $X_i$ appear strictly before $X_i$—matching the Chain Rule of probability!',
+        ],
         tinyExample: 'Burglary $\\to$ Alarm $\\leftarrow$ Earthquake $\\to$ News is a valid DAG because no path loops back to a starting node.',
+        howItConnects:
+          'Links Module 10 Graph DAGs directly to Bayesian Network factorization and reverse-topological DP in Module 17.',
       },
       {
         term: 'Bayesian Network Factorization',
         symbol: '$P(X_1, \\dots, X_n) = \\prod_{i=1}^n P(X_i \\mid \\text{Pa}(X_i))$',
+        category: 'AI & Logic',
         plainEnglish:
           'Instead of storing every possible combination of all $n$ variables in one giant table, a Bayesian Network multiplies each node’s local probability given only its direct parents $\\text{Pa}(X_i)$.',
+        whyItExists:
+          'A full joint table over $30$ binary variables requires over $1\\text{ billion}$ entries; exploiting sparse causal links shrinks billions of numbers down to a handful of tiny local tables.',
+        howItWorks: [
+          '**Root Nodes:** A node with zero parents ($\\text{Pa}(X_i) = \\emptyset$) contributes its simple prior $P(X_i)$.',
+          '**Exact Joint Lookup:** To compute any full assignment $P(x_1, \\dots, x_n)$, read each node’s probability given its assigned parent values and multiply all $n$ numbers together.',
+        ],
         tinyExample: 'For $U \\to W \\leftarrow V,\\; W \\to Z$, the joint is simply $P(U)P(V)P(W \\mid U,V)P(Z \\mid W)$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2024 Q.64** (evaluating exact joint and marginal probabilities from Bayes Net CPTs).',
+        prerequisiteTerms: ['Directed Acyclic Graph (DAG)', 'Conditional Probability & Bayes’ Rule', 'Random Variable'],
       },
       {
         term: 'Conditional Probability Table (CPT)',
         symbol: '$\\sum_{i=1}^n (|D_i|-1)\\prod_{Y \\in \\text{Pa}(X_i)} |D_Y|$',
+        category: 'AI & Logic',
         plainEnglish:
           'Each node carries a small lookup table (its CPT) listing probabilities for every state of its parents. Because each row must sum to $1$, a binary node with $k$ binary parents needs only $2^k$ independent numbers — NOT $2^{k+1}$!',
+        whyItExists:
+          'Quantifying exact CPT parameter counts shows how much storage and training data a Bayesian Network saves compared to an unfactored joint table of size $(\\prod |D_i|) - 1$.',
+        howItWorks: [
+          '**Per-Node Formula:** Node $X_i$ has $\\prod_{Y \\in \\text{Pa}(X_i)} |D_Y|$ parent combinations (rows), and each row needs $(|D_i| - 1)$ free probabilities (the last entry is fixed by $1 - \\sum$).',
+          '**All-Binary Shortcut:** When every variable has $|D_i| = 2$, independent parameters simplify cleanly to $\\sum_{i=1}^n 2^{|\\text{Pa}(X_i)|}$ (vs. $2^n - 1$ for a full joint).',
+        ],
         tinyExample: 'A $5$-node binary chain $X_1\\to\\dots\\to X_5$ needs just $1+2+2+2+2 = 9$ independent parameters instead of $2^5-1 = 31$.',
+        howItConnects:
+          'High-yield GATE DA numerical counting trap (always subtract $1$ per row!) and generalizes Naive Bayes’ $2K + 1$ formula from Module 14.',
+        prerequisiteTerms: ['Bayesian Network Factorization', 'Probability Distribution'],
       },
       {
         term: 'Local Markov Property',
         symbol: '$X_i \\perp \\text{NonDesc}(X_i) \\mid \\text{Pa}(X_i)$',
+        category: 'AI & Logic',
         plainEnglish:
           'Once you know the exact values of a node’s direct parents, that node becomes conditionally independent of every other node that is NOT its descendant (ancestors, siblings, cousins) — though it still depends on its own children!',
+        whyItExists:
+          'The Local Markov Property is the exact independence guarantee that justifies dropping all non-parent predecessors out of the probability Chain Rule to form the Bayes Net factorization.',
+        howItWorks: [
+          '**Symbol Decoding:** $\\text{Pa}(X_i)$ = direct parents of $X_i$; $\\text{NonDesc}(X_i)$ = all nodes except $X_i$, its parents, and any node reachable by following directed arrows downward from $X_i$.',
+          '**Watch Descendants:** Conditioning on parents never makes $X_i$ independent of its children or grandchildren—evidence on a child flows backward to update $X_i$!',
+        ],
         tinyExample: 'In $U \\to W \\to X$, knowing parent $W$ shields $X$ from grandparent $U$, so $X \\perp U \\mid W$.',
+        howItConnects:
+          'Foundation for reading immediate independencies off a DAG before applying full d-separation.',
+        prerequisiteTerms: ['Bayesian Network Factorization', 'Conditional Probability & Bayes’ Rule'],
       },
       {
         term: 'Chain, Fork & Collider (V-Structure)',
         symbol: '$A\\to B\\to C,\\; A\\leftarrow B\\to C,\\; A\\to B\\leftarrow C$',
+        category: 'AI & Logic',
         plainEnglish:
           'Every three-node link along a path in a Bayes Net falls into one of three shapes: a Chain (cause $\\to$ middle $\\to$ effect), a Fork (common cause $\\leftarrow B \\to$), or a Collider / V-structure (two independent causes pointing into one shared effect $B$).',
+        whyItExists:
+          'Any complex undirected path across a 20-node DAG decomposes into overlapping 3-node triples—knowing the exact blocking rule for just these 3 shapes solves every conditional independence question in the graph.',
+        howItWorks: [
+          '**Chain ($A \\to B \\to C$) & Fork ($A \\leftarrow B \\to C$):** **OPEN** when $B$ is unobserved, **BLOCKED** when $B$ is observed ($B \\in Z$).',
+          '**Collider ($A \\to B \\leftarrow C$):** Exact opposite! **BLOCKED** when $B$ AND all of $B$’s descendants are unobserved, **OPEN** the moment $B$ or any descendant of $B$ is observed.',
+        ],
         tinyExample: 'In $U \\to W \\leftarrow V$ and $X \\leftarrow W \\to Y$, $W$ is a collider between $U, V$ and a fork between $X, Y$.',
+        howItConnects:
+          'Direct building blocks of d-separation tested in **GATE DA 2024 Q.24**.',
+        prerequisiteTerms: ['Directed Acyclic Graph (DAG)', 'Local Markov Property'],
       },
       {
         term: 'd-Separation & Active Trail',
         symbol: '$X \\perp_d Y \\mid Z$',
+        category: 'AI & Logic',
         plainEnglish:
           'Two variables $X$ and $Y$ are d-separated given evidence $Z$ when EVERY undirected trail between them is blocked by at least one triple. If even ONE trail stays active (unblocked), information can flow between $X$ and $Y$.',
+        whyItExists:
+          'Proving $X \\perp Y \\mid Z$ algebraically by summing out huge CPT tables is slow and error-prone; d-separation gives a 10-second pure-graph test for conditional independence across any Bayes Net.',
+        howItWorks: [
+          '**Ignore Arrow Direction When Finding Trails:** List every simple **undirected** path between $X$ and $Y$ (arrows matter only when classifying each triple along the path as Chain, Fork, or Collider!).',
+          '**All-Paths-Blocked Rule:** A path is blocked if **at least one** triple along it is blocked; $X \\perp_d Y \\mid Z$ holds iff **every** undirected path between $X$ and $Y$ is blocked.',
+        ],
         tinyExample: 'Observing the middle node $B$ blocks chains and forks, while leaving $B$ (and all its descendants) unobserved blocks a collider.',
+        howItConnects:
+          'Directly tested in **GATE DA 2024 Q.24** (testing multiple conditional independence statements on a 5-node DAG).',
+        prerequisiteTerms: ['Chain, Fork & Collider (V-Structure)'],
       },
       {
         term: 'Explaining Away (Collider Activation)',
         symbol: '$U \\to W \\leftarrow V \\implies U \\not\\perp V \\mid W$',
+        category: 'AI & Logic',
         plainEnglish:
           'Colliders behave opposite to chains and forks: before hearing the alarm $W$, Burglary $U$ and Earthquake $V$ are independent ($U \\perp V$). The instant you observe $W$ — or even a downstream descendant of $W$! — learning an Earthquake happened explains away the alarm and lowers your belief in a Burglary.',
+        whyItExists:
+          'This counterintuitive flip is the #1 mistake students make in Bayesian Networks—assuming observing a middle node always blocks a path fails completely on colliders.',
+        howItWorks: [
+          '**Marginal Independence:** With zero evidence ($Z = \\emptyset$), $U$ and $V$ in $U \\to W \\leftarrow V$ are strictly independent ($U \\perp V$).',
+          '**Descendant Trap:** Observing $W$ OR **any descendant $X$** ($W \\to X$) opens the collider, creating dependence between $U$ and $V$!',
+        ],
         tinyExample: 'In $U \\to W \\leftarrow V$ with $W \\to X$, BOTH $U \\perp V \\mid W$ and $U \\perp V \\mid X$ are FALSE!',
+        howItConnects:
+          'The exact rank-decider twist tested in **GATE DA 2024 Q.24** and featured in Module 17 Cross-Topic Synthesis.',
+        prerequisiteTerms: ['Chain, Fork & Collider (V-Structure)', 'd-Separation & Active Trail'],
       },
       {
         term: 'Markov Blanket',
         symbol: '$\\text{MB}(X) = \\text{Pa}(X) \\cup \\text{Ch}(X) \\cup \\text{Co-parents}$',
+        category: 'AI & Logic',
         plainEnglish:
           'A node’s Markov Blanket is the tightest insulating ring of neighbors that completely shields $X$ from the rest of the network. Never forget the third piece: you must include the **co-parents** of $X$’s children because conditioning on a child activates the collider!',
+        whyItExists:
+          'Identifies the minimal set of variables needed to compute $P(X \\mid \\text{all other nodes})$, making Gibbs Sampling fast and local even inside a 1,000-node network.',
+        howItWorks: [
+          '**Three Mandatory Pieces:** (1) Parents $\\text{Pa}(X)$, (2) Children $\\text{Ch}(X)$, and (3) Other parents of $X$’s children (**co-parents** / spouses).',
+          '**Global Shield Guarantee:** $X \\perp \\text{RestOfGraph} \\mid \\text{MB}(X)$ — conditioning on $\\text{MB}(X)$ blocks every chain, fork, and activated collider leaving $X$.',
+        ],
         tinyExample: 'In $U \\to W \\leftarrow V$, $\\text{MB}(U) = \\{W, V\\}$ even though $U$ and $V$ have no direct edge between them.',
+        howItConnects:
+          'Directly drives Gibbs Sampling updates and is a staple GATE conceptual check (catching students who forget co-parents!).',
+        prerequisiteTerms: ['d-Separation & Active Trail', 'Explaining Away (Collider Activation)'],
       },
       {
         term: 'Variable Elimination (Exact Inference)',
         symbol: '$\\tau(U) = \\sum_h \\prod_{f \\ni h} f(h, U)$',
+        category: 'AI & Logic',
         plainEnglish:
           'Variable Elimination computes 100% exact posterior probabilities without building the giant full joint table: it pushes each summation over a hidden variable $h$ inward so you only multiply the tiny subset of factors mentioning $h$, then normalizes once at the end.',
+        whyItExists:
+          'Brute-force enumeration sums over all $2^n$ rows of the joint distribution; Variable Elimination reuses intermediate factor sums like dynamic programming to compute exact answers dramatically faster.',
+        howItWorks: [
+          '**Three Core Operations:** (1) **Restrict** factors to observed evidence $E = e$, (2) **Pointwise Multiply** only factors containing hidden variable $h$ and **Sum Out** $h$ to create a new smaller factor $\\tau$, (3) **Normalize** the final query factor so it sums to $1$.',
+          '**Exact vs. Approximate:** Variable Elimination is **100% exact** (zero sampling randomness), though worst-case complexity depends on elimination ordering (treewidth).',
+        ],
         tinyExample: 'To compute $P(R \\mid W=1)$ in $R\\to W\\leftarrow S$, sum out $S$ inside $P(R)\\sum_s P(s)P(W=1\\mid R,s)$ and divide by the sum over $R$.',
+        howItConnects:
+          'Explicitly distinguished from approximate sampling methods in **GATE DA 2025 Q.26** and **2026 Q.23**.',
+        prerequisiteTerms: ['Bayesian Network Factorization', 'Summation Notation (Sigma)'],
       },
       {
         term: 'Rejection Sampling & Likelihood Weighting',
         symbol: '$w^{(t)} = \\prod_{E_k \\in E} P(e_k \\mid \\text{pa}(E_k)^{(t)})$',
+        category: 'AI & Logic',
         plainEnglish:
           'Both are approximate Monte Carlo methods. Rejection Sampling draws full samples from priors and throws away every draw that disagrees with evidence $E$ (wasteful if $E$ is rare). Likelihood Weighting wastes zero samples by clamping $E = e$ and weighting each draw by the likelihood of $E$ given its sampled parents.',
+        whyItExists:
+          'On huge, densely connected Bayes Nets, exact Variable Elimination becomes exponentially slow; forward sampling estimates posteriors in bounded time—and Likelihood Weighting fixes Rejection Sampling’s rare-evidence waste.',
+        howItWorks: [
+          '**Rejection Sampling:** Sample all nodes top-down from CPTs, discard any sample inconsistent with $E = e$, and count query frequencies among survivors (consistent, but rejects almost everything when $P(e)$ is tiny).',
+          '**Likelihood Weighting:** Walk topologically—sample non-evidence nodes normally, **clamp** each evidence node $E_k = e_k$, multiply weight $w \\leftarrow w \\cdot P(e_k \\mid \\text{pa}(E_k))$, and tally weighted counts.',
+        ],
         tinyExample: 'If $W=1$ is clamped and we sample $(R=1, S=0)$ where $P(W=1\\mid 1,0)=0.9$, Likelihood Weighting assigns weight $w = 0.9$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2025 Q.26** and **2026 Q.23** classifying exact vs. approximate Bayes Net inference algorithms.',
+        prerequisiteTerms: ['Bayesian Network Factorization', 'Variable Elimination (Exact Inference)'],
       },
       {
         term: 'Gibbs Sampling (MCMC)',
         symbol: '$X_i \\sim P\\big(X_i \\mid \\text{MB}(X_i)\\big)$',
+        category: 'AI & Logic',
         plainEnglish:
           'Gibbs Sampling is an approximate Markov Chain Monte Carlo (MCMC) method: fix the evidence variables, then cycle through each hidden variable one at a time, resampling it solely from its conditional distribution given its Markov Blanket.',
+        whyItExists:
+          'When evidence sits at the bottom leaves of a deep network, Likelihood Weighting still produces noisy, near-zero weights; Gibbs Sampling lets downstream evidence flow backward into upstream variables through each node’s Markov Blanket.',
+        howItWorks: [
+          '**Markov Blanket Update:** Hold evidence $E = e$ fixed; pick a non-evidence variable $X_i$ and draw its new state from $P(X_i \\mid \\text{mb}(X_i)) \\propto P(X_i \\mid \\text{pa}(X_i)) \\prod_{Y \\in \\text{Ch}(X_i)} P(y \\mid \\text{pa}(Y))$.',
+          '**Approximate & Correlated:** Consecutive samples form a Markov chain whose stationary distribution equals the exact posterior $P(Q \\mid E = e)$ as iterations grow large.',
+        ],
         tinyExample: 'In $R \\to W \\leftarrow S$ with $W=1$ fixed, Gibbs alternates drawing $R \\sim P(R \\mid S, W=1)$ and $S \\sim P(S \\mid R, W=1)$.',
+        howItConnects:
+          'Paired with Rejection Sampling and Likelihood Weighting as the three approximate inference methods vs. exact Variable Elimination in GATE DA.',
+        prerequisiteTerms: ['Markov Blanket', 'Rejection Sampling & Likelihood Weighting'],
       },
     ],
     generatorId: 'bayesnet-cpt-gen',

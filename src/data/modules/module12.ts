@@ -39,75 +39,187 @@ export const MODULE_12_CHAPTERS: ChapterData[] = [
     glossary: [
       {
         term: 'Entity & Strong Entity Set',
+        category: 'DBMS & DW',
         plainEnglish:
           'A real-world object you want to store data about (like a Student or Doctor); a strong entity has its own unique primary key and stands on its own without borrowing another table’s key.',
+        whyItExists:
+          'Before writing a single line of SQL, database designers need a clean way to separate distinct real-world nouns (students, courses, hospitals) into standalone tables so unrelated facts never tangle together.',
+        howItWorks: [
+          '**Entity vs. Entity Set:** One specific person (`Ananya`) is an entity (a row), while the full collection of all students is the **entity set** (drawn as a single-border rectangle in an ER diagram).',
+          '**Strong Entity Rule:** Every strong entity set owns its own unique Primary Key (underlined attribute) and always maps to its own table during ER-to-Relational conversion.',
+        ],
         tinyExample: '`Student(SID, Name)` is a strong entity because `SID` uniquely identifies every student by itself.',
+        howItConnects:
+          'Serves as the base table count in every GATE DA ER-to-Relational minimum-table question before relationships and multi-valued attributes are added.',
       },
       {
         term: 'Simple, Composite & Multi-Valued Attributes',
+        category: 'DBMS & DW',
         plainEnglish:
           'Simple attributes hold one atomic value (`Age`), composite attributes break into flat sub-columns (`Name` $\\to$ `First, Last`—0 extra tables!), while multi-valued attributes hold a set of values (`PhoneNumbers`) and require $+1$ extra table.',
+        whyItExists:
+          'Relational tables enforce First Normal Form (1NF: one atomic value per cell), so designers must know which attributes flatten peacefully into columns and which force a separate lookup table.',
+        howItWorks: [
+          '**Simple & Composite ($+0$ tables):** A simple attribute becomes $1$ column; a composite attribute simply flattens into its leaf sub-columns (`Street`, `City`, `Pin`) inside the same table.',
+          '**Multi-Valued ($+1$ table each):** Drawn as a double-border oval, a multi-valued attribute spawns a new table `(Owner_PK, Attr_Value)` whose composite PK is both columns together.',
+        ],
         tinyExample: '`Address(Street, City)` flattens into $2$ columns, whereas `PhoneNumbers` spawns `PersonPhone(Pid, Phone)`.',
+        howItConnects:
+          'Directly tested in ER table-counting traps where candidates mistakenly add extra tables for composite attributes or forget the $+1$ table per multi-valued attribute.',
+        prerequisiteTerms: ['Entity & Strong Entity Set'],
       },
       {
         term: 'Derived Attribute',
+        category: 'DBMS & DW',
         plainEnglish:
           'An attribute whose value can be computed on the fly from other stored attributes—so it adds $0$ extra tables (and usually isn’t stored as a physical column).',
+        whyItExists:
+          'Storing values that change automatically over time (like a person’s `Age` or a course’s `TotalEnrolled`) invites stale, contradictory data whenever the underlying source column updates.',
+        howItWorks: [
+          '**Diagram Notation:** Drawn as a **dashed oval** attached to an entity or relationship in Chen ER notation.',
+          '**Mapping Cost ($+0$ tables):** Never creates a new table and is normally omitted from physical table schemas in favor of a SQL expression or view.',
+        ],
         tinyExample: '`Age` derived from `DateOfBirth` needs $0$ extra tables.',
+        howItConnects:
+          'Classic distractor in GATE DA minimum-table ER counting problems—confirming you know derived attributes contribute $0$ tables.',
+        prerequisiteTerms: ['Simple, Composite & Multi-Valued Attributes'],
       },
       {
         term: 'Relationship & Cardinality Ratio',
         symbol: '$1:1,\\; 1:N,\\; M:N$',
+        category: 'DBMS & DW',
         plainEnglish:
           'A diamond linking entities that states the maximum number of links each row can have—deciding whether the diamond merges into an entity table ($1:1$ or $1:N$) or must become its own bridge table ($M:N$).',
+        whyItExists:
+          'Real-world tables rarely live in isolation; cardinality ratios tell you whether you can store a link as one compact Foreign Key column or must build a separate junction table to preserve 1NF/3NF.',
+        howItWorks: [
+          '**$1:N$ Mapping ($0$ extra tables):** Every $N$-side row links to at most one $1$-side row, so absorb the diamond into the **$N$-side** table by adding the $1$-side’s PK as a Foreign Key.',
+          '**$1:1$ Mapping ($0$ extra tables):** Merge the diamond into either side (preferring the total-participation side if one exists).',
+          '**$M:N$ Mapping ($+1$ bridge table):** Neither entity can hold a single FK without breaking 1NF, so create a separate bridge table with PK $= (\\text{PK}_1, \\text{PK}_2)$ plus any relationship attributes.',
+        ],
         tinyExample: 'Faculty-to-Student advising is $1:N$ (merges into `Student`); Student-to-Course enrollment is $M:N$ (needs `Enrolls`).',
+        howItConnects:
+          'Core rule behind ER-to-Relational 3NF table minimization and Data Warehouse Fact tables (which are $M:N$ bridges linking dimensions in Module 13).',
+        prerequisiteTerms: ['Entity & Strong Entity Set'],
       },
       {
         term: 'Total vs. Partial Participation',
+        category: 'DBMS & DW',
         plainEnglish:
           'Total participation (double line) means every entity MUST take part in at least one link (`NOT NULL` constraint); partial participation (single line) means the link is optional. Only a $1:1$ link that is total on **both** sides collapses $2$ entities into $1$ table.',
+        whyItExists:
+          'Cardinality alone only sets the *maximum* links per row; participation sets the *minimum* ($0$ for partial, $1$ for total), controlling `NOT NULL` constraints and whether two $1:1$ tables can merge into one.',
+        howItWorks: [
+          '**Minimum Constraint:** Partial (single line) allows a row to participate $0$ times (FK can be `NULL`); total (double line) forces $\\ge 1$ link (`FK NOT NULL`).',
+          '**The Only Entity-Collapse Rule:** Two strong entities collapse into **$1$ single table** ONLY when linked by a **$1:1$** relationship with total participation on **both** sides (a $1$-to-$1$ bijection).',
+          '**$M:N$ Trap:** Even with total participation on both sides, an $M:N$ relationship STILL requires **$3$ tables**—it never merges!',
+        ],
         tinyExample: 'Total participation on an $M:N$ relationship still requires a $3$rd bridge table—it never merges!',
+        howItConnects:
+          'Frequently tested in GATE ER-to-table counting questions where double lines tempt students into merging $1:N$ or $M:N$ tables illegally.',
+        prerequisiteTerms: ['Relationship & Cardinality Ratio'],
       },
       {
         term: 'Weak Entity & Owner Entity',
+        category: 'DBMS & DW',
         plainEnglish:
           'An entity that cannot be uniquely identified by its own attributes alone and depends on a parent (owner) entity for both identity and existence.',
+        whyItExists:
+          'Many real-world objects (like hotel room numbers, invoice line items, or employee dependents) reuse small local numbers inside each parent and would collide across rows unless anchored to an owner.',
+        howItWorks: [
+          '**Double-Box Notation:** Drawn as a double-bordered rectangle with total participation (double line) into its identifying double-diamond.',
+          '**Existence Dependence:** Deleting an owner row cascades to delete its weak children because a weak entity has no standalone Primary Key.',
+        ],
         tinyExample: '`Room(RoomNo)` is weak because `Room 101` repeats across buildings—it depends on owner `Building(BldgID)`.',
+        howItConnects:
+          'Directly drives composite Primary Key construction and minimum-table counts whenever weak entities appear in GATE DA ER schemas.',
+        prerequisiteTerms: ['Entity & Strong Entity Set', 'Total vs. Partial Participation'],
       },
       {
         term: 'Discriminator (Partial Key)',
         symbol: '$D_W$',
+        category: 'DBMS & DW',
         plainEnglish:
           'The dashed-underlined attribute inside a weak entity that distinguishes siblings sharing the same owner, forming the weak entity’s full primary key when combined with the owner’s PK.',
+        whyItExists:
+          'A weak entity cannot distinguish all rows across the entire database on its own, yet it still needs a local label to tell apart two siblings belonging to the exact same owner.',
+        howItWorks: [
+          '**Composite PK Formula:** $\\text{PK}(\\text{Weak}) = \\text{PK}(\\text{Owner}) \\cup D_W$, where $\\text{PK}(\\text{Owner})$ also serves as a `NOT NULL` Foreign Key to the owner table.',
+          '**Locally Unique Only:** Two rows may share the same $D_W$ value (e.g., `RoomNo = 101`) as long as their owner keys (`BldgID`) differ.',
+        ],
         tinyExample: '`RoomNo` is the discriminator of `Room`, giving full PK `(BldgID, RoomNo)`.',
+        howItConnects:
+          'Essential for writing valid SQL `PRIMARY KEY` clauses for weak entity tables in Ch.4 and spotting composite keys in ER diagrams.',
+        prerequisiteTerms: ['Weak Entity & Owner Entity', 'Primary Key (PK)'],
       },
       {
         term: 'Identifying Relationship',
         symbol: '$R_I$',
+        category: 'DBMS & DW',
         plainEnglish:
           'The double-diamond $N:1$ relationship tying a weak entity totally to its owner; it always merges directly into the weak entity’s table (adding $0$ extra tables).',
+        whyItExists:
+          'Without explicitly marking which relationship supplies the owner’s key, you could not tell which parent table lends its Primary Key to identify a weak entity.',
+        howItWorks: [
+          '**Always $N:1$ & Total on Weak Side:** Every weak row belongs to exactly one owner row, so the owner’s PK merges straight into the weak table as both part of the PK and an FK.',
+          '**Zero Extra Tables:** Owner entity + Identifying Relationship + Weak entity ALWAYS map to exactly **$2$ tables** (never $3$ and never $1$).',
+        ],
         tinyExample: 'Owner `Building`, `LocatedIn`, and weak `Room` always map to just $2$ tables total.',
+        howItConnects:
+          'Prevents the classic $+1$ overcounting mistake when converting ER diagrams containing weak entities into minimum 3NF tables.',
+        prerequisiteTerms: ['Weak Entity & Owner Entity', 'Discriminator (Partial Key)'],
       },
       {
         term: 'Primary Key (PK)',
         symbol: '`PRIMARY KEY`',
+        category: 'DBMS & DW',
         plainEnglish:
           'The chosen minimal identifier of a table whose values must be strictly **UNIQUE** and **NOT NULL** across every single row.',
+        whyItExists:
+          'Every relational table is a mathematical set of rows—without a guaranteed non-null unique identifier, you could neither unambiguously update one specific row nor point to it from another table.',
+        howItWorks: [
+          '**Entity Integrity Rule:** No attribute inside a Primary Key may ever contain `NULL`—even in a composite key `(A, B)`, neither `A` nor `B` can be `NULL`.',
+          '**Uniqueness & Minimality:** No two rows can share the same PK value, and one table can declare at most one `PRIMARY KEY` (other candidate keys use `UNIQUE NOT NULL`).',
+        ],
         tinyExample: 'In `Customer(email PK, aadhaar FK)`, `email` can never be duplicated or `NULL`.',
+        howItConnects:
+          'Foundation for Candidate Keys in Ch.2, SQL DDL constraints in Ch.4, and Primary Indexes in Module 13.',
+        prerequisiteTerms: ['Entity & Strong Entity Set'],
       },
       {
         term: 'Foreign Key (FK)',
         symbol: '`FOREIGN KEY`',
+        category: 'DBMS & DW',
         plainEnglish:
           'A column (or column set) in a child table pointing to a Primary or Candidate Key in a parent table; unless explicitly constrained, a child FK legally permits both duplicates and `NULL`s.',
+        whyItExists:
+          'Relational databases split data across normalized tables to kill redundancy, so they need a controlled cross-table pointer to re-link child rows back to their matching parent records.',
+        howItWorks: [
+          '**Parent Target:** An FK in child table $S$ must reference a `PRIMARY KEY` or `UNIQUE` candidate key in parent table $R$ (never an arbitrary non-unique column).',
+          '**Duplicates & `NULL`s Allowed by Default:** Multiple child rows can point to the same parent row ($N:1$), and a child FK can hold `NULL` unless explicitly marked `NOT NULL`.',
+        ],
         tinyExample: 'Two `Customer` accounts can share the same `aadhaar` FK, or hold `aadhaar = NULL` for a guest.',
+        howItConnects:
+          'Directly tested in GATE DA 2025 Q.56 and 2026 Q.26, and powers every `JOIN` in Ch.3–Ch.4 and Star schemas in Module 13.',
+        prerequisiteTerms: ['Primary Key (PK)'],
       },
       {
         term: 'Referential Integrity Constraint',
         symbol: '$t[E] \\in \\Pi_A(R)$',
+        category: 'DBMS & DW',
         plainEnglish:
           'The rule guaranteeing no dangling pointers: every non-`NULL` Foreign Key value in the child table $S$ must match an existing key in parent table $R$—so Insert into Parent and Delete from Child can never break it.',
+        whyItExists:
+          'If someone deletes a parent record while child rows still point to its ID—or inserts a child row with a made-up parent ID—joins silently break and database integrity collapses.',
+        howItWorks: [
+          '**Symbol Decoding:** For every tuple $t \\in S$, its FK value $t[E]$ must either be `NULL` or belong to $\\Pi_A(R)$ (the set of existing key values in parent column $A$ of table $R$).',
+          '**4-Operation Safety Matrix:** **Insert into Parent** and **Delete from Child** NEVER violate FK integrity; **Insert into Child** (bad FK) and **Delete from Parent** (referenced row) CAN violate it.',
+          '**Cascade / Restrict Policies:** On parent delete/update, SQL handles violations via `RESTRICT` (reject), `CASCADE` (propagate delete/update), or `SET NULL`.',
+        ],
         tinyExample: 'Inserting a new row into parent `Person` or deleting a row from child `Customer` is always FK-safe.',
+        howItConnects:
+          'Explicitly tested in both **GATE DA 2025 Q.56** and **GATE DA 2026 Q.26** via the 4-operation insert/delete safety matrix.',
+        prerequisiteTerms: ['Primary Key (PK)', 'Foreign Key (FK)'],
       },
     ],
     generatorId: 'er-tables-gen',
@@ -686,80 +798,201 @@ export const MODULE_12_CHAPTERS: ChapterData[] = [
       {
         term: 'Functional Dependency (FD)',
         symbol: '$X \\to Y$',
+        category: 'DBMS & DW',
         plainEnglish:
           'A data rule saying that whenever two rows have the same values on column set $X$, they MUST also have the exact same values on column set $Y$ (knowing $X$ uniquely fixes $Y$).',
+        whyItExists:
+          'Dumping all attributes into one giant table repeats facts across rows and causes update anomalies; Functional Dependencies formally capture which columns depend on which so we can split tables scientifically.',
+        howItWorks: [
+          '**Formal Meaning of $X \\to Y$:** For any two tuples $t_1, t_2 \\in R$, if $t_1[X] = t_2[X]$, then necessarily $t_1[Y] = t_2[Y]$ (read “$X$ functionally determines $Y$”).',
+          '**Trivial vs. Non-Trivial:** If $Y \\subseteq X$, $X \\to Y$ is **trivial** (always holds automatically, like `AB -> A`); normalization only checks **non-trivial** FDs where $Y \\not\\subseteq X$.',
+          '**Schema Law, Not One Snapshot:** An FD must hold for *every* legal future state of the table—never assume $X \\to Y$ just because one sample snapshot happens to have no conflict.',
+        ],
         tinyExample: '`Prof -> Dept` means knowing a professor’s name uniquely tells you which department they belong to.',
+        howItConnects:
+          'The mathematical bedrock for Attribute Closure, Candidate Keys, and 2NF/3NF/BCNF diagnosis across **GATE DA 2024 Q.46, 2025 Q.57, and 2026 Q.17**.',
       },
       {
         term: 'Armstrong’s Axioms & FD Closure',
         symbol: '$F^+$',
+        category: 'DBMS & DW',
         plainEnglish:
           'The three core inference rules—Reflexivity, Augmentation, and Transitivity—that generate every FD logically implied by a given set $F$ (called the closure $F^+$). Remember: you can split an RHS, never a composite LHS!',
+        whyItExists:
+          'A schema usually lists only a compact starter set of rules $F$, yet dozens of hidden rules follow from chaining them together; Armstrong’s Axioms provide a sound and complete engine to derive all implied rules.',
+        howItWorks: [
+          '**The 3 Axioms:** Reflexivity ($Y \\subseteq X \\implies X \\to Y$), Augmentation ($X \\to Y \\implies XZ \\to YZ$), and Transitivity ($X \\to Y,\\; Y \\to Z \\implies X \\to Z$).',
+          '**Safe RHS Split, Forbidden LHS Split:** $X \\to YZ$ splits legally into $X \\to Y$ and $X \\to Z$ (Decomposition), whereas $XY \\to Z$ NEVER implies $X \\to Z$ alone!',
+        ],
         tinyExample: 'From $U \\to V$ and $V \\to X$, Transitivity implies $U \\to X \\in F^+$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2024 Q.46** (testing which implied FDs hold or fail under Armstrong’s rules).',
+        prerequisiteTerms: ['Functional Dependency (FD)'],
       },
       {
         term: 'Attribute Closure',
         symbol: '$X^+$',
+        category: 'DBMS & DW',
         plainEnglish:
           'The complete bag of columns you can unlock starting from $X$ by repeatedly firing every FD whose entire left-hand side is already inside your bag.',
+        whyItExists:
+          'Generating the entire FD closure $F^+$ can take exponential time, whereas computing one attribute closure $X^+$ takes linear time and instantly answers whether $X \\to Y$ holds or whether $X$ is a superkey.',
+        howItWorks: [
+          '**Fixed-Point Loop:** Initialize `bag = X`; repeatedly scan $F$ and whenever an FD $A \\to B$ has $A \\subseteq \\text{bag}$, add $B$ to `bag`; stop when a full pass adds nothing new.',
+          '**Instant Membership & Key Tests:** $X \\to Y \\in F^+ \\iff Y \\subseteq X^+$, and $X$ is a superkey of $R \\iff X^+ = R$.',
+        ],
         tinyExample: 'With `Room, Time -> Prof` and `Prof -> Dept`, `{Room, Time}+ = {Room, Time, Prof, Dept}`.',
+        howItConnects:
+          'The workhorse algorithm behind every candidate key, normal form, and lossless-join calculation in GATE DA DBMS.',
+        prerequisiteTerms: ['Functional Dependency (FD)', 'Armstrong’s Axioms & FD Closure'],
       },
       {
         term: 'Superkey',
         symbol: '$X^+ = R$',
+        category: 'DBMS & DW',
         plainEnglish:
           'Any column set $X$ whose attribute closure unlocks every single column in the entire table $R$—it may contain extra redundant columns.',
+        whyItExists:
+          'Checking 3NF and BCNF depends directly on whether an FD’s left-hand side uniquely identifies every row of the table, which is the exact definition of a superkey (minimal or not).',
+        howItWorks: [
+          '**Closure Criterion:** $X \\subseteq R$ is a superkey iff $X^+ = R$.',
+          '**Superset Property:** Adding any extra columns to a superkey always produces another valid superkey (so the full schema $R$ is always a superkey).',
+        ],
         tinyExample: 'If `A` alone unlocks all of `R(A,B,C)`, then `A`, `AB`, `AC`, and `ABC` are all superkeys.',
+        howItConnects:
+          'Every 3NF and BCNF check starts by asking: “Is the LHS $X$ a superkey?”',
+        prerequisiteTerms: ['Attribute Closure'],
       },
       {
         term: 'Candidate Key (CK)',
+        category: 'DBMS & DW',
         plainEnglish:
           'A **minimal** superkey—meaning $K^+ = R$, and dropping even one single attribute from $K$ breaks its ability to unlock the whole table.',
+        whyItExists:
+          'Tables often have bloated superkeys with dead-weight columns; Candidate Keys strip away every unnecessary attribute to reveal the leanest legal Primary Key options and define which attributes are prime.',
+        howItWorks: [
+          '**Two Mandatory Tests:** (1) **Completeness:** $K^+ = R$, and (2) **Minimality:** for every $a \\in K$, $(K \\setminus \\{a\\})^+ \\neq R$.',
+          '**No Subset Containment:** No candidate key can ever be a proper subset of another candidate key—once `A` is a CK, never list `AB` as a CK!',
+        ],
         tinyExample: 'If $A^+ = R$ and $(BC)^+ = R$ (with $B^+ \\neq R, C^+ \\neq R$), the candidate keys are `A` and `BC`.',
+        howItConnects:
+          'Finding ALL candidate keys without missing one is mandatory before classifying prime attributes or diagnosing 2NF/3NF in **GATE DA 2025 Q.57 & 2026 Q.17**.',
+        prerequisiteTerms: ['Superkey', 'Attribute Closure'],
       },
       {
         term: 'Prime vs. Non-Prime Attribute',
+        category: 'DBMS & DW',
         plainEnglish:
           'An attribute is **prime** if it belongs to *at least one* candidate key of the table (taking the union of ALL candidate keys!), and **non-prime** if it appears in zero candidate keys.',
+        whyItExists:
+          '2NF and 3NF treat key-forming attributes differently from ordinary descriptive attributes—a dependency whose RHS is prime is forgiven by 2NF and 3NF, so mislabeling one prime attribute ruins the normal form verdict.',
+        howItWorks: [
+          '**Union Over ALL CKs:** First find **every** candidate key $K_1, K_2, \\dots, K_m$; then $\\text{Prime} = \\bigcup_{i=1}^m K_i$ and $\\text{Non-Prime} = R \\setminus \\text{Prime}$.',
+          '**Common Trap:** Never assume only the chosen Primary Key’s columns are prime—attributes from *alternate* candidate keys are prime too!',
+        ],
         tinyExample: 'When CKs are `{A, BC}` on `R(A..G)`, `{A, B, C}` are prime and `{D, E, F, G}` are non-prime.',
+        howItConnects:
+          'Controls the exact dividing line between 2NF, 3NF, and BCNF in every GATE DA normalization question.',
+        prerequisiteTerms: ['Candidate Key (CK)'],
       },
       {
         term: 'L-M-R-N Essential Core',
         symbol: '$E_0 = L \\cup N$',
+        category: 'DBMS & DW',
         plainEnglish:
           'The fast candidate-key shortcut: attributes that never appear on any RHS ($L \\cup N$) MUST sit in every candidate key, whereas attributes appearing ONLY on the RHS ($R$) never join a minimal key.',
+        whyItExists:
+          'Testing all $2^n - 1$ column subsets to find every candidate key is hopelessly slow on a 7-attribute exam table; partitioning columns into L, M, R, and N shrinks the search space to 1–3 closure checks.',
+        howItWorks: [
+          '**4 Buckets:** **$L$** = LHS-only, **$N$** = Neither side, **$R$** = RHS-only, **$M$** = Both sides (middle).',
+          '**Start With $E_0 = L \\cup N$:** Since nothing can unlock $L \\cup N$, every CK must contain $E_0$. If $E_0^+ = R$, then $E_0$ is the **unique** candidate key—stop immediately!',
+          '**Expand Only With $M$:** If $E_0^+ \\neq R$, try adding subsets of $M$ (smallest first) to $E_0$, skipping any superset of an already-found CK.',
+        ],
         tinyExample: 'In `{A->BC, CD->E, E->A}`, `D` is $L$-only (mandatory) and `B` is $R$-only (excluded).',
+        howItConnects:
+          'Solves candidate-key counts and prime sets in under 20 seconds on **GATE DA 2025 Q.57 & 2026 Q.17**.',
+        prerequisiteTerms: ['Candidate Key (CK)', 'Attribute Closure'],
       },
       {
         term: 'Partial Dependency & 2NF',
+        category: 'DBMS & DW',
         plainEnglish:
           'A partial dependency happens when a **proper subset** of a candidate key determines a non-prime attribute; a 1NF table is in **2NF** when zero partial dependencies exist.',
+        whyItExists:
+          'When a table has a composite key like `(SID, CID)`, storing student-only facts (`SName`) inside it repeats that student’s name once per course they take—2NF catches and eliminates this partial-key bloat.',
+        howItWorks: [
+          '**Exact 2NF Violation:** There exists a candidate key $K$, a proper subset $X \\subsetneq K$, and a **non-prime** attribute $A$ such that $X \\to A$.',
+          '**Free-Pass Shortcut:** If every candidate key has size $1$ (no composite CKs), the table has no non-empty proper subsets of a CK, so it is **automatically in 2NF**!',
+        ],
         tinyExample: 'If CK is `(SID, CID)` and `SID -> SName` (`SName` non-prime), that partial dependency breaks 2NF.',
+        howItConnects:
+          'First normal-form rung checked in GATE “highest normal form” questions right before 3NF and BCNF.',
+        prerequisiteTerms: ['Candidate Key (CK)', 'Prime vs. Non-Prime Attribute'],
       },
       {
         term: 'Transitive Dependency & 3NF',
+        category: 'DBMS & DW',
         plainEnglish:
           'A table is in **3NF** if every non-trivial FD $X \\to A$ has either $X$ as a superkey OR $A$ as a prime attribute—blocking non-prime $\\to$ non-prime transitive chains.',
+        whyItExists:
+          'Even after removing partial dependencies, one non-key column can still determine another (like `EmpID -> DeptID -> DeptLocation`), repeating department locations on every employee row; 3NF eliminates those transitive chains while always preserving every FD.',
+        howItWorks: [
+          '**3NF Pass Rule (Check every non-trivial $X \\to A$):** Passes iff **$X$ is a superkey** OR **$A$ is a prime attribute**.',
+          '**3NF Always Achievable Cleanly:** Every schema can be decomposed into 3NF that is **both** lossless-join AND dependency-preserving.',
+        ],
         tinyExample: 'With CKs `{A, BC}`, `E -> DG` passes 2NF (not partial) but breaks 3NF because `E` isn’t a superkey and `D, G` are non-prime.',
+        howItConnects:
+          'Directly tested in **GATE DA 2025 Q.57** and contrasted with deliberate 3NF denormalization in Module 13 Star Schemas.',
+        prerequisiteTerms: ['Superkey', 'Prime vs. Non-Prime Attribute', 'Partial Dependency & 2NF'],
       },
       {
         term: 'Boyce-Codd Normal Form (BCNF)',
+        category: 'DBMS & DW',
         plainEnglish:
           'The strictest FD-based normal form: for **every** non-trivial FD $X \\to A$, the left-hand side $X$ MUST be a superkey—zero exceptions even when $A$ is prime.',
+        whyItExists:
+          '3NF still permits subtle redundancy when a non-superkey determines a *prime* attribute across overlapping candidate keys; BCNF closes that last loophole so every single determinant is a full superkey.',
+        howItWorks: [
+          '**BCNF Pass Rule:** For every non-trivial $X \\to A$, $X^+ = R$ (no prime-RHS escape hatch!).',
+          '**Hierarchy & Trade-off:** $\\text{BCNF} \\subset \\text{3NF} \\subset \\text{2NF} \\subset \\text{1NF}$. BCNF always guarantees a **lossless join**, but may sacrifice **dependency preservation**.',
+        ],
         tinyExample: 'In `SCI(S, C, I)` with `SC -> I` and `I -> C`, `I -> C` passes 3NF (`C` is prime) but fails BCNF (`I` isn’t a superkey).',
+        howItConnects:
+          'Tested in **GATE DA 2025 Q.16** on the exact 3NF-vs-BCNF dependency-preservation trade-off.',
+        prerequisiteTerms: ['Superkey', 'Transitive Dependency & 3NF'],
       },
       {
         term: 'Lossless-Join Decomposition',
         symbol: '$(R_1 \\cap R_2)^+$',
+        category: 'DBMS & DW',
         plainEnglish:
           'Splitting table $R$ into $R_1$ and $R_2$ safely so that taking $R_1 \\bowtie R_2$ recovers the exact original rows with zero fake (spurious) tuples—guaranteed iff the shared columns $(R_1 \\cap R_2)$ form a superkey of $R_1$ or $R_2$.',
+        whyItExists:
+          'If you split a table along the wrong column, re-joining the two halves creates bogus phantom rows that never existed in the original table—making the split irreversible and corrupting every query.',
+        howItWorks: [
+          '**Binary Lossless Test:** Let $I = R_1 \\cap R_2$. The split $(R_1, R_2)$ is lossless iff $I \\to R_1 \\in F^+$ (i.e., $R_1 \\subseteq I^+$) **OR** $I \\to R_2 \\in F^+$ (i.e., $R_2 \\subseteq I^+$).',
+          '**Meaning of “Lossy”:** Surprisingly, a lossy join produces **MORE** rows than the original table ($R \\subseteq R_1 \\bowtie R_2$)—you lose certainty about which rows were truly real!',
+        ],
         tinyExample: 'Splitting `R(A,B,C)` (`A->B`) into `(A,B)` and `(B,C)` shares `B`, yet $B^+ = \\{B\\}$ covers neither $\\implies$ lossy!',
+        howItConnects:
+          'Mandatory safety condition for every normalization split and directly links back to Natural Joins in Ch.3.',
+        prerequisiteTerms: ['Attribute Closure', 'Superkey'],
       },
       {
         term: 'Dependency Preservation',
+        category: 'DBMS & DW',
         plainEnglish:
           'A decomposition preserves dependencies if every original FD in $F$ can be checked inside individual decomposed tables without running cross-table `JOIN`s—always achievable in 3NF, not always in BCNF.',
+        whyItExists:
+          'Validating business rules on every `INSERT` or `UPDATE` becomes painfully slow if the database must join multiple tables just to check one Functional Dependency.',
+        howItWorks: [
+          '**Formal Criterion:** Projecting $F$ onto each piece $R_i$ yields $F_i$; the split preserves dependencies iff $(F_1 \\cup F_2 \\cup \\dots \\cup F_k)^+ = F^+$.',
+          '**3NF vs. BCNF Trade-off:** Every schema has a lossless, dependency-preserving **3NF** decomposition, whereas **BCNF** can break dependency preservation on overlapping keys (like `SCI`).',
+        ],
         tinyExample: 'Splitting `SCI` into `(I, C)` and `(S, I)` loses local checking of `SC -> I`, forcing a `JOIN` on updates.',
+        howItConnects:
+          'Directly explains why **GATE DA 2025 Q.16** highlights extra `JOIN` overhead when forcing a schema from 3NF into BCNF.',
+        prerequisiteTerms: ['Boyce-Codd Normal Form (BCNF)', 'Lossless-Join Decomposition'],
       },
     ],
     generatorId: 'fd-candidate-keys-gen',
@@ -1360,78 +1593,185 @@ export const MODULE_12_CHAPTERS: ChapterData[] = [
     glossary: [
       {
         term: 'Set Semantics (Duplicate Elimination)',
+        category: 'DBMS & DW',
         plainEnglish:
           'Both Relational Algebra and Tuple Relational Calculus treat every relation as a pure mathematical set—so duplicate rows are automatically merged into one copy after every projection or union (unlike default SQL!).',
+        whyItExists:
+          'Treating tables as strict mathematical sets gives query optimizers clean algebraic laws (commutativity, idempotence, exact set difference) without tracking duplicate row multiplicities.',
+        howItWorks: [
+          '**Automatic Deduplication:** Every RA operator ($\\pi, \\cup, \\bowtie, \\div$) and every TRC set comprehension $\\{ t \\mid P(t) \\}$ outputs **distinct** tuples only.',
+          '**SQL Contrast:** Standard SQL uses multiset (bag) semantics by default—to match RA/TRC in SQL, you must explicitly add `DISTINCT`.',
+        ],
         tinyExample: 'If `(1, 10)` and `(1, 30)` both match a query and you project `A`, RA/TRC returns `{(1)}`—just $1$ tuple.',
+        howItConnects:
+          'Crucial for getting exact tuple counts in **GATE DA 2026 Q.59** (TRC tuple counting) and avoiding off-by-duplicates errors vs. Ch.4 SQL.',
       },
       {
         term: 'Selection',
         symbol: '$\\sigma_P(R)$',
+        category: 'DBMS & DW',
         plainEnglish:
           'A horizontal row filter that keeps only the tuples in table $R$ satisfying condition $P$, leaving all columns untouched.',
+        whyItExists:
+          'Databases store millions of rows, so queries need a clean primitive to discard irrelevant tuples before joining or aggregating.',
+        howItWorks: [
+          '**Symbol Decoding:** $\\sigma$ (sigma) filters rows; subscript $P$ is a boolean predicate using comparisons ($=, \\neq, <, >$) and connectives ($\\land, \\lor, \\neg$).',
+          '**Row vs. Column Effect:** Output schema is identical to $R$, while output row count satisfies $0 \\le |\\sigma_P(R)| \\le |R|$; corresponds to SQL `WHERE`.',
+        ],
         tinyExample: '$\\sigma_{\\text{color}=\\text{"red"}}(\\text{Car})$ keeps only red car rows.',
+        howItConnects:
+          'Paired with Natural Joins and Selection Pushdown in **GATE DA 2025 Q.17** and **2026 Q.42**.',
       },
       {
         term: 'Projection',
         symbol: '$\\pi_X(R)$',
+        category: 'DBMS & DW',
         plainEnglish:
           'A vertical column picker that keeps only the listed attributes $X$ and automatically strips away any duplicate rows that result.',
+        whyItExists:
+          'Queries rarely need all 30 columns of a table; Projection trims away unneeded attributes and collapses repeated values into a clean set.',
+        howItWorks: [
+          '**Symbol Decoding:** $\\pi$ (pi) extracts column subset $X \\subseteq \\text{schema}(R)$ and deduplicates surviving tuples under set semantics.',
+          '**Distributivity Trap:** $\\pi_X(R \\cup S) = \\pi_X(R) \\cup \\pi_X(S)$ holds, whereas $\\pi_X$ does **NOT** distribute over $-$ or $\\cap$!',
+        ],
         tinyExample: '$\\pi_{\\text{branch}}(\\text{Loan})$ returns the set of distinct branches that issued loans.',
+        howItConnects:
+          'Directly corresponds to SQL `SELECT DISTINCT X` (Ch.4) and shrinks row counts in every GATE DA Relational Algebra trace.',
+        prerequisiteTerms: ['Set Semantics (Duplicate Elimination)'],
       },
       {
         term: 'Set Difference & Subset Inclusion',
         symbol: '$R - S$',
+        category: 'DBMS & DW',
         plainEnglish:
           'Keeps rows present in $R$ but absent from $S$ (requiring matching schemas). Testing $A - B = \\emptyset$ is the standard RA way to assert subset inclusion $A \\subseteq B$.',
+        whyItExists:
+          'Relational Algebra has no built-in “not in” or “subset $\\subseteq$” operator—Set Difference lets you subtract unwanted rows, encode universal constraints, and build Relational Division.',
+        howItWorks: [
+          '**Union Compatibility:** $R$ and $S$ must have the same number of columns with compatible domains, and note $R - S \\neq S - R$ (order matters!).',
+          '**Subset Encoding:** “Every element of $A$ belongs to $B$” ($A \\subseteq B$) is logically identical to $A - B = \\emptyset$ (zero counterexamples in $A$ outside $B$).',
+        ],
         tinyExample: '$\\pi_{\\text{name}}(\\text{Team}) - (\\pi_{\\text{name}}(\\text{Def}) \\cup \\pi_{\\text{name}}(\\text{Fwd})) = \\emptyset$ means every Team player is a Defender or Forward.',
+        howItConnects:
+          'Directly tested in **GATE DA 2024 Q.26** (encoding subset constraints via empty set difference) and inside Relational Division.',
+        prerequisiteTerms: ['Set Semantics (Duplicate Elimination)'],
       },
       {
         term: 'Cartesian Product',
         symbol: '$R \\times S$',
+        category: 'DBMS & DW',
         plainEnglish:
           'Pairs every single row of $R$ with every single row of $S$, yielding $|R| \\cdot |S|$ combined tuples—the raw building block for joins and division.',
+        whyItExists:
+          'When information is split across two normalized tables, you first need a formal way to combine rows from both tables before filtering down to matching pairs.',
+        howItWorks: [
+          '**Size & Schema:** Schema concatenates all columns of $R$ and $S$ ($\\text{cols}(R) + \\text{cols}(S)$), and tuple count is strictly $|R| \\times |S|$ (so if either table is empty, $R \\times S = \\emptyset$).',
+          '**Link to Joins:** Every Theta Join $R \\bowtie_\\theta S$ is formally defined as $\\sigma_\\theta(R \\times S)$.',
+        ],
         tinyExample: 'Crossing $3$ students with $2$ mandatory tests builds all $3 \\times 2 = 6$ ideal `(student, test)` pairs.',
+        howItConnects:
+          'Generates the “ideal all-pairs” grid inside Relational Division ($\\pi_A(R) \\times S$) and defines SQL `CROSS JOIN`.',
       },
       {
         term: 'Natural Join & Theta Join',
         symbol: '$R \\bowtie S$',
+        category: 'DBMS & DW',
         plainEnglish:
           'Combines rows from $R$ and $S$ that match on all identically named attributes (Natural Join) or satisfy a custom condition $\\theta$ (Theta Join), silently dropping unmatched rows and `NULL`s.',
+        whyItExists:
+          'Normalization splits facts across separate tables (Ch.1–Ch.2); Joins stitch related parent and child rows back together cleanly without keeping irrelevant cross-product noise.',
+        howItWorks: [
+          '**Natural Join ($R \\bowtie S$):** Equates every column name shared by $R$ and $S$, keeps only one copy of each shared column, and turns into $R \\times S$ if no column names match.',
+          '**Silent Drops & Empty Collapse:** Any row with no partner—or a `NULL` in a shared column—vanishes; joining any table with an empty intermediate result $\\emptyset$ instantly yields $\\emptyset$.',
+        ],
         tinyExample: 'Joining `Emp(Eid, Did)` with `Dept(Did, Dname)` pairs only rows with equal non-`NULL` `Did` values.',
+        howItConnects:
+          'Tested in **GATE DA 2025 Q.17** and **2026 Q.42** via nested multi-join expressions and empty-join short-circuiting.',
+        prerequisiteTerms: ['Selection', 'Cartesian Product'],
       },
       {
         term: 'Outer Joins (Left, Right, Full)',
         symbol: '$\\bowtie_L,\\; \\bowtie_R,\\; \\bowtie_F$',
+        category: 'DBMS & DW',
         plainEnglish:
           'Join variants that refuse to lose unmatched rows: Left keeps all rows of $R$, Right keeps all rows of $S$, and Full keeps unmatched rows from both sides by padding missing columns with `NULL`.',
+        whyItExists:
+          'An Inner/Natural Join silently deletes customers with zero orders or employees with unassigned departments—Outer Joins preserve those unmatched records for reporting and missing-value audits.',
+        howItWorks: [
+          '**Directional Preservation:** $R \\bowtie_L S$ guarantees $|R \\bowtie_L S| \\ge |R|$ (padding unmatched $S$ attributes with `NULL`); $R \\bowtie_R S$ preserves all of $S$; $R \\bowtie_F S$ preserves both.',
+          '**Not Associative:** Unlike Natural Join, changing parentheses in Outer Joins can change which `NULL`-padded rows survive!',
+        ],
         tinyExample: 'An employee with `Did = NULL` vanishes in `Emp ⋈ Dept` but survives in `Emp ⟕ Dept` with `Dname = NULL`.',
+        howItConnects:
+          'Directly translates to SQL `LEFT / RIGHT / FULL OUTER JOIN` in Ch.4 and prevents row-loss bugs in ML feature joins.',
+        prerequisiteTerms: ['Natural Join & Theta Join'],
       },
       {
         term: 'Relational Division',
         symbol: '$R \\div S$',
+        category: 'DBMS & DW',
         plainEnglish:
           'The “for ALL” operator of Relational Algebra: $R(A,B) \\div S(B)$ finds every $A$-value that is paired in $R$ with **every single** $B$-value listed in $S$ (extra $B$-values outside $S$ are allowed!).',
+        whyItExists:
+          'Queries like “find students who completed ALL mandatory courses” cannot be answered with a single join—Division packages that universal “for every” check into one derived RA operator.',
+        howItWorks: [
+          '**Exact Derived Formula:** $R \\div S = \\pi_A(R) - \\pi_A\\big((\\pi_A(R) \\times S) - R\\big)$ — build all ideal pairs, subtract real pairs in $R$ to find disqualifiers, then subtract disqualifiers from all candidates.',
+          '**Superset Allowed:** A candidate $a$ qualifies if its set of $B$-values is a **superset** of $S$ (having extra items outside $S$ never disqualifies $a$).',
+        ],
         tinyExample: 'If Anu took `{T1, T2, T3}` and required tests are `{T1, T2}`, `Taken ÷ Req` keeps `{Anu}`.',
+        howItConnects:
+          'Directly tested in **GATE DA 2025 Q.62** and translates to SQL double-negation (`NOT EXISTS ... NOT EXISTS`) in Ch.4.',
+        prerequisiteTerms: ['Projection', 'Cartesian Product', 'Set Difference & Subset Inclusion'],
       },
       {
         term: 'Tuple Relational Calculus (TRC)',
         symbol: '$\\{ t \\mid P(t) \\}$',
+        category: 'DBMS & DW',
         plainEnglish:
           'A declarative, logic-based query language (what to retrieve, not how) that describes the desired output tuples $t$ using First-Order Logic predicates and quantifiers $\\exists$ and $\\forall$.',
+        whyItExists:
+          'Relational Algebra forces you to specify a step-by-step execution sequence, whereas TRC lets you state the exact mathematical condition an answer row must satisfy—serving as the theoretical blueprint for SQL.',
+        howItWorks: [
+          '**Notation Decoding:** $t$ is the output tuple variable, $t[A]$ reads column $A$ of tuple $t$, and $P(t)$ is a First-Order Logic formula built with $\\exists, \\forall, \\land, \\lor, \\neg, \\implies$.',
+          '**Quantifier Pairing Law:** Pair $\\exists x \\in R$ with $\\land$ (“there exists a row in $R$ AND it satisfies…”), and pair $\\forall x \\in R$ with $\\implies$ (“for all rows, IF $x \\in R$ THEN…”).',
+        ],
         tinyExample: '$\\{ t \\mid \\exists x \\in X\\,(t[A] = x[A] \\land x[B] > 10) \\}$ describes all $A$-values with $B > 10$.',
+        howItConnects:
+          'Tested in **GATE DA 2026 Q.59** (evaluating nested $\\exists$/$\\forall$ TRC expressions and counting distinct output tuples).',
+        prerequisiteTerms: ['Set Semantics (Duplicate Elimination)'],
       },
       {
         term: 'Safe TRC Expression',
+        category: 'DBMS & DW',
         plainEnglish:
           'A TRC query guaranteed to return a finite answer using only values from the database’s active domain (constants + table entries), preventing infinite results like $\\{ t \\mid \\neg(t \\in R) \\}$.',
+        whyItExists:
+          'Pure logic lets you write valid-looking formulas that match infinitely many tuples outside your database, which no real database engine can ever finish printing.',
+        howItWorks: [
+          '**Active Domain Bound:** Every value in every output tuple $t$ must be forced to come from a finite table in the database or a constant written in the query.',
+          '**Relational Completeness:** Safe TRC has the **exact same expressive power** as core Relational Algebra (every safe TRC query converts to RA and vice versa).',
+        ],
         tinyExample: '$\\{ t \\mid t \\in R \\land \\neg(t \\in S) \\}$ is safe, whereas $\\{ t \\mid \\neg(t \\in S) \\}$ is unsafe.',
+        howItConnects:
+          'Explains why valid GATE TRC queries always anchor free variables to a positive table membership $t \\in R$ before negating.',
+        prerequisiteTerms: ['Tuple Relational Calculus (TRC)'],
       },
       {
         term: 'Selection Pushdown',
         symbol: '$\\sigma_P(R \\bowtie T) = \\sigma_P(R) \\bowtie T$',
+        category: 'DBMS & DW',
         plainEnglish:
           'A core query-optimization equivalence: whenever a filter condition $P$ mentions only columns of table $R$, you can filter $R$ *before* joining with $T$ to shrink intermediate rows dramatically.',
+        whyItExists:
+          'Joining two million-row tables first and discarding 99.9% of the output afterward wastes huge memory and time; pushing filters down executes the exact same result at a fraction of the cost.',
+        howItWorks: [
+          '**Safety Condition:** $\\sigma_P$ commutes past $\\bowtie$ whenever every column referenced inside predicate $P$ belongs strictly to $R$’s schema.',
+          '**Exam Tracing Shortcut:** On hand-traced GATE RA questions, apply innermost $\\sigma$ filters FIRST—often shrinking a 5-row table to $1$ row (or $\\emptyset$) before touching the join!',
+        ],
         tinyExample: 'Filtering `maker = "ABC"` on `Make` before joining with `Car` and `Own` avoids joining non-ABC cars.',
+        howItConnects:
+          'Speeds up multi-join traces in **GATE DA 2025 Q.17 & 2026 Q.42** and underlies query optimizers and Star-Join filtering in Module 13.',
+        prerequisiteTerms: ['Selection', 'Natural Join & Theta Join'],
       },
     ],
     generatorId: 'fd-candidate-keys-gen',
@@ -1968,74 +2308,181 @@ export const MODULE_12_CHAPTERS: ChapterData[] = [
     glossary: [
       {
         term: 'Multiset (Bag) Semantics',
+        category: 'DBMS & DW',
         plainEnglish:
           'Unlike Relational Algebra and TRC, default SQL keeps duplicate rows unless you explicitly write `SELECT DISTINCT` or use `UNION` (instead of `UNION ALL`).',
+        whyItExists:
+          'Sorting or hashing millions of rows solely to delete duplicates on every query is expensive—and aggregates like `SUM(Salary)` or `AVG(Score)` would give wrong totals if duplicate salaries were silently dropped!',
+        howItWorks: [
+          '**Default Bag Preservation:** `SELECT col`, `UNION ALL`, `INTERSECT ALL`, and `EXCEPT ALL` retain exact duplicate counts.',
+          '**Explicit Deduplication:** Adding `SELECT DISTINCT` or using `UNION` / `INTERSECT` / `EXCEPT` without `ALL` collapses duplicates to match Relational Algebra.',
+        ],
         tinyExample: 'If two employees share `Balance = 300`, `SELECT Balance` outputs `300` twice unless `DISTINCT` is added.',
+        howItConnects:
+          'Prevents duplicate-count traps when counting SQL output rows vs. Relational Algebra / TRC output tuples across GATE DA papers.',
       },
       {
         term: 'SQL Logical Execution Order',
         symbol: '`FROM` $\\to$ `WHERE` $\\to$ `GROUP BY` $\\to$ `HAVING` $\\to$ `SELECT`',
+        category: 'DBMS & DW',
         plainEnglish:
           'The true sequence in which a SQL engine evaluates clauses—explaining why `WHERE` cannot use `SELECT` aliases or aggregates, and why `HAVING` can.',
+        whyItExists:
+          'SQL was designed to read like an English sentence starting with `SELECT`, which misleads beginners into tracing top-to-bottom; knowing the engine’s real execution order makes every syntax error and row count predictable.',
+        howItWorks: [
+          '**Full 7-Stage Pipeline:** `FROM/JOIN` $\\to$ `WHERE` $\\to$ `GROUP BY` $\\to$ `HAVING` $\\to$ `SELECT` $\\to$ `DISTINCT` $\\to$ `ORDER BY`.',
+          '**Scope Consequence:** Anything created in a later stage (like a `SELECT` alias or `GROUP BY` bucket) does not exist yet in earlier stages (`WHERE` cannot reference aggregates or `SELECT` aliases).',
+        ],
         tinyExample: '`WHERE Salary IS NOT NULL` drops `NULL` rows *before* `GROUP BY TeamID` counts team sizes.',
+        howItConnects:
+          'Governs every SQL trace and syntax-legality MSQ, including **GATE DA 2026 Q.51** and **2025 Q.33**.',
       },
       {
         term: '`WHERE` vs. `HAVING`',
+        category: 'DBMS & DW',
         plainEnglish:
           '`WHERE` acts early to filter individual raw rows before grouping begins, whereas `HAVING` acts afterward to filter whole summary buckets produced by `GROUP BY`.',
+        whyItExists:
+          'Many analytical questions need both a row-level filter (“only active employees”) and a group-level filter (“only teams with $\\ge 2$ members”)—putting both in one clause would be ambiguous.',
+        howItWorks: [
+          '**`WHERE` (Pre-Group):** Inspects one row at a time; forbids `COUNT`/`SUM`/`AVG` directly (unless inside a nested subquery).',
+          '**`HAVING` (Post-Group):** Inspects one bucket at a time after `GROUP BY`; freely uses aggregates like `HAVING AVG(Salary) > 50000`.',
+        ],
         tinyExample: '`WHERE Salary > 0` filters employees; `HAVING COUNT(*) >= 2` keeps only teams with at least $2$ surviving members.',
+        howItConnects:
+          'Core distinction tested in SQL grouping queries and OLAP aggregation pipelines in Module 13.',
+        prerequisiteTerms: ['SQL Logical Execution Order'],
       },
       {
         term: '`GROUP BY` Legality Rule',
+        category: 'DBMS & DW',
         plainEnglish:
           'Every column listed in `SELECT` or `HAVING` must either appear inside the `GROUP BY` list or be wrapped inside an aggregate function like `COUNT`, `SUM`, `AVG`, `MIN`, or `MAX`.',
+        whyItExists:
+          'When `GROUP BY TeamID` squashes $5$ employee rows into $1$ team summary row, asking for an unaggregated `EmpID` is ambiguous because the engine has $5$ different IDs and only $1$ output slot.',
+        howItWorks: [
+          '**Single-Value Requirement:** Every expression in `SELECT` / `HAVING` must resolve to exactly **one** value per group—either the shared grouping key or an aggregate summary.',
+          '**Fix When You Need Both:** To output `(EmpID, TeamSize)` legally in standard SQL-92, join the table against a grouped derived table or use a self-join grouped by `E1.EmpID`.',
+        ],
         tinyExample: '`SELECT EmpID, COUNT(*) FROM Employee GROUP BY TeamID` is illegal SQL because `EmpID` is neither grouped nor aggregated.',
+        howItConnects:
+          'Directly tested in **GATE DA 2026 Q.51** (distinguishing legal vs. illegal SQL queries for `(EmpID, TeamSize)`).',
+        prerequisiteTerms: ['SQL Logical Execution Order', '`WHERE` vs. `HAVING`'],
       },
       {
         term: 'SQL Aggregate Functions & `NULL`s',
         symbol: '`COUNT(*)`, `COUNT(col)`, `AVG`, `MAX`',
+        category: 'DBMS & DW',
         plainEnglish:
           '`COUNT(*)` counts every row (even all-`NULL` rows), while `COUNT(col)`, `SUM`, `AVG`, `MIN`, and `MAX` all ignore `NULL`s. On an all-`NULL` or empty input, `COUNT(col)` returns `0`, whereas `SUM/AVG/MIN/MAX` return `NULL`!',
+        whyItExists:
+          'Real datasets constantly have missing (`NULL`) entries; skipping `NULL`s prevents one missing salary from poisoning an entire department’s average, while `COUNT(*)` still reports true row volume.',
+        howItWorks: [
+          '**Denominator Trap in `AVG(col)`:** `AVG(col)` divides `SUM(col)` by `COUNT(col)` (non-`NULL` count), NOT by `COUNT(*)`!',
+          '**Empty-Set Return Value:** `COUNT(*)` and `COUNT(col)` return integer `0` on $0$ rows, whereas `SUM`, `AVG`, `MIN`, and `MAX` return `NULL` (making `x > (SELECT MAX(b) FROM Empty)` evaluate to `UNKNOWN`!).',
+        ],
         tinyExample: 'On `[10, NULL, 30]`, `COUNT(*) = 3`, `COUNT(col) = 2`, and `AVG(col) = 40 / 2 = 20`.',
+        howItConnects:
+          'Explains empty-subquery `MAX`/`MIN` edge cases and protects against silent denominator bugs in SQL & Data Warehousing.',
+        prerequisiteTerms: ['Three-Valued Logic (3VL)'],
       },
       {
         term: 'Three-Valued Logic (3VL)',
         symbol: '`TRUE / FALSE / UNKNOWN`',
+        category: 'DBMS & DW',
         plainEnglish:
           'SQL’s truth system when `NULL` (“unknown value”) appears: any comparison `=`, `<>`, `<`, or `>` against `NULL` yields `UNKNOWN`, and `WHERE` keeps ONLY rows that evaluate to `TRUE`.',
+        whyItExists:
+          'In databases, `NULL` means “value unknown,” not zero or empty string—so asking whether `Salary = NULL` cannot be answered `TRUE` or `FALSE` honestly without a third truth value `UNKNOWN`.',
+        howItWorks: [
+          '**Truth Table Rules:** `TRUE AND UNKNOWN = UNKNOWN`, `FALSE AND UNKNOWN = FALSE`, `TRUE OR UNKNOWN = TRUE`, `FALSE OR UNKNOWN = UNKNOWN`, and `NOT UNKNOWN = UNKNOWN`.',
+          '**Checking for `NULL` Properly:** Always test with `col IS NULL` or `col IS NOT NULL` (which return strict `TRUE`/`FALSE`), never `col = NULL` or `col <> NULL`.',
+        ],
         tinyExample: '`1 <> NULL` is `UNKNOWN`, and `TRUE AND UNKNOWN` stays `UNKNOWN` (dropped by `WHERE`!).',
+        howItConnects:
+          'The exact mechanism behind `NOT IN` poisoning, `NULL`-dropping joins, and empty-subquery comparisons across GATE DA SQL questions.',
       },
       {
         term: '`NOT IN` `NULL` Poisoning',
         symbol: '`x NOT IN (..., NULL)`',
+        category: 'DBMS & DW',
         plainEnglish:
           'Because `x NOT IN S` expands into an `AND`-chain of `x <> y`, even a single `NULL` inside `S` turns the whole condition into `(...) AND UNKNOWN`, silently returning **0 rows**!',
+        whyItExists:
+          'Recognizing this silent SQL landmine explains why two queries that look identical on clean data suddenly diverge completely the moment one `NULL` enters a nullable column.',
+        howItWorks: [
+          '**Expansion Proof:** `x NOT IN (2, NULL)` means `(x <> 2) AND (x <> NULL)` $= (\\dots) \\text{ AND UNKNOWN}$, which can NEVER be `TRUE` (only `FALSE` or `UNKNOWN`).',
+          '**Contrast With `IN`:** `x IN (2, NULL)` uses `OR`, so `x = 2` gives `TRUE OR UNKNOWN = TRUE` (matches!), while `x = 1` gives `FALSE OR UNKNOWN = UNKNOWN` (dropped).',
+        ],
         tinyExample: 'For `P = {1, 2, 3}` and `Q = {2, NULL}`, `SELECT x FROM P WHERE x NOT IN (SELECT y FROM Q)` returns $0$ rows.',
+        howItConnects:
+          'One of the highest-yield GATE SQL MSQ traps comparing `NOT IN` vs. `NOT EXISTS` equivalence when columns allow `NULL`.',
+        prerequisiteTerms: ['Three-Valued Logic (3VL)'],
       },
       {
         term: '`EXISTS` & `NOT EXISTS`',
+        category: 'DBMS & DW',
         plainEnglish:
           'Boolean subquery predicates that only test whether the inner query produces at least one row (true/false only—never `UNKNOWN`!), making `NOT EXISTS` completely immune to `NULL` poisoning.',
+        whyItExists:
+          'Databases need a clean, `NULL`-safe way to express existential ($\\exists$) and universal (“for all” via double `NOT EXISTS`) checks directly in SQL.',
+        howItWorks: [
+          '**Strict Two-Valued Output:** `EXISTS(subquery)` returns `TRUE` if the inner query emits $\\ge 1$ row and `FALSE` if $0$ rows—regardless of what values or `NULL`s sit inside those rows.',
+          '**Safe Anti-Join Pattern:** Rewriting `NOT IN` as `WHERE NOT EXISTS (SELECT 1 FROM Q WHERE Q.y = P.x)` ignores `NULL` rows in `Q` cleanly.',
+        ],
         tinyExample: '`WHERE NOT EXISTS (SELECT * FROM Q WHERE Q.y = P.x)` safely returns `{1, 3}` even when `Q` contains `NULL`.',
+        howItConnects:
+          'Implements Relational Division (“for ALL”) in SQL and acts as the safe alternative to `NOT IN` on nullable columns.',
+        prerequisiteTerms: ['Three-Valued Logic (3VL)', '`NOT IN` `NULL` Poisoning'],
       },
       {
         term: 'Uncorrelated vs. Correlated Subquery',
+        category: 'DBMS & DW',
         plainEnglish:
           'An uncorrelated subquery is self-contained and runs once upfront, whereas a correlated subquery references an outer table alias and re-runs like a nested loop once for every candidate row of the outer table.',
+        whyItExists:
+          'Some questions compare a row against one global number (“above company average”—uncorrelated), while others compare each row against its own peers (“top-2 balances” or “above own department average”—correlated).',
+        howItWorks: [
+          '**Spotting Correlation:** Look inside the inner `WHERE` clause—if it references an alias declared in the outer `FROM` (like `A1.Balance`), it is correlated.',
+          '**Mental Trace Rule:** Fix one outer row `A1`, plug its exact column values into the inner query, evaluate the inner result, decide keep/drop, then advance to the next outer row.',
+        ],
         tinyExample: '`WHERE A2.Balance > A1.Balance` is correlated because inner `A2` compares against the current outer row `A1`.',
+        howItConnects:
+          'Directly tested in **GATE DA 2025 Q.33** and **2026 Q.60** (nested correlated rank and `MAX`/`MIN` traces).',
+        prerequisiteTerms: ['SQL Logical Execution Order'],
       },
       {
         term: 'Quantified Comparisons (`ANY` vs. `ALL`)',
         symbol: '`> ALL`, `> ANY`',
+        category: 'DBMS & DW',
         plainEnglish:
           'Compare a scalar against every row (`ALL`) or at least one row (`ANY`) of a subquery. Watch empty sets: `x > ALL(∅)` is vacuously `TRUE` (keeps all rows), while `x > ANY(∅)` is `FALSE` (keeps $0$ rows)!',
+        whyItExists:
+          'Provides concise SQL syntax for comparing a value against a whole set of thresholds—yet behaves subtly differently from `MAX`/`MIN` whenever the subquery returns zero rows.',
+        howItWorks: [
+          '**Non-Empty Equivalence:** When `S` is non-empty (and has no `NULL`s), `x > ALL(S)` matches `x > MAX(S)`, and `x > ANY(S)` matches `x > MIN(S)`.',
+          '**Empty-Set Divergence:** When `S = ∅`, `x > ALL(∅)` is vacuously `TRUE`, `x > ANY(∅)` is `FALSE`, while `x > (SELECT MAX(b) FROM S)` becomes `x > NULL` = `UNKNOWN` ($0$ rows)!',
+        ],
         tinyExample: 'When `S` is empty, `WHERE a > ALL (SELECT b FROM S)` returns all of `R`, whereas `> (SELECT MAX(b) FROM S)` returns $0$ rows.',
+        howItConnects:
+          'Classic GATE SQL equivalence trap testing whether `> ALL` and `> MAX` truly behave identically on empty or nullable tables.',
+        prerequisiteTerms: ['SQL Aggregate Functions & `NULL`s', 'Three-Valued Logic (3VL)'],
       },
       {
         term: 'Self-Join & Derived Table',
+        category: 'DBMS & DW',
         plainEnglish:
           'Joining a table to a second alias of itself (`Employee E1 JOIN Employee E2`) or joining against an inline subquery `(SELECT TeamID, COUNT(*) ...) T`—the standard legal ways to pair row-level columns with group-level aggregates.',
+        whyItExists:
+          'Because `GROUP BY` collapses rows and forbids ungrouped columns in `SELECT`, you need a way to attach team totals or compare peer rows within the same table without breaking standard SQL rules.',
+        howItWorks: [
+          '**Self-Join Pattern:** Give one table two aliases (`E1`, `E2`), join on a shared key (`E1.TeamID = E2.TeamID`), then `GROUP BY E1.EmpID` so `COUNT(*)` counts every teammate of `E1`.',
+          '**Derived Table Pattern:** Compute `(TeamID, COUNT(*) AS sz)` inside a `FROM (...) T` subquery, then join `Employee E JOIN T ON E.TeamID = T.TeamID`.',
+        ],
         tinyExample: '`E1 JOIN E2 ON E1.TeamID = E2.TeamID GROUP BY E1.EmpID` cleanly computes `(EmpID, TeamSize)`.',
+        howItConnects:
+          'Directly tested as the valid SQL solution pattern in **GATE DA 2026 Q.51** and widely used in ML SQL feature pipelines.',
+        prerequisiteTerms: ['`GROUP BY` Legality Rule'],
       },
     ],
     generatorId: 'er-tables-gen',

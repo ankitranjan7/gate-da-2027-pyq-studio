@@ -36,84 +36,242 @@ export const MODULE_11_CHAPTERS: ChapterData[] = [
       {
         term: 'Proposition (Atomic Sentence)',
         symbol: '$P, Q, R$',
+        category: 'AI & Logic',
         plainEnglish:
           'A single declarative statement that is unambiguously either TRUE ($T$) or FALSE ($F$) in any given world—never half-true and never a question.',
-        tinyExample: '$P = \\text{"It rained"}$ and $Q = \\text{"The lawn is wet"}$ are propositions.',
+        whyItExists:
+          'AI reasoning engines cannot compute over vague natural language; breaking facts into atomic binary statements lets machines combine and verify knowledge with exact Boolean algebra.',
+        howItWorks: [
+          '**Strict Binary Truth:** Every atom takes one of two values ($T$ or $F$) in a given world — no "maybe" or "unknown."',
+          '**Compound Building Blocks:** Atoms combine using connectives $\\neg$ (NOT), $\\land$ (AND), $\\lor$ (OR), $\\to$ (IMPLIES), and $\\leftrightarrow$ (IFF).',
+        ],
+        tinyExample:
+          '$P = \\text{"It rained"}$ and $Q = \\text{"The lawn is wet"}$ are propositions; "Close the door!" and "$x > 5$" (unbound $x$) are NOT propositions.',
+        howItConnects:
+          'Atomic foundation for truth tables, semantic entailment (**GATE DA 2026 Q.24**), and lifting into FOL predicates in Ch.2.',
       },
       {
         term: 'Model (Truth Assignment)',
         symbol: '$\\mathcal{M}(\\Phi)$',
+        category: 'AI & Logic',
         plainEnglish:
           'One complete row of a truth table assigning $T$ or $F$ to every atom; if that row makes formula $\\Phi$ evaluate to TRUE, we call it a model of $\\Phi$.',
-        tinyExample: 'For $KB = (A \\lor B) \\land \\neg A$, the lone model out of $4$ worlds is $(A=F, B=T)$.',
+        whyItExists:
+          'Instead of arguing verbally about whether one statement follows from another, comparing the exact sets of models $\\mathcal{M}(KB)$ and $\\mathcal{M}(\\alpha)$ makes logical deduction 100% mechanical.',
+        howItWorks: [
+          '**$2^n$ Possible Worlds:** A formula over $n$ distinct propositional atoms has exact $2^n$ total truth assignments (rows).',
+          '**Model Set $\\mathcal{M}(\\Phi)$:** The subset of those $2^n$ rows on which $\\Phi$ evaluates to TRUE.',
+          '**Subset View of Deduction:** $KB \\models \\alpha$ simply means $\\mathcal{M}(KB) \\subseteq \\mathcal{M}(\\alpha)$ — every row satisfying $KB$ also satisfies $\\alpha$!',
+        ],
+        tinyExample:
+          'For $KB = (A \\lor B) \\land \\neg A$ over the $4$ worlds of $(A, B)$, only $(A = F, B = T)$ makes $KB$ TRUE, so $\\mathcal{M}(KB) = \\{(F, T)\\}$.',
+        howItConnects:
+          'Directly underpins truth-table verification and semantic entailment in **GATE DA 2026 Q.24**.',
+        prerequisiteTerms: ['Proposition (Atomic Sentence)'],
       },
       {
         term: 'Material Implication',
         symbol: '$P \\to Q$',
+        category: 'AI & Logic',
         plainEnglish:
           'A one-way promise (“if $P$, then $Q$”) that is FALSE in only one single case: when the premise $P$ is TRUE and the conclusion $Q$ is FALSE. Whenever $P$ is FALSE, the promise holds vacuously.',
-        tinyExample: '$P \\to Q \\equiv \\neg P \\lor Q$ is TRUE at $(F, T)$ and $(F, F)$, and FALSE only at $(T, F)$.',
+        whyItExists:
+          'Rule-based AI systems, formal proofs, and English conditionals all rely on an unambiguous "if–then" operator that flags broken promises without fabricating reverse rules.',
+        howItWorks: [
+          '**Single Forbidden World:** $P \\to Q$ is FALSE **only** when $(P = T, Q = F)$; in all other 3 rows — including $(F, T)$ and $(F, F)$ — it is TRUE.',
+          '**Universal Rewrite (Use Everywhere!):** $P \\to Q \\equiv \\neg P \\lor Q$ ("either $P$ didn’t happen, or $Q$ happened").',
+          '**Negation Rule:** $\\neg(P \\to Q) \\equiv P \\land \\neg Q$ (the exact broken-promise witness!).',
+        ],
+        tinyExample:
+          'For "If it rained ($P$), the lawn is wet ($Q$)", a wet lawn on a sunny day $(F, T)$ does NOT break the rule (maybe a sprinkler ran!), so $F \\to T$ evaluates to **TRUE**.',
+        howItConnects:
+          'Directly tested in **GATE DA 2024 Q.29**, **2025 Q.15**, and **2026 Q.38**, and is the gatekeeper inside FOL $\\forall x\\,(A(x) \\to B(x))$ in Ch.2.',
+        prerequisiteTerms: [
+          'Proposition (Atomic Sentence)',
+          'Model (Truth Assignment)',
+        ],
       },
       {
         term: 'Contrapositive vs. Converse & Inverse',
         symbol: '$\\neg Q \\to \\neg P$',
+        category: 'AI & Logic',
         plainEnglish:
           'Flipping and negating both sides of $P \\to Q$ gives the contrapositive $\\neg Q \\to \\neg P$, which is 100% logically equivalent; merely swapping ($Q \\to P$, converse) or merely negating ($\\neg P \\to \\neg Q$, inverse) changes the meaning!',
-        tinyExample: '“If it rained, the lawn is wet” is equivalent to “If the lawn is dry, it did not rain.”',
+        whyItExists:
+          'Human intuition routinely confuses "if $P$ then $Q$" with "if not $P$ then not $Q$" — separating the equivalent contrapositive from the non-equivalent converse/inverse kills the #1 logic MCQ trap.',
+        howItWorks: [
+          '**Equivalent Pair #1:** Original $P \\to Q \\equiv \\neg Q \\to \\neg P$ (**Contrapositive**) — both fail ONLY at $(T, F)$.',
+          '**Equivalent Pair #2 (NOT Equal to Original!):** Converse $Q \\to P \\equiv \\neg P \\to \\neg Q$ (**Inverse**) — both fail ONLY at $(F, T)$.',
+          '**Quick Check:** Rewrite every candidate via $X \\to Y \\equiv \\neg X \\lor Y$ to see immediately whether it matches $\\neg P \\lor Q$.',
+        ],
+        tinyExample:
+          '“If it rained, the lawn is wet” ($P \\to Q$) is equivalent to “If the lawn is dry, it did not rain” ($\\neg Q \\to \\neg P$), NOT to “If the lawn is wet, it rained” ($Q \\to P$).',
+        howItConnects:
+          'Tested repeatedly across **GATE DA 2024 Q.29**, **2025 Q.15**, and **2026 Q.38**.',
+        prerequisiteTerms: ['Material Implication'],
       },
       {
         term: 'Necessary vs. Sufficient Condition',
+        category: 'AI & Logic',
         plainEnglish:
           'If $P$ is **sufficient** for $Q$, having $P$ guarantees $Q$ ($P \\to Q$). If $P$ is **necessary** for $Q$, you cannot have $Q$ without $P$ ($Q \\to P$).',
-        tinyExample: 'Oxygen is necessary for Fire ($\\text{Fire} \\to \\text{Oxygen}$), not sufficient (an oxygen tank alone doesn’t burn).',
+        whyItExists:
+          'Exam questions disguise implication arrows in tricky English phrases like "only if", "requires", "unless", and "necessary for" — knowing which word sits at the tail vs head prevents flipping the arrow.',
+        howItWorks: [
+          '**Sufficient ($P \\to Q$):** "$P$ is enough for $Q$", "If $P$ then $Q$", "$Q$ whenever $P$".',
+          '**Necessary ($Q \\to P$):** "$P$ is required for $Q$", "$Q$ **only if** $P$", "Without $P$, no $Q$ ($\\neg P \\to \\neg Q$)".',
+          '**Necessary & Sufficient ($P \\leftrightarrow Q$):** "$P$ if and only if $Q$" — requires BOTH arrows!',
+        ],
+        tinyExample:
+          'Oxygen is **necessary** for Fire ($\\text{Fire} \\to \\text{Oxygen}$), not sufficient (an oxygen tank alone doesn’t burn); conversely, Fire is **sufficient** for Oxygen.',
+        howItConnects:
+          'Eliminates arrow-reversal errors in GATE DA English-to-logic translation questions (**GATE DA 2025 Q.15**, **2026 Q.38**).',
+        prerequisiteTerms: [
+          'Material Implication',
+          'Contrapositive vs. Converse & Inverse',
+        ],
       },
       {
         term: 'Tautology (Valid Formula)',
         symbol: '$\\models \\Phi$',
+        category: 'AI & Logic',
         plainEnglish:
           'A formula that evaluates to TRUE in every single row of its truth table—no matter what truth values you plug in, you can never falsify it.',
-        tinyExample: '$(p \\to q) \\to (\\neg q \\to \\neg p)$ and $p \\lor \\neg p$ are tautologies.',
+        whyItExists:
+          'Tautologies capture universal laws of reasoning (like Modus Ponens and Contraposition) that hold in every possible universe, regardless of what the atoms stand for.',
+        howItWorks: [
+          '**All $2^n$ Rows TRUE:** $\\mathcal{M}(\\Phi)$ contains every possible truth assignment; equivalently, $\\neg\\Phi$ is a contradiction (unsatisfiable).',
+          '**Deduction Theorem Bridge:** $KB \\models \\alpha$ holds if and only if $KB \\to \\alpha$ is a **tautology** ($\\models KB \\to \\alpha$)!',
+        ],
+        tinyExample:
+          '$(p \\to q) \\to (\\neg q \\to \\neg p)$ and $p \\lor \\neg p$ evaluate to TRUE on all rows of their truth tables, so both are tautologies.',
+        howItConnects:
+          'Directly linked to semantic entailment and unsatisfiability in **GATE DA 2026 Q.24**.',
+        prerequisiteTerms: ['Model (Truth Assignment)'],
       },
       {
         term: 'Satisfiable vs. Contradiction (Unsatisfiable)',
         symbol: '$\\bot$',
+        category: 'AI & Logic',
         plainEnglish:
           'A formula is satisfiable if at least one truth assignment makes it TRUE, and a contradiction (unsatisfiable) if every single truth assignment makes it FALSE.',
-        tinyExample: '$P \\lor Q$ is satisfiable ($3$ models), while $P \\land \\neg P$ is a contradiction ($0$ models).',
+        whyItExists:
+          'Automated theorem provers and SAT solvers prove logical consequences by testing whether negating the conclusion creates an impossible contradiction ($0$ models).',
+        howItWorks: [
+          '**Three-Way Classification:** Valid/Tautology (ALL rows $T$), Contingency (some $T$, some $F$), Contradiction/Unsatisfiable (ZERO rows $T$).',
+          '**Key Subset Fact:** Every tautology is automatically **satisfiable** (it has $2^n \\ge 1$ models!), whereas a formula is valid iff its negation $\\neg\\Phi$ is **unsatisfiable**.',
+        ],
+        tinyExample:
+          '$P \\lor Q$ is satisfiable ($3$ of $4$ rows are $T$), while $P \\land \\neg P$ is a contradiction ($0$ rows are $T$, denoted $\\bot$).',
+        howItConnects:
+          'Core equivalence tested in **GATE DA 2026 Q.24** and the target condition of Resolution refutation.',
+        prerequisiteTerms: [
+          'Model (Truth Assignment)',
+          'Tautology (Valid Formula)',
+        ],
       },
       {
         term: 'Semantic Entailment',
         symbol: '$KB \\models \\alpha$',
+        category: 'AI & Logic',
         plainEnglish:
           'Means that in every single world where your knowledge base $KB$ is TRUE, query $\\alpha$ is also guaranteed to be TRUE—equivalently, $KB \\land \\neg\\alpha$ has zero models.',
-        tinyExample: 'Since every model of $(A \\lor B) \\land \\neg A$ has $B = T$, we write $(A \\lor B) \\land \\neg A \\models B$.',
+        whyItExists:
+          'Answers the fundamental question of logical AI: "Given what my knowledge base knows ($KB$), is conclusion $\\alpha$ guaranteed to be true without any guesswork?"',
+        howItWorks: [
+          '**The Golden 3-Way Equivalence:** $KB \\models \\alpha \\iff \\models (KB \\to \\alpha)$ (tautology) $\\iff (KB \\land \\neg\\alpha)$ is **unsatisfiable**.',
+          '**Model Subset Test:** $KB \\models \\alpha$ iff $\\mathcal{M}(KB) \\subseteq \\mathcal{M}(\\alpha)$ — a single world where $KB = T$ and $\\alpha = F$ immediately disproves entailment!',
+          '**Explosion Trap:** If $KB$ itself is unsatisfiable ($\\mathcal{M}(KB) = \\emptyset$), then $KB \\models \\alpha$ holds vacuously for *every* $\\alpha$!',
+        ],
+        tinyExample:
+          'Every model of $KB = (A \\lor B) \\land \\neg A$ forces $B = T$ (lone world $(F, T)$), so $KB \\models B$; checking $KB \\land \\neg B$ leaves $0$ models.',
+        howItConnects:
+          'Tested directly verbatim in **GATE DA 2026 Q.24** and drives Resolution refutation and SQL/constraint reasoning.',
+        prerequisiteTerms: [
+          'Model (Truth Assignment)',
+          'Tautology (Valid Formula)',
+          'Satisfiable vs. Contradiction (Unsatisfiable)',
+        ],
       },
       {
         term: 'Literal & Clause',
         symbol: '$L, \\neg L$',
+        category: 'AI & Logic',
         plainEnglish:
           'A literal is either a plain atom ($P$, positive) or a negated atom ($\\neg P$, negative). A clause is a disjunction (OR-chain) of literals.',
-        tinyExample: 'In $(\\neg P \\lor Q \\lor R)$, $\\neg P$ is a negative literal and $Q, R$ are positive literals.',
+        whyItExists:
+          'Stripping arbitrary nested formulas down to uniform OR-bags of literals lets a single mechanical rule (Resolution) handle every possible logical inference automatically.',
+        howItWorks: [
+          '**Positive vs. Negative Literal:** $P$ is a positive literal; $\\neg P$ is a negative literal (together $P$ and $\\neg P$ are **complementary literals**).',
+          '**Clause as Set:** A clause like $(\\neg P \\lor Q \\lor R)$ is an OR-list of literals; a single-literal clause $(Q)$ is a **unit clause**, and a $0$-literal clause $\\square$ is ALWAYS FALSE.',
+        ],
+        tinyExample:
+          'In the clause $(\\neg P \\lor Q \\lor R)$, $\\neg P$ is a negative literal and $Q, R$ are positive literals — equivalent to the implication $(P \\to (Q \\lor R))$.',
+        howItConnects:
+          'Vocabulary required to build CNF formulas, apply Binary Resolution, and spot Horn clauses.',
+        prerequisiteTerms: ['Proposition (Atomic Sentence)'],
       },
       {
         term: 'Conjunctive Normal Form (CNF)',
+        category: 'AI & Logic',
         plainEnglish:
           'A standardized AND-of-ORs layout where every formula is rewritten as a conjunction of clauses—the exact input format required by Resolution and SAT solvers.',
-        tinyExample: '$(P \\to Q) \\to R$ converts cleanly to CNF as $(P \\lor R) \\land (\\neg Q \\lor R)$.',
+        whyItExists:
+          'General formulas can nest $\\to, \\leftrightarrow, \\neg, \\land, \\lor$ arbitrarily deep; converting to CNF puts every formula into one flat list of clauses that must all hold simultaneously.',
+        howItWorks: [
+          '**4-Step Pipeline:** (1) Eliminate $\\leftrightarrow$ and $\\to$ via $A \\to B \\equiv \\neg A \\lor B$; (2) Push $\\neg$ inward using De Morgan’s laws & cancel $\\neg\\neg$; (3) Distribute $\\lor$ over $\\land$ via $A \\lor (B \\land C) \\equiv (A \\lor B) \\land (A \\lor C)$.',
+          '**Clause-Set View:** A CNF formula $(C_1) \\land (C_2) \\land \\dots \\land (C_m)$ is satisfiable iff one truth assignment makes at least one literal TRUE in *every* clause.',
+        ],
+        tinyExample:
+          '$(P \\to Q) \\to R \\equiv \\neg(\\neg P \\lor Q) \\lor R \\equiv (P \\land \\neg Q) \\lor R \\equiv (P \\lor R) \\land (\\neg Q \\lor R)$ — clean 2-clause CNF!',
+        howItConnects:
+          'Mandatory preprocessing step before running Propositional or First-Order Resolution proofs.',
+        prerequisiteTerms: ['Literal & Clause', 'Material Implication'],
       },
       {
         term: 'Binary Resolution & Empty Clause',
         symbol: '$\\square$',
+        category: 'AI & Logic',
         plainEnglish:
           'A single mechanical inference rule that merges two clauses by canceling exactly one complementary literal pair ($L$ and $\\neg L$). Reaching the empty clause $\\square$ from $KB \\land \\neg\\alpha$ proves $KB \\models \\alpha$ by contradiction.',
-        tinyExample: 'Resolving $(P \\lor Q)$ with $(\\neg P)$ cancels $P$ to yield $(Q)$; resolving $(R)$ with $(\\neg R)$ yields $\\square$.',
+        whyItExists:
+          'Resolution is both **sound** and **refutation-complete**: instead of memorizing dozens of proof rules, this one cancellation step suffices to prove EVERY valid propositional entailment.',
+        howItWorks: [
+          '**Cancel ONLY ONE Pair Per Step (Crucial Trap!):** Resolving $(P \\lor Q)$ with $(\\neg P \\lor \\neg Q)$ cancels $P$ to give $(Q \\lor \\neg Q)$ (a useless tautology) — you may NEVER cancel both $P$ and $Q$ simultaneously to fake $\\square$!',
+          '**Refutation Protocol:** Convert $KB \\land \\neg\\alpha$ to CNF clauses; repeatedly resolve pairs until deriving the **empty clause** $\\square$ (contradiction), proving $KB \\models \\alpha$.',
+        ],
+        tinyExample:
+          'Resolving $(P \\lor Q)$ with $(\\neg P)$ cancels $P$ to yield $(Q)$; then resolving $(Q)$ with $(\\neg Q)$ cancels $Q$ to yield the empty clause $\\square$!',
+        howItConnects:
+          'Core automated deduction algorithm in GATE DA AI Logic, extending directly to FOL Resolution via Unification in Ch.2.',
+        prerequisiteTerms: [
+          'Conjunctive Normal Form (CNF)',
+          'Semantic Entailment',
+          'Satisfiable vs. Contradiction (Unsatisfiable)',
+        ],
       },
       {
         term: 'Horn Clause',
         symbol: '$\\le 1$ positive literal',
+        category: 'AI & Logic',
         plainEnglish:
           'A special CNF clause containing at most one positive literal (e.g., $P_1 \\land \\dots \\land P_k \\to H$). Horn knowledge bases are magical because entailment runs in linear time $O(|KB|)$ via forward/backward chaining.',
-        tinyExample: '$\\neg P \\lor \\neg Q \\lor R$ is Horn ($1$ positive literal); $P \\lor Q$ is NOT Horn ($2$ positive literals).',
+        whyItExists:
+          'General SAT/CNF inference is NP-complete (exponential worst case), yet restricting every rule to at most one positive conclusion (like Prolog / Datalog rules) collapses inference to blazing linear time!',
+        howItWorks: [
+          '**3 Kinds of Horn Clauses:** Definite clause (exact $1$ positive literal: $P_1 \\land \\dots \\land P_k \\to H$), Fact ($1$ positive, $0$ negative: $H$), and Goal/Integrity constraint ($0$ positive literals: $\\neg P_1 \\lor \\dots \\lor \\neg P_k$).',
+          '**Quick Count Test:** Rewrite the clause in CNF and count positive (un-negated) literals — $\\le 1$ is Horn, $\\ge 2$ is **NOT** Horn!',
+          '**Linear-Time Entailment:** Forward chaining and backward chaining are both sound, complete, and $O(|KB|)$ on Horn KBs.',
+        ],
+        tinyExample:
+          '$\\neg P \\lor \\neg Q \\lor R$ ($\\equiv (P \\land Q) \\to R$) has $1$ positive literal (`R`), so it is Horn; $P \\lor Q$ has $2$ positive literals, so it is **NOT** Horn.',
+        howItConnects:
+          'Classic GATE DA AI Logic MCQ separating NP-complete general SAT from linear-time Horn forward/backward chaining.',
+        prerequisiteTerms: [
+          'Literal & Clause',
+          'Conjunctive Normal Form (CNF)',
+          'Material Implication',
+        ],
       },
     ],
     generatorId: 'truth-entailment-gen',
@@ -696,78 +854,222 @@ export const MODULE_11_CHAPTERS: ChapterData[] = [
       {
         term: 'Domain of Discourse',
         symbol: '$D \\neq \\emptyset$',
+        category: 'AI & Logic',
         plainEnglish:
           'The non-empty universe of objects that your variables ($x, y, z$) range over—such as all toys in a room, all integers, or all students in a database.',
-        tinyExample: 'Testing an FOL claim on the tiny 2-object domain $D = \\{a, b\\}$ is often enough to disprove it.',
+        whyItExists:
+          'Quantifiers like "for all $x$" or "there exists $x$" have no truth value until you specify *which* collection of objects $x$ is allowed to pick from.',
+        howItWorks: [
+          '**Always Non-Empty:** Standard First-Order Logic requires $D \\neq \\emptyset$ (at least one object exists), which is why $\\forall x\\,P(x) \\to \\exists x\\,P(x)$ is valid!',
+          '**Variables Range Over ALL of $D$:** $\\forall x$ tests EVERY object in $D$ (including non-members like cubes when talking about balls), not just your target group.',
+        ],
+        tinyExample:
+          'Testing a candidate FOL equivalence on the tiny 2-object domain $D = \\{a, b\\}$ is usually enough to build a countermodel and disprove an invalid formula in seconds.',
+        howItConnects:
+          'Essential for constructing 2-element countermodels in **GATE DA 2026 Q.48** and grounding SQL/TRC tuples in Module 12.',
       },
       {
         term: 'Predicate & Function Symbol',
         symbol: '$P(x),\\; f(x)$',
+        category: 'AI & Logic',
         plainEnglish:
           'A predicate $P(x)$ tests a property or relation and returns TRUE or FALSE, whereas a function $f(x)$ takes an object and maps it to another object in the domain.',
-        tinyExample: '$\\text{Round}(x)$ is a predicate (returns $T/F$), while $\\text{FatherOf}(x)$ is a function (returns a person).',
+        whyItExists:
+          'Propositional logic needs separate atoms for every single individual (`Ball1_Round`, `Ball2_Round`, ...); predicates and functions let one compact expression talk about infinitely many objects at once.',
+        howItWorks: [
+          '**Predicate (`D^k -> {T, F}`):** Produces a truth value and can sit inside $\\land, \\lor, \\to, \\neg$ (e.g., $\\text{Loves}(x, y)$).',
+          '**Function (`D^k -> D`):** Produces a **term** (an object in $D$), so it can sit *inside* a predicate’s arguments (`Tall(FatherOf(x))`) — NEVER directly linked by $\\land$ or $\\to$!',
+        ],
+        tinyExample:
+          '$\\text{Round}(x)$ is a predicate (returns $T$ or $F$), while $\\text{FatherOf}(x)$ is a function (returns another person in $D$).',
+        howItConnects:
+          'Separates valid FOL terms from sentences and directly drives Unification and Skolem function construction.',
+        prerequisiteTerms: ['Domain of Discourse'],
       },
       {
         term: 'Universal Quantifier (“For All”)',
         symbol: '$\\forall x$',
+        category: 'AI & Logic',
         plainEnglish:
           'Asserts that a statement holds for every single object in the domain—and always pairs with implication ($\\to$) so objects outside your target group pass vacuously.',
-        tinyExample: '“All balls are round” translates to $\\forall x\\,(\\text{Ball}(x) \\to \\text{Round}(x))$, never with $\\land$.',
+        whyItExists:
+          'Lets you express universal rules ("All balls are round", "Every student passed") cleanly across any finite or infinite domain without listing every member.',
+        howItWorks: [
+          '**Golden Pairing ($\\forall$ with $\\to$):** Write $\\forall x\\,(A(x) \\to B(x))$ so non-$A$ objects evaluate $F \\to B(x) = T$ and pass harmlessly.',
+          '**Why $\\land$ Fails:** Writing $\\forall x\\,(A(x) \\land B(x))$ falsely demands that *every object in the entire universe* satisfies $A(x)$!',
+          '**“Except” Rule:** “All $A$ are $B$ except $C$” needs BOTH $(A \\land \\neg C) \\to B$ AND $(A \\land C) \\to \\neg B$.',
+        ],
+        tinyExample:
+          '“All balls are round” translates to $\\forall x\\,(\\text{Ball}(x) \\to \\text{Round}(x))$ — never with $\\land$ (which would claim a cube breaks the rule!).',
+        howItConnects:
+          'The #1 most-tested FOL translation rule in GATE DA (**GATE DA 2024 Q.54** & **2026 Q.14**) and mirrors SQL `NOT EXISTS` universal division.',
+        prerequisiteTerms: ['Domain of Discourse', 'Predicate & Function Symbol'],
       },
       {
         term: 'Existential Quantifier (“There Exists”)',
         symbol: '$\\exists x$',
+        category: 'AI & Logic',
         plainEnglish:
           'Asserts that at least one object in the domain satisfies a property—and always pairs with conjunction ($\\land$) so a non-member cannot sneak through via vacuous implication.',
-        tinyExample: '“Some ball is round” translates to $\\exists x\\,(\\text{Ball}(x) \\land \\text{Round}(x))$.',
+        whyItExists:
+          'Lets you state existence claims ("Some ball is round", "There is a student who failed") by requiring at least one genuine witness object in $D$.',
+        howItWorks: [
+          '**Golden Pairing ($\\exists$ with $\\land$):** Write $\\exists x\\,(A(x) \\land B(x))$ so the witness must genuinely satisfy BOTH $A(x)$ and $B(x)$.',
+          '**Why $\\to$ Fails:** Writing $\\exists x\\,(A(x) \\to B(x))$ is cheated by ANY non-$A$ object in $D$, because $F \\to B(x) = T$ even when zero $A$’s exist!',
+          '**Distribution Rule:** $\\exists x\\,(P(x) \\lor Q(x)) \\equiv (\\exists x\\,P(x)) \\lor (\\exists x\\,Q(x))$ holds, whereas $\\exists$ does NOT distribute across $\\land$!',
+        ],
+        tinyExample:
+          '“Some ball is round” translates to $\\exists x\\,(\\text{Ball}(x) \\land \\text{Round}(x))$; on a cube-only world $D = \\{\\text{cube}_1\\}$, this correctly returns FALSE.',
+        howItConnects:
+          'Tested directly in **GATE DA 2024 Q.54**, **2026 Q.14**, and **2026 Q.48**, and maps directly to SQL `EXISTS` subqueries in Module 12.',
+        prerequisiteTerms: ['Domain of Discourse', 'Predicate & Function Symbol'],
       },
       {
         term: 'Quantifier Negation (De Morgan Duality)',
         symbol: '$\\neg\\forall \\equiv \\exists\\neg$',
+        category: 'AI & Logic',
         plainEnglish:
           'Pushing a negation sign across a quantifier flips $\\forall$ into $\\exists$ (and $\\exists$ into $\\forall$) while moving $\\neg$ inside the body.',
-        tinyExample: 'Negating “Everyone passed” ($\\neg\\forall x\\,P(x)$) gives “Someone failed” ($\\exists x\\,\\neg P(x)$).',
+        whyItExists:
+          'Proving a universal claim FALSE needs only one counterexample (an existential!), and converting FOL sentences into CNF requires pushing every $\\neg$ all the way inward onto atomic predicates.',
+        howItWorks: [
+          '**Two Flip Rules:** $\\neg\\forall x\\,\\Phi(x) \\equiv \\exists x\\,\\neg\\Phi(x)$ and $\\neg\\exists x\\,\\Phi(x) \\equiv \\forall x\\,\\neg\\Phi(x)$.',
+          '**Inside Implication Trap:** Negating “All $A$ are $B$” gives $\\neg\\forall x\\,(A(x) \\to B(x)) \\equiv \\exists x\\,\\neg(A(x) \\to B(x)) \\equiv \\exists x\\,(A(x) \\land \\neg B(x))$ (“Some $A$ is not $B$”).',
+          '**Nested Quantifiers:** Push $\\neg$ across each quantifier one by one from left to right, flipping every $\\forall \\leftrightarrow \\exists$.',
+        ],
+        tinyExample:
+          'Negating “Everyone passed” ($\\neg\\forall x\\,P(x)$) produces “Someone did not pass” ($\\exists x\\,\\neg P(x)$) — NOT “Nobody passed” ($\\forall x\\,\\neg P(x)$)!',
+        howItConnects:
+          'Directly tested in FOL negation/equivalence PYQs and powers SQL `NOT EXISTS` rewriting for relational division in Module 12.',
+        prerequisiteTerms: [
+          'Universal Quantifier (“For All”)',
+          'Existential Quantifier (“There Exists”)',
+        ],
       },
       {
         term: 'Quantifier Order',
         symbol: '$\\forall x\\exists y$ vs. $\\exists y\\forall x$',
+        category: 'AI & Logic',
         plainEnglish:
           'The order of mixed quantifiers changes meaning dramatically: $\\exists y\\forall x\\,R(x,y)$ claims one single universal $y$ works for everyone, whereas $\\forall x\\exists y\\,R(x,y)$ lets each $x$ pick its own $y$.',
-        tinyExample: '“Everyone has a mother” ($\\forall x\\exists y$) is true, whereas “One person is everyone’s mother” ($\\exists y\\forall x$) is false.',
+        whyItExists:
+          'Swapping adjacent same-type quantifiers ($\\forall x\\forall y$ or $\\exists x\\exists y$) is harmless, yet swapping $\\forall$ and $\\exists$ alters whether the witness $y$ is allowed to depend on $x$.',
+        howItWorks: [
+          '**One-Way Implication:** $\\exists y\\forall x\\,R(x, y) \\models \\forall x\\exists y\\,R(x, y)$ is ALWAYS valid (a single universal $y$ works for each $x$ too!).',
+          '**Converse Fails:** $\\forall x\\exists y\\,R(x, y) \\not\\models \\exists y\\forall x\\,R(x, y)$ — easily disproved on $D = \\{a, b\\}$ with $R = \\{(a, a), (b, b)\\}$!',
+          '**Same-Type Commutativity:** $\\forall x\\forall y \\equiv \\forall y\\forall x$ and $\\exists x\\exists y \\equiv \\exists y\\exists x$.',
+        ],
+        tinyExample:
+          '“Everyone has a mother” ($\\forall x\\exists y\\,\\text{Mother}(y, x)$) is true, whereas “One single person is everyone’s mother” ($\\exists y\\forall x\\,\\text{Mother}(y, x)$) is false.',
+        howItConnects:
+          'Classic GATE DA FOL validity trap (**GATE DA 2026 Q.48**) and determines whether Skolemization introduces a constant $c$ or a function $f(x)$.',
+        prerequisiteTerms: [
+          'Universal Quantifier (“For All”)',
+          'Existential Quantifier (“There Exists”)',
+        ],
       },
       {
         term: 'Valid FOL Formula & Countermodel',
+        category: 'AI & Logic',
         plainEnglish:
           'An FOL formula is valid if it is TRUE in every non-empty domain under every interpretation; a single small domain + predicate assignment that makes it FALSE is a countermodel proving it is NOT valid.',
-        tinyExample: 'Setting $P(a)=T, P(b)=F$ on $D=\\{a,b\\}$ is a countermodel disproving $(\\exists x\\,P(x)) \\to (\\forall x\\,P(x))$.',
+        whyItExists:
+          'You cannot draw a finite truth table over infinite domains — yet building a tiny 2-element countermodel $D = \\{a, b\\}$ kills false distribution and quantifier-swap options in 15 seconds!',
+        howItWorks: [
+          '**2-Element Domain Test:** Expand $\\forall x\\,\\Phi(x)$ as $\\Phi(a) \\land \\Phi(b)$ and $\\exists x\\,\\Phi(x)$ as $\\Phi(a) \\lor \\Phi(b)$ on $D = \\{a, b\\}$.',
+          '**Instant Falsification:** If ANY assignment of $T/F$ to $P(a), P(b), Q(a), Q(b)$ makes the formula FALSE, it is 100% **invalid**!',
+          '**Classic Invalid Traps:** $(\\exists x\\,P(x) \\land \\exists x\\,Q(x)) \\to \\exists x\\,(P(x) \\land Q(x))$ fails when $P(a)=T, P(b)=F, Q(a)=F, Q(b)=T$.',
+        ],
+        tinyExample:
+          'On $D = \\{a, b\\}$, setting $P(a) = T, P(b) = F$ makes $\\exists x\\,P(x)$ TRUE and $\\forall x\\,P(x)$ FALSE — a 2-object countermodel disproving $(\\exists x\\,P(x)) \\to (\\forall x\\,P(x))$.',
+        howItConnects:
+          'Exact 15-second weapon that crushes **GATE DA 2026 Q.48** FOL validity/distribution MCQs & MSQs.',
+        prerequisiteTerms: [
+          'Domain of Discourse',
+          'Universal Quantifier (“For All”)',
+          'Existential Quantifier (“There Exists”)',
+        ],
       },
       {
         term: 'Substitution',
         symbol: '$\\theta = \\{x / t\\}$',
+        category: 'AI & Logic',
         plainEnglish:
           'A simultaneous replacement map binding variables to terms (constants, variables, or function expressions), composed cleanly so bound variables don’t linger un-substituted.',
-        tinyExample: 'Applying $\\theta = \\{x/g(a),\\; y/b\\}$ to $P(x, f(y))$ produces $P(g(a), f(b))$.',
+        whyItExists:
+          'General FOL rules like $\\text{Mortal}(x)$ contain variables while facts like $\\text{Human}(\\text{Socrates})$ contain constants; substitutions bridge variables to concrete terms so rules can fire.',
+        howItWorks: [
+          '**Simultaneous Application:** Applying $\\theta = \\{x/t_1, y/t_2\\}$ replaces all occurrences of $x$ and $y$ at the same time.',
+          '**Composition Order ($\\theta_1 \\circ \\theta_2$):** First apply $\\theta_1$, then apply $\\theta_2$ to the *results* (so if $\\theta_1 = \\{x / f(y)\\}$ and $\\theta_2 = \\{y / a\\}$, the composed map is $\\{x / f(a), y / a\\}$).',
+        ],
+        tinyExample:
+          'Applying $\\theta = \\{x / g(a),\\; y / b\\}$ simultaneously to $P(x, f(y))$ produces $P(g(a), f(b))$.',
+        howItConnects:
+          'Basic algebraic operation used at every step of FOL Unification and Resolution.',
+        prerequisiteTerms: ['Predicate & Function Symbol'],
       },
       {
         term: 'Unification & Most General Unifier (MGU)',
         symbol: '$E_1\\theta = E_2\\theta$',
+        category: 'AI & Logic',
         plainEnglish:
           'Finding the least-restrictive substitution $\\theta$ that makes two predicate atoms syntactically identical so FOL Resolution can cancel them—without making unnecessary extra assumptions.',
-        tinyExample: 'Unifying $P(x, a)$ and $P(b, y)$ gives MGU $\\theta = \\{x/b,\\; y/a\\}$.',
+        whyItExists:
+          'To resolve $\\neg P(x, a)$ with $P(b, y)$, an FOL inference engine must match their arguments with the weakest commitment possible (MGU) so the resulting clause stays maximally reusable.',
+        howItWorks: [
+          '**Must Match Predicate & Arity:** Two atoms unify only if they share the exact same predicate name and argument count (and distinct constants like $a$ and $b$ NEVER unify!).',
+          '**Left-to-Right Mismatch Resolution:** Scan argument pairs; bind any variable $v$ to matching term $t$ (after the Occurs Check) and immediately propagate $\\{v / t\\}$ through the remaining pairs.',
+          '**Why "Most General"?** Any other unifier $\\sigma$ can be obtained by specializing the MGU ($\\sigma = \\text{MGU} \\circ \\lambda$) — e.g., unifying $P(x, y)$ with $P(z, z)$ gives $\\{x/z, y/z\\}$, NOT $\\{x/a, y/a, z/a\\}$!',
+        ],
+        tinyExample:
+          'Unifying $P(x, f(y))$ and $P(g(a), f(b))$ matches $x \\mapsto g(a)$ and $y \\mapsto b$, yielding MGU $\\theta = \\{x / g(a),\\; y / b\\}$.',
+        howItConnects:
+          'High-yield FOL deduction skill for GATE DA Unification & Resolution questions.',
+        prerequisiteTerms: ['Substitution', 'Predicate & Function Symbol'],
       },
       {
         term: 'Occurs Check',
         symbol: '$v \\in \\text{Vars}(t)$',
+        category: 'AI & Logic',
         plainEnglish:
           'A safety guard during unification that refuses to bind a variable $v$ to any term $t$ that already contains $v$, preventing infinite self-nesting loops.',
-        tinyExample: 'Trying to unify $P(x, x)$ with $P(y, f(y))$ demands $y = f(y)$, which fails the Occurs Check immediately.',
+        whyItExists:
+          'Without the Occurs Check, binding $y \\mapsto f(y)$ implies $y = f(f(f(\\dots)))$ — an infinite non-existent term that breaks soundness and can hang a unification engine.',
+        howItWorks: [
+          '**Check Before Every Binding:** Whenever unifying variable $v$ with a non-identical term $t$, verify that $v$ does NOT appear anywhere inside $t$.',
+          '**Immediate Failure:** If $v \\in \\text{Vars}(t)$, unification **fails** (no finite MGU exists!).',
+        ],
+        tinyExample:
+          'Unifying $P(x, x)$ with $P(y, f(y))$ first binds $x \\mapsto y$, which turns the second pair into $y$ vs $f(y)$ — since $y \\in \\text{Vars}(f(y))$, the Occurs Check rejects unification immediately!',
+        howItConnects:
+          'Classic GATE DA Unification trap option where two atoms look superficially unifiable until you propagate the first binding.',
+        prerequisiteTerms: [
+          'Substitution',
+          'Unification & Most General Unifier (MGU)',
+        ],
       },
       {
         term: 'Skolemization (Skolem Constant & Function)',
         symbol: '$c,\\; f(x)$',
+        category: 'AI & Logic',
         plainEnglish:
           'The step in FOL-to-CNF conversion that removes $\\exists y$ by naming the witness: a fresh constant $c$ if no $\\forall$ encloses it, or a fresh function $f(x_1, \\dots, x_k)$ of all enclosing $\\forall$ variables.',
-        tinyExample: '$\\forall x\\exists y\\,R(x,y)$ becomes $\\forall x\\,R(x, f(x))$, whereas $\\exists y\\forall x\\,R(x,y)$ becomes $\\forall x\\,R(x, c)$.',
+        whyItExists:
+          'FOL Resolution only operates on quantifier-free CNF clauses; Skolemization eliminates every $\\exists$ while preserving satisfiability AND faithfully recording which $\\forall$ variables the witness depends on.',
+        howItWorks: [
+          '**Zero Enclosing $\\forall$ $\\implies$ Skolem Constant:** Replace $\\exists y$ with a brand-new constant $c$ not already used in the KB.',
+          '**Enclosing $\\forall x_1 \\dots \\forall x_k$ $\\implies$ Skolem Function:** Replace $\\exists y$ with a brand-new function $f(x_1, \\dots, x_k)$ taking ALL outer $\\forall$ variables as arguments so each tuple can pick its own witness!',
+          '**Satisfiability-Preserving (Not Logically Equivalent!):** Skolemization guarantees $S$ is satisfiable iff $\\text{Skolem}(S)$ is satisfiable — exact requirement for proof by refutation.',
+        ],
+        tinyExample:
+          '$\\forall x\\exists y\\,R(x, y)$ Skolemizes to $\\forall x\\,R(x, f(x))$ (each $x$ gets its own $f(x)$), whereas $\\exists y\\forall x\\,R(x, y)$ Skolemizes to $\\forall x\\,R(x, c)$ (one shared constant $c$)!',
+        howItConnects:
+          'Completes the FOL-to-CNF pipeline and directly tests why quantifier order matters before running FOL Resolution.',
+        prerequisiteTerms: [
+          'Existential Quantifier (“There Exists”)',
+          'Quantifier Order',
+          'Predicate & Function Symbol',
+        ],
       },
     ],
     generatorId: 'truth-entailment-gen',

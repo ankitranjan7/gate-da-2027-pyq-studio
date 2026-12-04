@@ -36,79 +36,205 @@ export const MODULE_7_CHAPTERS: ChapterData[] = [
       {
         term: 'Orthogonal Vectors',
         symbol: '$u^T v = 0$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Two vectors are orthogonal when they meet at an exact $90^\\circ$ right angle, meaning their dot product vanishes and they share zero component along each other.',
-        tinyExample: '$[3, 4]^T$ and $[-4, 3]^T$ are orthogonal because $3(-4) + 4(3) = 0$.',
+        whyItExists:
+          'Perpendicular directions decouple multi-dimensional math completely—turning tangled sums of squares into clean Pythagorean additions with zero cross-terms.',
+        howItWorks: [
+          '**Zero Dot Product:** $u^T v = \\sum u_i v_i = 0$ (and $\\mathbf{0}$ is trivially orthogonal to every vector).',
+          '**Pythagorean Theorem in $\\mathbb{R}^n$:** Whenever $u^T v = 0$, $\\|u + v\\|_2^2 = \\|u\\|_2^2 + \\|v\\|_2^2$ with zero $2u^T v$ cross-term!',
+          '**Automatic Independence:** Any set of mutually orthogonal **non-zero** vectors is automatically linearly independent.',
+        ],
+        tinyExample:
+          '$[3, 4]^T$ and $[-4, 3]^T$ are orthogonal because $3(-4) + 4(3) = 0$, and $\\|[3,4]^T + [-4,3]^T\\|_2^2 = 50 = 25 + 25$.',
+        howItConnects:
+          'Foundation for orthogonal bases, projections, Spectral Theorem, SVD, and uncorrelated principal components in PCA (**GATE DA 2026 Q.11**).',
+        prerequisiteTerms: ['Vector, Norm & Dot Product'],
       },
       {
         term: 'Orthonormal Set / Basis',
         symbol: '$q_i^T q_j = \\delta_{ij}$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Think of an orthonormal set as perpendicular unit rulers: every vector has exact length $1$, and every distinct pair meets at $90^\\circ$ — guaranteeing automatic linear independence.',
-        tinyExample: '$\\{\\frac{1}{\\sqrt{2}}[1, 1]^T,\\; \\frac{1}{\\sqrt{2}}[-1, 1]^T\\}$ is an orthonormal basis of $\\mathbb{R}^2$.',
+        whyItExists:
+          'Expanding a vector in a tilted basis requires solving a linear system $Ac = x$, whereas in an orthonormal basis every coordinate is just one instant dot product $c_i = q_i^T x$!',
+        howItWorks: [
+          '**Kronecker Delta Rule ($\\delta_{ij}$):** $q_i^T q_i = \\|q_i\\|_2^2 = 1$ (unit length) and $q_i^T q_j = 0$ for all $i \\neq j$ (perpendicular).',
+          '**Effortless Coordinates:** For any vector $x$ in the span, $x = (q_1^T x)q_1 + \\dots + (q_k^T x)q_k$—no matrix inversion needed!',
+        ],
+        tinyExample:
+          '$\\{\\frac{1}{\\sqrt{2}}[1, 1]^T,\\; \\frac{1}{\\sqrt{2}}[-1, 1]^T\\}$ is an orthonormal basis of $\\mathbb{R}^2$: each has length $1$ and their dot product is $0$.',
+        howItConnects:
+          'Columns of every orthogonal matrix $Q$, $QR$ factor, Spectral basis, and SVD matrices $U, V$.',
+        prerequisiteTerms: ['Orthogonal Vectors', 'Vector, Norm & Dot Product'],
       },
       {
         term: 'Orthogonal Matrix',
         symbol: '$Q^T Q = Q Q^T = I_n$',
+        category: 'Linear Algebra',
         plainEnglish:
           'A square matrix whose columns are orthonormal is called orthogonal — its best superpower is that its inverse is simply its transpose ($Q^{-1} = Q^T$), saving you from elimination forever.',
-        tinyExample: 'Any 2D rotation $R(\\theta)$ or reflection $\\text{diag}(1, -1)$ is an orthogonal matrix with $\\det(Q) = \\pm 1$.',
+        whyItExists:
+          'Coordinate changes in PCA, QR, and SVD need transformations that never distort distances, never amplify numerical noise, and invert in zero arithmetic cost.',
+        howItWorks: [
+          '**Square + Orthonormal Columns:** $Q^T Q = I_n \\implies Q^{-1} = Q^T$ (and its rows are automatically orthonormal too!).',
+          '**Determinant & Eigenvalues:** $\\det(Q) = \\pm 1$ ($+1$ for pure rotation, $-1$ for reflection), and every eigenvalue (real or complex) has magnitude $|\\lambda| = 1$.',
+          '**Warning on Tall $Q$:** If $Q \\in \\mathbb{R}^{m\\times k}$ is rectangular ($m > k$) with orthonormal columns, then $Q^T Q = I_k$ holds, but $Q Q^T \\neq I_m$ (it is a projection matrix!).',
+        ],
+        tinyExample:
+          'Any 2D rotation $R(\\theta)$ ($\\det = +1$) or reflection $\\text{diag}(1, -1)$ ($\\det = -1$) is an orthogonal matrix satisfying $Q^T Q = I_2$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2025 Q.52** (norm-preserving matrices) and **2026 Q.21**, and drives Spectral Theorem ($Q\\Lambda Q^T$) and SVD ($U\\Sigma V^T$).',
+        prerequisiteTerms: ['Orthonormal Set / Basis', 'Matrix as a Linear Transformation'],
       },
       {
         term: 'Rotation Matrix',
         symbol: '$R(\\theta) = \\begin{bmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{bmatrix}$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Multiplying by $R(\\theta)$ spins every 2D arrow counter-clockwise by angle $\\theta$ without stretching or flipping it; repeating the spin $k$ times simply adds the angles: $R(\\theta)^k = R(k\\theta)$.',
-        tinyExample: 'For $\\theta = 2\\pi/5$, $R(\\theta)^5 = R(2\\pi) = I_2$, so $R(\\theta)^{2026} = R(\\theta)$.',
+        whyItExists:
+          'Multiplying a $2 \\times 2$ matrix $2026$ times by hand is impossible; spotting that it is a rotation turns $M^{2026}$ into a 5-second angle remainder modulo $2\\pi$.',
+        howItWorks: [
+          '**Spot-It Pattern:** Equal diagonal entries $\\cos\\theta$ and opposite off-diagonal entries $\\mp\\sin\\theta$ with $\\cos^2\\theta + \\sin^2\\theta = 1$ and $\\det = +1$.',
+          '**Power Law:** $R(\\theta)^k = R(k\\theta)$ and $R(\\theta)^{-1} = R(-\\theta) = R(\\theta)^T$.',
+          '**Complex Eigenvalues:** For $\\theta \\notin \\{0, \\pi\\}$, $R(\\theta)$ spins every non-zero vector off its line, so it has **no real eigenvectors** (eigenvalues are $e^{\\pm i\\theta}$).',
+        ],
+        tinyExample:
+          'For $\\theta = 2\\pi/5$, $R(\\theta)^5 = R(2\\pi) = I_2$, so $R(\\theta)^{2026} = (I_2)^{405} R(\\theta) = R(\\theta)$ immediately!',
+        howItConnects:
+          'Directly solves **GATE DA 2026 Q.21** ($M^{2026}$) and **GATE DA 2026 Q.46** (block rotation trace $1 + 2\\cos t$).',
+        prerequisiteTerms: ['Orthogonal Matrix'],
       },
       {
         term: 'Norm-Preserving Map (Isometry)',
         symbol: '$\\|Ax\\|_2 = \\|x\\|_2\\;\\forall x$',
+        category: 'Linear Algebra',
         plainEnglish:
           'A rigid motion that keeps every vector’s length and every angle completely frozen — for real square matrices, preserving all Euclidean norms is 100% equivalent to $A^T A = I_n$.',
-        tinyExample: 'Rotations and reflections are isometries; note that $R(\\pi/2)$ preserves norms yet has complex eigenvalues $\\pm i$.',
+        whyItExists:
+          'GATE MSQs often disguise orthogonal matrices behind geometric wording ("preserves Euclidean norm for all $x$") instead of writing $A^T A = I$; recognizing the equivalence unlocks all properties at once.',
+        howItWorks: [
+          '**Algebraic Proof:** $\\|Ax\\|_2^2 = \\|x\\|_2^2 \\iff x^T(A^T A)x = x^T I_n x$ for all $x \\iff A^T A = I_n$.',
+          '**Automatic Bonuses:** Preserves all dot products ($(Ax)^T(Ay) = x^T y$), distances ($\\|Ax - Ay\\|_2 = \\|x - y\\|_2$), and invertibility ($\\text{rank} = n$, $|\\det A| = 1$).',
+          '**Trap:** Does NOT guarantee real eigenvalues (e.g., $90^\\circ$ rotation has eigenvalues $\\pm i$)!',
+        ],
+        tinyExample:
+          'Rotations and reflections are isometries; note that $R(\\pi/2) = \\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}$ preserves every length yet has complex eigenvalues $\\pm i$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2025 Q.52** (which properties follow from $\\|Ax\\|_2 = \\|x\\|_2$).',
+        prerequisiteTerms: ['Orthogonal Matrix', 'Rotation Matrix', 'Vector, Norm & Dot Product'],
       },
       {
         term: 'Orthogonal Projection',
         symbol: '$p = Pb$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Think of dropping a vertical flashlight shadow from point $b$ straight down at $90^\\circ$ onto a line or subspace $U$ — the shadow $p$ is the single closest point in $U$ to $b$.',
-        tinyExample: 'Projecting $[3, 1]^T$ onto $\\text{span}([1, 1]^T)$ lands at $[2, 2]^T$ with perpendicular error $[1, -1]^T$.',
+        whyItExists:
+          'When $Ax = b$ has no exact solution (noisy real-world data), you want the closest possible approximation inside $C(A)$—and Euclidean distance is minimized uniquely by dropping a $90^\\circ$ orthogonal shadow!',
+        howItWorks: [
+          '**Line Formula (1D):** Projecting $b$ onto non-zero line $a$ gives $p = \\frac{a^T b}{a^T a}\\,a$.',
+          '**Perpendicular Error Rule:** The residual error $e = b - p$ satisfies $u^T e = 0$ for every $u \\in U$, so by Pythagoras $\\|b\\|_2^2 = \\|p\\|_2^2 + \\|e\\|_2^2$.',
+        ],
+        tinyExample:
+          'Projecting $b = [3, 1]^T$ onto line $a = [1, 1]^T$ gives $p = \\frac{3+1}{1+1}[1,1]^T = [2, 2]^T$, with perpendicular error $e = [1, -1]^T$ ($e^T a = 0$).',
+        howItConnects:
+          'Geometric engine of Ordinary Least Squares regression, Gram-Schmidt orthogonalization, and PCA reconstruction error.',
+        prerequisiteTerms: ['Orthogonal Vectors', 'Vector, Norm & Dot Product'],
       },
       {
         term: 'Projection Matrix',
         symbol: '$P^2 = P,\\; P^T = P$',
+        category: 'Linear Algebra',
         plainEnglish:
           'The linear operator that performs orthogonal projection onto subspace $U$; it keeps everything in $U$ untouched (eigenvalue $1$) and flattens $U^\\perp$ to zero (eigenvalue $0$), with $\\text{tr}(P) = \\text{rank}(P) = \\dim U$.',
-        tinyExample: 'If $Q \\in \\mathbb{R}^{10\\times 5}$ has orthonormal columns, $P = Q Q^T$ has rank $5$ and nullity $5$.',
+        whyItExists:
+          'Packages orthogonal projection onto any subspace $U$ into one matrix $P$ whose algebraic identities ($P^2 = P = P^T$) solve rank, trace, nullity, and singular-value questions instantly.',
+        howItWorks: [
+          '**Two Explicit Formulas:** Using an orthonormal basis $Q$ of $U$: $P = Q Q^T$; using any independent basis $A$ of $U$: $P = A(A^T A)^{-1}A^T$.',
+          '**Spectral Signature:** Eigenvalues are strictly $1$ (multiplicity $k = \\dim U$) and $0$ (multiplicity $n - k = \\text{nullity}(P)$), so $\\text{tr}(P) = \\text{rank}(P) = k$ and singular values equal eigenvalues!',
+        ],
+        tinyExample:
+          'If $Q \\in \\mathbb{R}^{10\\times 5}$ has orthonormal columns, $P = Q Q^T$ has $P^2 = P = P^T$, $\\text{rank}(P) = \\text{tr}(P) = 5$, and $\\text{nullity}(P) = 5$.',
+        howItConnects:
+          'Directly tested across **GATE DA 2024 Q.49**, **2025 Q.50** (singular values of projection), and **2026 Q.52**.',
+        prerequisiteTerms: ['Orthogonal Projection', 'Orthonormal Set / Basis', 'Eigenvalue & Eigenvector'],
       },
       {
         term: 'Normal Equations',
         symbol: '$A^T A \\hat{x} = A^T b$',
+        category: 'Linear Algebra',
         plainEnglish:
           'When $Ax = b$ has no exact solution, forcing the error vector $b - A\\hat{x}$ to stand perpendicular to every column of $A$ immediately writes down the normal equations for the best least-squares fit.',
-        tinyExample: 'For 1D line $a = [2, 1]^T$ and $b = [5, 1]^T$, $5\\alpha = 11$ gives $\\alpha = 2.2$.',
+        whyItExists:
+          'Turns an unsolvable overdetermined dataset ($m \\gg n$ equations) into a clean square $n \\times n$ linear system that yields the exact Ordinary Least Squares (OLS) weights $\\hat{x}$.',
+        howItWorks: [
+          '**One-Line Derivation:** Error $e = b - A\\hat{x}$ must be orthogonal to every column of $A \\iff A^T(b - A\\hat{x}) = \\mathbf{0} \\iff A^T A \\hat{x} = A^T b$.',
+          '**Closed Form When Full Column Rank:** If columns of $A$ are linearly independent, $A^T A$ is invertible (SPD), giving the unique minimizer $\\hat{x} = (A^T A)^{-1} A^T b$.',
+        ],
+        tinyExample:
+          'For 1D column $a = [2, 1]^T$ and target $b = [5, 1]^T$, $a^T a = 5$ and $a^T b = 11$, so $5\\hat{\\alpha} = 11 \\implies \\hat{\\alpha} = 2.2$.',
+        howItConnects:
+          'Exact closed-form solver for Ordinary Least Squares in Module 14 ML (and adding $+\\lambda I$ yields Ridge Regression!).',
+        prerequisiteTerms: ['Orthogonal Projection', 'Matrix as a Linear Transformation'],
       },
       {
         term: 'Centering Matrix',
         symbol: '$M = I_n - \\frac{1}{n}\\mathbf{1}\\mathbf{1}^T$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Subtracting a vector’s mean from every entry is literally an orthogonal projection onto the zero-sum hyperplane $\\mathbf{1}^\\perp$, so $M^T = M = M^2$ (NOT $I_n$!) and $\\text{tr}(M) = n - 1$.',
-        tinyExample: 'On $x = [2, 5, 8]^T$ (mean $5$), $Mx = [-3, 0, 3]^T$ and $\\text{tr}(M) = 2$.',
+        whyItExists:
+          'Data preprocessing in PCA and covariance matrices always centers features to mean $0$; seeing $M$ as a projection onto $\\mathbf{1}^\\perp$ immediately reveals its rank, eigenvalues, and Rayleigh maximum.',
+        howItWorks: [
+          '**Complementary Projection:** $P_{\\mathbf{1}} = \\frac{1}{n}\\mathbf{1}\\mathbf{1}^T$ projects onto the constant line $\\text{span}(\\mathbf{1})$, so $M = I_n - P_{\\mathbf{1}}$ projects onto $\\mathbf{1}^\\perp$.',
+          '**Common Exam Trap:** $M$ is symmetric ($M^T = M$) and idempotent ($M^2 = M$), NOT orthogonal ($M^T M = M \\neq I_n$ because $M$ is singular with $M\\mathbf{1} = \\mathbf{0}$!).',
+        ],
+        tinyExample:
+          'On $x = [2, 5, 8]^T$ (mean $5$), $Mx = [-3, 0, 3]^T$, $M^2 x = Mx$, and $\\text{tr}(M) = 3 - 1 = 2$.',
+        howItConnects:
+          'Directly tested in **GATE DA 2026 Q.52** and **GATE DA 2026 Q.65** ($\\max_{\\|x\\|=1} x^T M x = 1$).',
+        prerequisiteTerms: ['Projection Matrix', 'Orthogonal Projection'],
       },
       {
         term: 'Gram-Schmidt Orthogonalization',
         symbol: '$u_k = a_k - \\sum_{j=1}^{k-1}(q_j^T a_k)q_j$',
+        category: 'Linear Algebra',
         plainEnglish:
           'A step-by-step straightening recipe: take each tilted basis vector $a_k$, peel off its shadows along all previously built perpendicular unit vectors $q_j$, and divide by its length to get $q_k$.',
-        tinyExample: 'From $a_1=[3,0]^T, a_2=[2,4]^T$, peeling $2q_1$ from $a_2$ leaves $[0,4]^T$, normalizing to $q_2=[0,1]^T$.',
+        whyItExists:
+          'Raw linearly independent columns are rarely perpendicular; Gram-Schmidt converts any independent basis into an orthonormal basis spanning the exact same subspace without changing its span.',
+        howItWorks: [
+          '**Step 1 (Normalize First Vector):** $q_1 = a_1 / \\|a_1\\|_2$.',
+          '**Step 2 (Subtract Prior Shadows):** For each $k \\ge 2$, compute $u_k = a_k - \\sum_{j=1}^{k-1}(q_j^T a_k)q_j$ so $u_k \\perp q_1, \\dots, q_{k-1}$.',
+          '**Step 3 (Normalize):** Set $q_k = u_k / \\|u_k\\|_2$ (hitting $u_k = \\mathbf{0}$ means $a_k$ was linearly dependent on prior vectors!).',
+        ],
+        tinyExample:
+          'From $a_1=[3,0]^T, a_2=[2,4]^T$: $q_1 = [1,0]^T$; peel shadow $(q_1^T a_2)q_1 = 2[1,0]^T$ from $a_2$ to leave $u_2 = [0,4]^T$, normalizing to $q_2=[0,1]^T$.',
+        howItConnects:
+          'Constructs the $Q$ matrix in $QR$ factorization and builds orthonormal bases for projections and numerical least squares.',
+        prerequisiteTerms: ['Orthonormal Set / Basis', 'Orthogonal Projection'],
       },
       {
         term: 'QR Factorization',
         symbol: '$A = QR$',
+        category: 'Linear Algebra',
         plainEnglish:
           'This packages Gram-Schmidt into one sleek equation: $Q$ holds the orthonormal directions and upper-triangular $R$ records the coordinates needed to rebuild $A$, turning least squares into quick back-substitution $R\\hat{x} = Q^T b$.',
-        tinyExample: 'For $A = \\begin{bmatrix} 3 & 2 \\\\ 0 & 4 \\end{bmatrix}$, $Q = I_2$ and $R = \\begin{bmatrix} 3 & 2 \\\\ 0 & 4 \\end{bmatrix}$.',
+        whyItExists:
+          'Forming $A^T A$ directly in Normal Equations squares the condition number and can lose numerical accuracy; $QR$ solves Least Squares cleanly and stably with $O(n^2)$ back-substitution.',
+        howItWorks: [
+          '**Matrix Entries:** $Q = [q_1 \\; \\cdots \\; q_n]$ has orthonormal columns ($Q^T Q = I_n$), and upper-triangular $R$ has $R_{jk} = q_j^T a_k$ above the diagonal and $R_{kk} = \\|u_k\\|_2 > 0$ on the diagonal.',
+          '**Least-Squares Shortcut:** Plugging $A = QR$ into $A^T A \\hat{x} = A^T b$ cancels $Q^T Q = I_n$ and $R^T$ cleanly, leaving $R\\hat{x} = Q^T b$!',
+        ],
+        tinyExample:
+          'For $A = \\begin{bmatrix} 3 & 2 \\\\ 0 & 4 \\end{bmatrix}$, $q_1 = [1,0]^T, q_2 = [0,1]^T$, so $Q = I_2$ and $R = \\begin{bmatrix} 3 & 2 \\\\ 0 & 4 \\end{bmatrix}$.',
+        howItConnects:
+          'Core numerical factorization in the GATE DA Linear Algebra syllabus for stable Least Squares and eigenvalue iteration.',
+        prerequisiteTerms: ['Gram-Schmidt Orthogonalization', 'Orthonormal Set / Basis', 'Normal Equations'],
       },
     ],
     generatorId: 'rotation-power-gen',
@@ -675,79 +801,207 @@ export const MODULE_7_CHAPTERS: ChapterData[] = [
       {
         term: 'Determinant',
         symbol: '$\\det(A) = \\prod_{i=1}^n \\lambda_i$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Geometrically, $\\det(A)$ is the signed volume scaling factor of the transformation $A$ — it equals $0$ if and only if $A$ flattens space (singular / dependent rows), and always equals the product of all eigenvalues.',
-        tinyExample: 'If Row 3 $=$ Row 1 $+$ Row 2, space collapses flat so $\\det(M) = 0$ and $\\det(M^2 + 12M) = 0$.',
+        whyItExists:
+          'Tests invertibility in one number, measures Jacobian area/volume stretching in multivariate probability, and factors polynomial matrix determinants without expanding giant $n \\times n$ arrays.',
+        howItWorks: [
+          '**Multiplicative (NOT Linear!):** $\\det(AB) = \\det(A)\\det(B)$, $\\det(A^T) = \\det(A)$, and scaling an $n \\times n$ matrix scales all $n$ dimensions: $\\det(cA) = c^n \\det(A)$!',
+          '**Zero Detector:** $\\det(A) = 0 \\iff A$ is singular $\\iff \\text{rank}(A) < n \\iff 0$ is an eigenvalue of $A$.',
+          '**Triangular Shortcut:** The determinant of any triangular or diagonal matrix is simply the product of its diagonal entries.',
+        ],
+        tinyExample:
+          'If Row 3 $=$ Row 1 $+$ Row 2, space collapses flat so $\\det(M) = 0$, and factoring gives $\\det(M^2 + 12M) = \\det(M)\\det(M + 12I) = 0$ immediately.',
+        howItConnects:
+          'Directly cracks **GATE DA 2024 Q.35** ($\\det(M^2 + 12M)$), **2024 Q.13**, and powers Sylvester’s Criterion in Ch.3.',
+        prerequisiteTerms: ['Matrix as a Linear Transformation', 'Eigenvalue & Eigenvector'],
       },
       {
         term: 'Trace',
         symbol: '$\\text{tr}(A) = \\sum_{i=1}^n A_{ii} = \\sum_{i=1}^n \\lambda_i$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Simply add the entries down the main diagonal of a square matrix — remarkably, that instant sum ALWAYS equals the sum of all its eigenvalues, and obeys cyclic invariance $\\text{tr}(AB) = \\text{tr}(BA)$.',
-        tinyExample: 'For $M(t) = \\text{diag}(1, R(t))$, $\\text{tr}(M(t)) = 1 + 2\\cos t = \\sum \\lambda_i$ instantly.',
+        whyItExists:
+          'Finding eigenvalues of a large matrix can take minutes, yet trace gives you their exact sum in 2 seconds straight from the raw diagonal—even when eigenvalues are complex!',
+        howItWorks: [
+          '**Linear (NOT Multiplicative!):** $\\text{tr}(A + B) = \\text{tr}(A) + \\text{tr}(B)$ and $\\text{tr}(cA) = c\\,\\text{tr}(A)$ (unlike $\\det$, trace NEVER splits products!).',
+          '**Cyclic Invariance:** $\\text{tr}(AB) = \\text{tr}(BA)$ and $\\text{tr}(ABC) = \\text{tr}(CAB)$, giving the instant outer-product shortcut $\\text{tr}(u v^T) = v^T u$.',
+          '**Total Variance in PCA:** For a covariance matrix $\\Sigma$, $\\text{tr}(\\Sigma) = \\sum \\lambda_i$ equals the total variance across all features.',
+        ],
+        tinyExample:
+          'For block matrix $M(t) = \\text{diag}(1, R(t))$, $\\text{tr}(M(t)) = 1 + \\cos t + \\cos t = 1 + 2\\cos t = \\sum \\lambda_i$ instantly.',
+        howItConnects:
+          'Directly solves **GATE DA 2026 Q.46** (sum of eigenvalues via trace) and computes total variance explained in PCA.',
+        prerequisiteTerms: ['Matrix as a Linear Transformation', 'Eigenvalue & Eigenvector', 'Summation Notation (Sigma)'],
       },
       {
         term: 'Eigenvalue & Eigenvector',
         symbol: '$Av = \\lambda v \\;(v \\neq 0)$',
+        category: 'Linear Algebra',
         plainEnglish:
           'An eigenvector $v$ is a special non-zero arrow that $A$ never knocks off its own line — $A$ only stretches, shrinks, or flips it by the scalar factor $\\lambda$ (its eigenvalue).',
-        tinyExample: 'If every row of $A$ sums to $1$, then $A\\mathbf{1} = 1\\cdot\\mathbf{1}$, so $\\mathbf{1}$ is an eigenvector with $\\lambda = 1$.',
+        whyItExists:
+          'Along an eigenvector, complicated matrix multiplication collapses into simple scalar multiplication—unlocking matrix powers $A^k$, Markov steady states, PCA axes, and stability analysis.',
+        howItWorks: [
+          '**Non-Zero Vector Mandatory:** $v$ MUST be $\\neq \\mathbf{0}$ (whereas $\\lambda = 0$ is 100% legal and means $v \\in N(A)$!).',
+          '**Row-Sum Shortcut:** If every row of $A$ sums to the same constant $c$, then $A\\mathbf{1} = c\\mathbf{1}$—so $\\mathbf{1}$ is an eigenvector with eigenvalue $\\lambda = c$!',
+          '**Transpose Keeps Eigenvalues:** $A$ and $A^T$ share the exact same eigenvalues (though usually different eigenvectors).',
+        ],
+        tinyExample:
+          'If every row of a Markov matrix $A$ sums to $1$, then $A\\mathbf{1} = 1\\cdot\\mathbf{1}$, giving $\\lambda = 1$ with eigenvector $\\mathbf{1}$ in two seconds.',
+        howItConnects:
+          'Directly tested in **GATE DA 2025 Q.13** (row-sum eigenvector) and underpins Diagonalization, Spectral Theorem, and PCA (**2025 Q.60**).',
+        prerequisiteTerms: ['Matrix as a Linear Transformation'],
       },
       {
         term: 'Characteristic Polynomial',
         symbol: '$p(\\lambda) = \\det(\\lambda I_n - A)$',
+        category: 'Linear Algebra',
         plainEnglish:
           'The degree-$n$ polynomial whose roots are the exact eigenvalues of $A$; for any $2\\times 2$ matrix, you can write it directly as $\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = 0$.',
-        tinyExample: 'For $\\begin{bmatrix} 2 & -1 \\\\ 3 & 1 \\end{bmatrix}$, $\\lambda^2 - 3\\lambda + 5 = 0$ has $\\Delta = -11 < 0$ (complex pair).',
+        whyItExists:
+          'Converts the matrix equation $Av = \\lambda v$ into an ordinary scalar polynomial equation whose roots give every eigenvalue (real or complex).',
+        howItWorks: [
+          '**Derivation:** $Av = \\lambda v \\iff (\\lambda I_n - A)v = \\mathbf{0}$ has a non-zero solution $v \\iff \\det(\\lambda I_n - A) = 0$.',
+          '**$2\\times 2$ Instant Discriminant:** For $\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = 0$, $\\Delta = \\text{tr}(A)^2 - 4\\det(A)$ classifies roots as distinct real ($>0$), repeated real ($=0$), or complex conjugates ($<0$).',
+        ],
+        tinyExample:
+          'For $\\begin{bmatrix} 2 & -1 \\\\ 3 & 1 \\end{bmatrix}$ ($\\text{tr}=3, \\det=5$), $\\lambda^2 - 3\\lambda + 5 = 0$ has $\\Delta = 9 - 20 = -11 < 0$ (complex conjugate pair).',
+        howItConnects:
+          'Directly solves **GATE DA 2024 Q.13** (eigenvalue type classification) and defines Cayley-Hamilton ($p(A) = 0$).',
+        prerequisiteTerms: ['Determinant', 'Trace', 'Eigenvalue & Eigenvector'],
       },
       {
         term: 'Eigenspace',
         symbol: '$E_\\lambda = \\text{Null}(A - \\lambda I_n)$',
+        category: 'Linear Algebra',
         plainEnglish:
           'This is the subspace containing all eigenvectors belonging to the same eigenvalue $\\lambda$ (together with $0$), found by solving the homogeneous system $(A - \\lambda I_n)v = 0$.',
-        tinyExample: 'For $A = I_n + xx^T$, the eigenspace for $\\lambda = 1$ is the $(n-1)$-D hyperplane $x^\\perp$.',
+        whyItExists:
+          'An eigenvalue can own a whole line, plane, or hyperplane of eigenvectors; measuring $\\dim(E_\\lambda)$ tells you whether a matrix has enough independent eigenvectors to be diagonalized.',
+        howItWorks: [
+          '**Always a Subspace:** Adding $\\mathbf{0}$ makes $E_\\lambda = N(A - \\lambda I_n)$ a true subspace of $\\mathbb{R}^n$ with dimension $\\text{nullity}(A - \\lambda I_n) = n - \\text{rank}(A - \\lambda I_n)$.',
+          '**Distinct Eigenvalues Stay Independent:** Eigenvectors from different eigenvalues $\\lambda_1 \\neq \\lambda_2$ are ALWAYS linearly independent (and perpendicular when $A = A^T$!).',
+        ],
+        tinyExample:
+          'For $A = I_n + xx^T$, $A - I_n = xx^T$ has rank $1$, so the eigenspace for $\\lambda = 1$ is the $(n-1)$-dimensional hyperplane $x^\\perp$.',
+        howItConnects:
+          'Determines Geometric Multiplicity, diagonalizability, and solves rank-1 update spectra (**GATE DA 2025 Q.28**).',
+        prerequisiteTerms: ['Eigenvalue & Eigenvector'],
       },
       {
         term: 'Algebraic vs. Geometric Multiplicity',
         symbol: '$1 \\le \\text{GM}(\\lambda) \\le \\text{AM}(\\lambda)$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Algebraic multiplicity counts how many times root $\\lambda$ repeats in the characteristic polynomial, while geometric multiplicity counts how many independent eigenvectors $\\lambda$ actually owns ($\\dim E_\\lambda$).',
-        tinyExample: 'For $\\begin{bmatrix} 2 & 1 \\\\ 0 & 2 \\end{bmatrix}$, $\\lambda = 2$ has $\\text{AM} = 2$ but only $\\text{GM} = 1$.',
+        whyItExists:
+          'Repeated roots are the ONLY place diagonalization can fail; comparing $\\text{GM}(\\lambda)$ against $\\text{AM}(\\lambda)$ diagnoses defective (non-diagonalizable) matrices immediately.',
+        howItWorks: [
+          '**Algebraic Multiplicity ($\\text{AM}$):** Exponent $k$ of $(\\lambda - \\lambda_0)^k$ in $p(\\lambda)$; across all roots, $\\sum \\text{AM} = n$.',
+          '**Geometric Multiplicity ($\\text{GM}$):** $\\text{GM}(\\lambda) = \\dim E_\\lambda = n - \\text{rank}(A - \\lambda I_n)$, always satisfying $1 \\le \\text{GM}(\\lambda) \\le \\text{AM}(\\lambda)$.',
+          '**Diagonalization Rule:** $A$ is diagonalizable iff $\\text{GM}(\\lambda) = \\text{AM}(\\lambda)$ for every eigenvalue $\\lambda$.',
+        ],
+        tinyExample:
+          'For $\\begin{bmatrix} 2 & 1 \\\\ 0 & 2 \\end{bmatrix}$, $p(\\lambda) = (\\lambda - 2)^2$ gives $\\text{AM}(2) = 2$, yet $A - 2I$ has rank $1$, so $\\text{GM}(2) = 2 - 1 = 1 < 2$ (not diagonalizable).',
+        howItConnects:
+          'Frequent GATE MSQ test separating matrices that are diagonalizable from defective shear/nilpotent matrices.',
+        prerequisiteTerms: ['Characteristic Polynomial', 'Eigenspace'],
       },
       {
         term: 'Diagonalization',
         symbol: '$A = P \\Lambda P^{-1}$',
+        category: 'Linear Algebra',
         plainEnglish:
           'A square matrix is diagonalizable when it owns $n$ linearly independent eigenvectors (meaning $\\text{GM}(\\lambda) = \\text{AM}(\\lambda)$ for every $\\lambda$), turning messy matrix powers into simple powers of diagonal entries $A^k = P\\Lambda^k P^{-1}$.',
-        tinyExample: 'Every matrix with $n$ distinct eigenvalues — and every real symmetric matrix — is diagonalizable.',
+        whyItExists:
+          'Changing coordinates into the eigenvector basis decouples a tangled $n$-variable system into $n$ independent scalar stretches—making $A^{100}$ or $e^{At}$ trivial to compute.',
+        howItWorks: [
+          '**Matrix Roles:** Columns of $P$ are $n$ linearly independent eigenvectors, and $\\Lambda = \\text{diag}(\\lambda_1, \\dots, \\lambda_n)$ holds their matching eigenvalues in the same order.',
+          '**Two Fast Guarantees:** Every matrix with **$n$ distinct eigenvalues** is diagonalizable, and every **real symmetric matrix** is *orthogonally* diagonalizable ($P^{-1} = P^T$) even with repeated eigenvalues!',
+          '**Power Collapse:** $(P\\Lambda P^{-1})^k = P \\Lambda^k P^{-1}$ because every inner $P^{-1}P = I_n$ cancels out.',
+        ],
+        tinyExample:
+          'Any $3 \\times 3$ matrix with eigenvalues $\\{1, 2, 5\\}$ (all distinct) is guaranteed diagonalizable, and $A^{10} = P\\,\\text{diag}(1^{10}, 2^{10}, 5^{10})\\,P^{-1}$.',
+        howItConnects:
+          'Bridge to the Spectral Theorem ($Q\\Lambda Q^T$) in Ch.3 and Markov-chain / matrix-power questions in GATE DA.',
+        prerequisiteTerms: ['Eigenvalue & Eigenvector', 'Algebraic vs. Geometric Multiplicity'],
       },
       {
         term: 'Spectral Mapping (Matrix Polynomials)',
         symbol: '$Av = \\lambda v \\implies p(A)v = p(\\lambda)v$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Plugging a matrix $A$ into any polynomial $p(t)$ keeps the exact same eigenvectors and simply passes every eigenvalue through the polynomial $\\lambda \\mapsto p(\\lambda)$.',
-        tinyExample: 'If $A$ has eigenvalues $5$ and $2$, then $A^2 + 2A$ has eigenvalues $35$ and $8$, so $\\det = 280$.',
+        whyItExists:
+          'Instead of actually multiplying out $A^3 + 5A^2 - 2A + 7I$ to find its eigenvalues, trace, or determinant, you simply evaluate $p(\\lambda_i)$ on each scalar eigenvalue in seconds.',
+        howItWorks: [
+          '**Shift & Power Rules:** Eigenvalues of $A + cI$ are $\\lambda_i + c$; eigenvalues of $A^k$ are $\\lambda_i^k$; eigenvalues of $A^{-1}$ (if invertible) are $1/\\lambda_i$.',
+          '**Determinant & Trace Bonus:** $\\det(p(A)) = \\prod_i p(\\lambda_i)$ and $\\text{tr}(p(A)) = \\sum_i p(\\lambda_i)$—works even when $A$ is NOT diagonalizable!',
+        ],
+        tinyExample:
+          'If $A$ has eigenvalues $5$ and $2$, then $A^2 + 2A$ has eigenvalues $5^2 + 2(5) = 35$ and $2^2 + 2(2) = 8$, so $\\det(A^2 + 2A) = 35 \\times 8 = 280$.',
+        howItConnects:
+          'Directly accelerates **GATE DA 2024 Q.35**, **2025 Q.13**, and Ridge shift $X^T X + \\lambda I$ ($\\mu_i \\mapsto \\mu_i + \\lambda$).',
+        prerequisiteTerms: ['Eigenvalue & Eigenvector', 'Determinant', 'Trace'],
       },
       {
         term: 'Rank-1 Update (Perturbation)',
         symbol: '$A = cI_n + uv^T$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Adding an outer product $uv^T$ to $cI_n$ leaves all $n - 1$ directions perpendicular to $v$ untouched at eigenvalue $c$, and shifts only the single remaining eigenvalue to $c + v^T u$.',
-        tinyExample: 'For unit $x$, $I_n + xx^T$ has eigenvalues $\\{2, 1, \\dots, 1\\}$, so $\\det = 2$ and $\\text{rank} = n$.',
+        whyItExists:
+          'GATE DA loves huge $n \\times n$ matrices built as $cI_n + uv^T$ (like $I_n + xx^T$ or all-ones matrices $aI + b\\mathbf{1}\\mathbf{1}^T$); knowing this 1-line spectrum avoids computing an $n \\times n$ determinant completely.',
+        howItWorks: [
+          '**Step 1 (The $n - 1$ Unchanged Directions):** For any $w \\perp v$ ($v^T w = 0$), $(cI + uv^T)w = cw$, giving eigenvalue $c$ with multiplicity $n - 1$.',
+          '**Step 2 (The 1 Shifted Direction):** On $u$ itself, $(cI + uv^T)u = c u + (v^T u) u = (c + v^T u)u$, giving the final eigenvalue $c + v^T u$ (confirmed by $\\text{tr}(uv^T) = v^T u$!).',
+          '**Instant Determinant:** $\\det(cI_n + uv^T) = c^{n-1}(c + v^T u)$ (Matrix Determinant Lemma!).',
+        ],
+        tinyExample:
+          'For unit vector $x$ ($x^T x = 1$), $I_n + xx^T$ has eigenvalues $\\{2, 1, \\dots, 1\\}$, so $\\det = 2$ and $\\text{rank} = n$ instantaneously.',
+        howItConnects:
+          'Directly cracks **GATE DA 2025 Q.28** ($I_n + xx^T$ spectrum/determinant) and centering matrix $I_n - \\frac{1}{n}\\mathbf{1}\\mathbf{1}^T$ (**2026 Q.52**).',
+        prerequisiteTerms: ['Eigenvalue & Eigenvector', 'Eigenspace', 'Trace'],
       },
       {
         term: 'Cayley-Hamilton Theorem',
         symbol: '$p(A) = 0$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Every square matrix obeys its own characteristic equation when you replace $\\lambda$ by $A$ — letting you collapse huge powers $A^k$ (and even $A^{-1}$) down to combinations of $I, A, \\dots, A^{n-1}$.',
-        tinyExample: 'For any $2\\times 2$ matrix, $A^2 = \\text{tr}(A)A - \\det(A)I_2$ reduces every higher power instantly.',
+        whyItExists:
+          'Computes $A^5$, $A^{-1}$, or polynomial expressions in $A$ without ever finding eigenvectors or checking whether $A$ is diagonalizable.',
+        howItWorks: [
+          '**$2\\times 2$ Workhorse:** $A^2 - \\text{tr}(A)A + \\det(A)I_2 = 0 \\implies A^2 = \\text{tr}(A)A - \\det(A)I_2$.',
+          '**Instant Inverse:** Whenever $\\det(A) \\neq 0$, rearranging gives $A^{-1} = \\frac{1}{\\det(A)}(\\text{tr}(A)I_2 - A)$ (and similarly for any $n \\times n$!).',
+          '**Universal Validity:** Holds for EVERY square matrix over $\\mathbb{R}$ or $\\mathbb{C}$—even non-diagonalizable ones!',
+        ],
+        tinyExample:
+          'For $A$ with $\\text{tr}(A)=3$ and $\\det(A)=2$, $A^2 = 3A - 2I_2$, so $A^3 = 3A^2 - 2A = 3(3A-2I) - 2A = 7A - 6I_2$.',
+        howItConnects:
+          'Fast degree-reduction tool for matrix-power and matrix-inverse problems across GATE Linear Algebra.',
+        prerequisiteTerms: ['Characteristic Polynomial', 'Determinant', 'Trace'],
       },
       {
         term: 'Nilpotent Matrix',
         symbol: '$A^k = 0 \\;(A \\neq 0)$',
+        category: 'Linear Algebra',
         plainEnglish:
           'A non-zero matrix whose powers eventually vanish to the zero matrix; every single eigenvalue of a nilpotent matrix is $0$, and a non-zero nilpotent matrix can never be diagonalized.',
-        tinyExample: '$A = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} \\neq 0$ has $A^2 = 0$ and eigenvalues $0, 0$.',
+        whyItExists:
+          'Serves as the cleanest spectral counterexample proving that having all real eigenvalues (even all $0$s!) does NOT guarantee diagonalizability.',
+        howItWorks: [
+          '**All Eigenvalues Are Zero:** If $Av = \\lambda v$ and $A^k = 0$, then $0 = A^k v = \\lambda^k v \\implies \\lambda = 0$ (so $\\text{tr}(A) = 0$ and $\\det(A) = 0$!).',
+          '**Never Diagonalizable (If $A \\neq 0$):** If $A = P\\Lambda P^{-1}$ with $\\Lambda = 0$, that would force $A = 0$—contradiction!',
+        ],
+        tinyExample:
+          '$A = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} \\neq 0$ satisfies $A^2 = 0$, has eigenvalues $0, 0$, and cannot be diagonalized.',
+        howItConnects:
+          'Standard GATE MSQ trap-buster whenever an option claims "$\\text{all eigenvalues } 0 \\implies A = 0$" or "real eigenvalues $\\implies$ diagonalizable".',
+        prerequisiteTerms: ['Eigenvalue & Eigenvector', 'Diagonalization'],
       },
     ],
     generatorId: 'rotation-power-gen',
@@ -1300,86 +1554,226 @@ export const MODULE_7_CHAPTERS: ChapterData[] = [
       {
         term: 'Symmetric Matrix',
         symbol: '$A = A^T$',
+        category: 'Linear Algebra',
         plainEnglish:
           'A square matrix that matches its own mirror image across the main diagonal ($A_{ij} = A_{ji}$) — real symmetric matrices are the friendliest matrices in math because their eigenvalues are always real and their eigenvectors are perpendicular.',
-        tinyExample: 'Every covariance matrix $\\Sigma$, Gram matrix $X^T X$, and Hessian $\\nabla^2 f$ is symmetric.',
+        whyItExists:
+          'Every core matrix in Machine Learning and Statistics—covariance $\\Sigma$, Gram matrix $X^T X$, kernel matrices, and Hessians $\\nabla^2 f$—is symmetric, unlocking clean real geometry everywhere.',
+        howItWorks: [
+          '**Real Spectrum Guaranteed:** A real symmetric matrix NEVER has complex eigenvalues.',
+          '**Orthogonal Eigenvectors:** Eigenvectors corresponding to distinct eigenvalues $\\lambda_1 \\neq \\lambda_2$ are automatically perpendicular ($v_1^T v_2 = 0$), and even repeated eigenvalues have full orthogonal bases.',
+        ],
+        tinyExample:
+          'Every covariance matrix $\\Sigma$, Gram matrix $X^T X$, projection $P = Q Q^T$, and smooth Hessian $\\nabla^2 f$ satisfies $A = A^T$.',
+        howItConnects:
+          'Prerequisite for the Spectral Theorem, Positive Definiteness, Rayleigh Quotient, and PCA (**GATE DA 2025 Q.60**, **2026 Q.11 & Q.65**).',
+        prerequisiteTerms: ['Matrix as a Linear Transformation', 'Eigenvalue & Eigenvector'],
       },
       {
         term: 'Spectral Theorem',
         symbol: '$A = Q \\Lambda Q^T$',
+        category: 'Linear Algebra',
         plainEnglish:
           'This cornerstone theorem guarantees that every real symmetric matrix can be rotated by an orthogonal matrix $Q$ into a pure diagonal stretch $\\Lambda$ — erasing all messy cross-terms cleanly.',
-        tinyExample: 'For $\\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}$, $Q$ rotates by $45^\\circ$ to reveal $\\Lambda = \\text{diag}(3, 1)$.',
+        whyItExists:
+          'Turns any coupled quadratic form $x^T A x$ into a pure sum of squares $\\sum \\lambda_i y_i^2$ along orthogonal axes—the exact mathematical engine behind PCA and convexity classification.',
+        howItWorks: [
+          '**Orthogonal Diagonalization:** $A = Q \\Lambda Q^T = \\sum_{i=1}^n \\lambda_i q_i q_i^T$, where $Q^T Q = I_n$ holds orthonormal eigenvectors and $\\Lambda = \\text{diag}(\\lambda_1, \\dots, \\lambda_n)$ holds real eigenvalues.',
+          '**No Defective Cases:** Unlike general matrices, a real symmetric matrix is ALWAYS orthogonally diagonalizable—even when eigenvalues repeat!',
+        ],
+        tinyExample:
+          'For $\\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}$, rotating by $45^\\circ$ ($Q = \\frac{1}{\\sqrt{2}}\\begin{bmatrix} 1 & -1 \\\\ 1 & 1 \\end{bmatrix}$) diagonalizes it to $\\Lambda = \\text{diag}(3, 1)$.',
+        howItConnects:
+          'Directly drives PCA principal axes (**GATE DA 2026 Q.11**), Rayleigh Quotient optimization (**2026 Q.65**), and SVD derivation via $A^T A$.',
+        prerequisiteTerms: ['Symmetric Matrix', 'Eigenvalue & Eigenvector'],
       },
       {
         term: 'Quadratic Form',
         symbol: '$q(x) = x^T A x = \\sum_{i,j} A_{ij} x_i x_j$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Think of a quadratic form as a multi-dimensional parabola shaped by symmetric matrix $A$: it can curve purely upward like a bowl, purely downward like a dome, or twist into a saddle.',
-        tinyExample: 'For $A = \\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}$, $x^T A x = 2x_1^2 + 2x_1 x_2 + 2x_2^2$.',
+        whyItExists:
+          'Near any critical point $\\nabla f(w) = \\mathbf{0}$, Taylor’s expansion approximates a loss surface by $\\frac{1}{2}d^T H d$—so the sign of the quadratic form decides minimum vs. maximum vs. saddle.',
+        howItWorks: [
+          '**Diagonal vs. Off-Diagonal:** Diagonal entries $A_{ii}$ multiply pure squares $x_i^2$; symmetric off-diagonals $A_{ij} = A_{ji}$ combine into $2A_{ij} x_i x_j$.',
+          '**Symmetrize First!** For any non-symmetric $C$, $x^T C x = x^T \\left(\\frac{C + C^T}{2}\\right) x$—always symmetrize before checking definiteness or eigenvalues!',
+          '**Principal-Axis View:** Setting $y = Q^T x$ rewrites $x^T A x = \\sum_{i=1}^n \\lambda_i y_i^2$, making its sign transparent from the eigenvalues $\\lambda_i$.',
+        ],
+        tinyExample:
+          'For $A = \\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}$, $x^T A x = 2x_1^2 + 2x_1 x_2 + 2x_2^2 = 3y_1^2 + y_2^2 > 0$ for all $x \\neq 0$.',
+        howItConnects:
+          'Links Linear Algebra directly to Calculus convexity/Hessians, Rayleigh Quotient (**GATE DA 2026 Q.65**), and Ridge Regression loss bowls.',
+        prerequisiteTerms: ['Symmetric Matrix', 'Spectral Theorem', 'Vector, Norm & Dot Product'],
       },
       {
         term: 'Positive Definite (SPD)',
         symbol: '$A \\succ 0 \\iff x^T A x > 0\\;(\\forall x \\neq 0)$',
+        category: 'Linear Algebra',
         plainEnglish:
           'A symmetric matrix is positive definite when its bowl $x^T A x$ curves strictly upward in every direction — equivalently, every single eigenvalue $\\lambda_i$ is strictly positive, guaranteeing invertibility and a unique global minimum.',
-        tinyExample: 'For $X$ with independent columns, Gram matrix $X^T X \\succ 0$ and Ridge Hessian $X^T X + \\lambda I \\succ 0$.',
+        whyItExists:
+          'When an ML loss Hessian is SPD (like Ridge Regression’s $2(X^T X + \\lambda I)$), gradient descent is guaranteed to converge to the single unique global minimum with zero flat traps or saddles.',
+        howItWorks: [
+          '**3 Equivalent Tests (for Symmetric $A$):** (1) $x^T A x > 0$ for all $x \\neq \\mathbf{0}$, (2) ALL eigenvalues $\\lambda_i > 0$, (3) ALL leading principal minors $\\Delta_1, \\dots, \\Delta_n > 0$ (Sylvester’s Criterion).',
+          '**Automatic Guarantees:** Every SPD matrix is strictly invertible ($\\det(A) = \\prod \\lambda_i > 0$), has positive diagonal entries ($A_{ii} > 0$), and admits Cholesky $A = L L^T$.',
+        ],
+        tinyExample:
+          'When $X$ has linearly independent columns, $X^T X \\succ 0$; for ANY $X$ and $\\lambda > 0$, the Ridge matrix $X^T X + \\lambda I \\succ 0$ is strictly SPD!',
+        howItConnects:
+          'Directly tested in **GATE DA 2025 Q.38** (Gram matrix $X^T X$) and proves strict convexity of OLS and Ridge Regression in Module 14.',
+        prerequisiteTerms: ['Quadratic Form', 'Spectral Theorem'],
       },
       {
         term: 'Positive Semidefinite (PSD)',
         symbol: '$A \\succeq 0 \\iff x^T A x \\ge 0\\;(\\forall x)$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Like a flat-bottomed trough, a PSD symmetric matrix never dips below zero (all $\\lambda_i \\ge 0$), though it may have flat directions with eigenvalue $0$; every Gram matrix $X^T X$ is automatically PSD.',
-        tinyExample: 'An orthogonal projection $P = Q Q^T$ has eigenvalues $\\{1, 0\\}$, so it is symmetric PSD.',
+        whyItExists:
+          'Real-world covariance matrices $\\Sigma$, kernel matrices, projections, and rank-deficient $X^T X$ can have zero-variance directions—so PSD (rather than strict SPD) is their exact universal property.',
+        howItWorks: [
+          '**Eigenvalue Rule:** Symmetric $A$ is PSD iff ALL eigenvalues satisfy $\\lambda_i \\ge 0$ (zero is allowed, so PSD matrices can be singular!).',
+          '**Gram Guarantee:** For ANY rectangular matrix $A$, $x^T (A^T A) x = \\|Ax\\|_2^2 \\ge 0$, proving $A^T A$ and $A A^T$ are ALWAYS PSD.',
+          '**Minor Trap:** Leading minors $\\Delta_k \\ge 0$ alone do NOT prove PSD (e.g., $\\text{diag}(0, -1)$ has $\\Delta_1 = \\Delta_2 = 0$ yet is NOT PSD)—you need ALL principal minors $\\ge 0$!',
+        ],
+        tinyExample:
+          'An orthogonal projection $P = Q Q^T$ has eigenvalues $\\{1, 0\\}$, so $x^T P x = \\|Q^T x\\|_2^2 \\ge 0$ makes it symmetric PSD.',
+        howItConnects:
+          'Characterizes every covariance matrix $\\Sigma$, orthogonal projection (**GATE DA 2025 Q.50**), and convex ML loss Hessian.',
+        prerequisiteTerms: ['Quadratic Form', 'Positive Definite (SPD)'],
       },
       {
         term: 'Sylvester’s Criterion',
         symbol: '$\\Delta_1 > 0, \\Delta_2 > 0, \\dots, \\Delta_n > 0$',
+        category: 'Linear Algebra',
         plainEnglish:
           'A fast shortcut for checking if a **symmetric** matrix is strictly positive definite without finding eigenvalues: simply check that every top-left $k\\times k$ corner determinant $\\Delta_k$ is strictly positive.',
-        tinyExample: 'For $\\begin{bmatrix} 2 & -1 \\\\ -1 & 2 \\end{bmatrix}$, $\\Delta_1 = 2 > 0$ and $\\Delta_2 = 3 > 0 \\implies$ SPD.',
+        whyItExists:
+          'Computing eigenvalues of a $3 \\times 3$ matrix means solving a cubic equation; Sylvester’s Criterion checks just three tiny determinants ($1\\times 1$, $2\\times 2$, $3\\times 3$) in 15 seconds.',
+        howItWorks: [
+          '**Symmetric Input Only:** Confirm $A = A^T$ first (or replace $C$ by $\\frac{1}{2}(C + C^T)$ for quadratic forms).',
+          '**Strict SPD Test:** $A \\succ 0 \\iff \\Delta_1 > 0, \\Delta_2 > 0, \\dots, \\Delta_n > 0$.',
+          '**Negative Definite Flip:** $A \\prec 0$ (strictly downward dome) iff signs alternate starting negative: $\\Delta_1 < 0, \\Delta_2 > 0, \\Delta_3 < 0, \\dots$ ($(-1)^k \\Delta_k > 0$).',
+        ],
+        tinyExample:
+          'For $\\begin{bmatrix} 2 & -1 \\\\ -1 & 2 \\end{bmatrix}$, $\\Delta_1 = 2 > 0$ and $\\Delta_2 = 4 - 1 = 3 > 0 \\implies$ strictly SPD without solving for eigenvalues.',
+        howItConnects:
+          'Fastest exam check for SPD Hessians in multivariable Calculus/ML optimization and parameter-range GATE questions ("find $k$ so $A \\succ 0$").',
+        prerequisiteTerms: ['Positive Definite (SPD)', 'Symmetric Matrix'],
       },
       {
         term: 'Indefinite Matrix (Saddle)',
         symbol: '$\\lambda_{\\min} < 0 < \\lambda_{\\max}$',
+        category: 'Linear Algebra',
         plainEnglish:
           'When a symmetric matrix has at least one positive and one negative eigenvalue, its surface curves upward along one axis and downward along another — forming a Pringles-chip saddle.',
-        tinyExample: '$\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ has eigenvalues $3$ and $-1$, so it is indefinite.',
+        whyItExists:
+          'In non-convex optimization (like deep neural networks), indefinite Hessians identify saddle points where the gradient is zero yet the point is neither a local minimum nor a local maximum.',
+        howItWorks: [
+          '**Mixed Signs:** There exist vectors with $x^T A x > 0$ AND vectors with $y^T A y < 0$.',
+          '**Instant $2 \\times 2$ Detector:** For a $2 \\times 2$ symmetric matrix, $\\det(A) = \\lambda_1 \\lambda_2 < 0$ immediately proves one positive and one negative eigenvalue (indefinite saddle!).',
+        ],
+        tinyExample:
+          '$\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}$ has $\\det = 1 - 4 = -3 < 0$ (eigenvalues $3$ and $-1$), so it is indefinite.',
+        howItConnects:
+          'Directly classifies saddle points via the 2D Hessian test in Calculus and deep-learning optimization landscapes.',
+        prerequisiteTerms: ['Quadratic Form', 'Symmetric Matrix', 'Derivative, Gradient & Gradient Descent'],
       },
       {
         term: 'Rayleigh Quotient',
         symbol: '$R_A(x) = \\frac{x^T A x}{x^T x}$',
+        category: 'Linear Algebra',
         plainEnglish:
           'Dividing $x^T A x$ by $\\|x\\|_2^2$ gives a weighted average of the eigenvalues of symmetric $A$; therefore its maximum on the unit sphere is ALWAYS $\\lambda_{\\max}(A)$ and its minimum is $\\lambda_{\\min}(A)$.',
-        tinyExample: 'For centering matrix $A = I_n - \\frac{1}{n}\\mathbf{1}\\mathbf{1}^T$, $\\max_{\\|x\\|_2=1} x^T A x = \\lambda_{\\max}(A) = 1$.',
+        whyItExists:
+          'Solves constrained quadratic maximization ($\\max_{\\|x\\|_2 = 1} x^T A x$) in 5 seconds without Lagrange multipliers—which is literally how PCA finds the top variance direction!',
+        howItWorks: [
+          '**Spectral Sandwich:** Writing $y = Q^T x$ gives $R_A(x) = \\frac{\\sum \\lambda_i y_i^2}{\\sum y_i^2}$, locking $\\lambda_{\\min}(A) \\le R_A(x) \\le \\lambda_{\\max}(A)$ for every $x \\neq \\mathbf{0}$.',
+          '**Where Extremes Hit:** Maximum $\\lambda_{\\max}$ is attained along the top unit eigenvector $q_1$; minimum $\\lambda_{\\min}$ along $q_n$.',
+          '**Scaled Sphere Shortcut:** If the constraint is $\\|x\\|_2 = r$, multiply by $r^2$: $\\max_{\\|x\\|_2 = r} x^T A x = r^2 \\lambda_{\\max}(A)$.',
+        ],
+        tinyExample:
+          'For centering projection $A = I_n - \\frac{1}{n}\\mathbf{1}\\mathbf{1}^T$ (eigenvalues $1, \\dots, 1, 0$), $\\max_{\\|x\\|_2=1} x^T A x = \\lambda_{\\max}(A) = 1$ immediately.',
+        howItConnects:
+          'Directly solves **GATE DA 2025 Q.60** (PCA max variance $= \\lambda_{\\max}$) and **GATE DA 2026 Q.65** (centering quadratic form max).',
+        prerequisiteTerms: ['Spectral Theorem', 'Quadratic Form', 'Vector, Norm & Dot Product'],
       },
       {
         term: 'Singular Value Decomposition (SVD)',
         symbol: '$A = U \\Sigma V^T = \\sum_{i=1}^r \\sigma_i u_i v_i^T$',
+        category: 'Linear Algebra',
         plainEnglish:
           'SVD works for EVERY matrix (even tall, wide, or singular ones!), breaking $A$ into three crystal-clear moves: rotate input space ($V^T$), stretch perpendicular axes by non-negative singular values ($\\Sigma$), and rotate output space ($U$).',
-        tinyExample: 'Any rank-1 matrix $uv^T$ is already in SVD form: $\\sigma_1 = \\|u\\|_2\\|v\\|_2$ with $\\hat{u} = u/\\|u\\|_2, \\hat{v} = v/\\|v\\|_2$.',
+        whyItExists:
+          'Eigendecomposition fails on rectangular data matrices ($m \\times n$) and non-symmetric matrices; SVD generalizes orthogonal diagonalization to EVERY real matrix, powering data compression, PCA, and pseudoinverses.',
+        howItWorks: [
+          '**Shapes & Orthogonal Factors:** For $A \\in \\mathbb{R}^{m\\times n}$, $U \\in \\mathbb{R}^{m\\times m}$ ($U^T U = I_m$, left singular vectors = eigenvectors of $A A^T$), $V \\in \\mathbb{R}^{n\\times n}$ ($V^T V = I_n$, right singular vectors = eigenvectors of $A^T A$), and $\\Sigma \\in \\mathbb{R}^{m\\times n}$ holds $\\sigma_1 \\ge \\dots \\ge \\sigma_r > 0$.',
+          '**Four Subspaces Bonus:** First $r$ columns of $U$ give an orthonormal basis of $C(A)$; first $r$ columns of $V$ give $C(A^T)$; remaining columns give $N(A^T)$ and $N(A)$!',
+          '**Optimal Low-Rank Approximation:** Keeping the top $k$ terms $\\sum_{i=1}^k \\sigma_i u_i v_i^T$ gives the best rank-$k$ approximation in both spectral and Frobenius norms (Eckart–Young).',
+        ],
+        tinyExample:
+          'Any rank-1 outer product $uv^T$ is already in SVD form: $\\sigma_1 = \\|u\\|_2\\|v\\|_2$ with $\\hat{u} = u/\\|u\\|_2$ and $\\hat{v} = v/\\|v\\|_2$.',
+        howItConnects:
+          'Directly cracks **GATE DA 2024 Q.61** (rank-1 SVD of $uu^T$), **2025 Q.50**, and powers truncated-SVD PCA in Module 15.',
+        prerequisiteTerms: ['Spectral Theorem', 'Positive Semidefinite (PSD)', 'Singular Values'],
       },
       {
         term: 'Singular Values',
         symbol: '$\\sigma_i(A) = \\sqrt{\\lambda_i(A^T A)} \\ge 0$',
+        category: 'Linear Algebra',
         plainEnglish:
           'These non-negative stretch factors measure how much $A$ amplifies each principal axis; for symmetric matrices $\\sigma_i = |\\lambda_i|$, and for symmetric PSD matrices $\\sigma_i = \\lambda_i$ exactly.',
-        tinyExample: 'For $M = u u^T$ with $u = [1,2,3,4,5]^T$, $\\sigma_1 = \\|u\\|_2^2 = 55$ and $\\sigma_2=\\dots=\\sigma_5=0$.',
+        whyItExists:
+          'Quantifies the exact energy/importance of each independent mode of any rectangular or non-symmetric matrix, and counts true rank via the number of strictly positive $\\sigma_i > 0$.',
+        howItWorks: [
+          '**Always Real & Non-Negative:** Because $A^T A$ is always symmetric PSD, its eigenvalues are $\\ge 0$, so $\\sigma_i = \\sqrt{\\lambda_i(A^T A)} \\ge 0$ always exist.',
+          '**Symmetric vs. Non-Symmetric Trap:** If $A = A^T$, $\\sigma_i(A) = |\\lambda_i(A)|$ (absolute value!); if $A$ is NOT symmetric, singular values do NOT equal $|\\lambda_i|$!',
+          '**Rank-1 Shortcut:** For $M = uv^T$, $\\sigma_1 = \\|u\\|_2\\|v\\|_2$ (and for $uu^T$, $\\sigma_1 = \\|u\\|_2^2$), with all other $\\sigma_i = 0$.',
+        ],
+        tinyExample:
+          'For $M = u u^T$ with $u = [1,2,3,4,5]^T$, $\\sigma_1 = \\|u\\|_2^2 = 1+4+9+16+25 = 55$ and $\\sigma_2 = \\dots = \\sigma_5 = 0$.',
+        howItConnects:
+          'Directly solves **GATE DA 2024 Q.61** ($uu^T$ largest singular value) and **GATE DA 2025 Q.50** (singular values of symmetric projection matrices).',
+        prerequisiteTerms: ['Positive Semidefinite (PSD)', 'Eigenvalue & Eigenvector'],
       },
       {
         term: 'Spectral & Frobenius Norm',
         symbol: '$\\|A\\|_2 = \\sigma_1,\\quad \\|A\\|_F = \\sqrt{\\sum \\sigma_i^2}$',
+        category: 'Linear Algebra',
         plainEnglish:
           'The spectral norm $\\sigma_1$ is the biggest stretch $A$ can apply to any unit vector, while the Frobenius norm measures the total energy across all entries ($\\sqrt{\\sum A_{ij}^2} = \\sqrt{\\sum \\sigma_i^2}$).',
-        tinyExample: 'For rank-1 $M = uv^T$ with $\\|u\\|_2=5, \\|v\\|_2=3$, both $\\|M\\|_2$ and $\\|M\\|_F$ equal $15$.',
+        whyItExists:
+          'Measures the size of matrix approximation errors (like low-rank SVD compression) and controls Lipschitz stability of neural-network weight layers.',
+        howItWorks: [
+          '**Spectral Norm ($\\|A\\|_2$):** $\\max_{\\|x\\|_2 = 1} \\|Ax\\|_2 = \\sigma_1$ (the largest singular value, matching $L_\\infty$ of the singular-value vector).',
+          '**Frobenius Norm ($\\|A\\|_F$):** $\\sqrt{\\sum_{i,j} A_{ij}^2} = \\sqrt{\\text{tr}(A^T A)} = \\sqrt{\\sum_{i=1}^r \\sigma_i^2}$ (matching $L_2$ of the singular values!).',
+          '**Orthogonal Invariance:** Multiplying $A$ by any orthogonal matrix $U$ or $V^T$ leaves both $\\|A\\|_2$ and $\\|A\\|_F$ completely unchanged.',
+        ],
+        tinyExample:
+          'For rank-1 $M = uv^T$ with $\\|u\\|_2=5$ and $\\|v\\|_2=3$, $\\sigma_1 = 15$ is the only non-zero singular value, so both $\\|M\\|_2$ and $\\|M\\|_F$ equal $15$.',
+        howItConnects:
+          'Used to compute SVD rank-$k$ reconstruction error ($\\sigma_{k+1}$ in spectral norm, $\\sqrt{\\sum_{i>k}\\sigma_i^2}$ in Frobenius norm).',
+        prerequisiteTerms: ['Singular Value Decomposition (SVD)', 'Singular Values', 'Vector, Norm & Dot Product'],
       },
       {
         term: 'Moore-Penrose Pseudoinverse & Condition Number',
         symbol: '$A^+ = V \\Sigma^+ U^T,\\quad \\kappa = \\frac{\\sigma_{\\max}}{\\sigma_{\\min}}$',
+        category: 'Linear Algebra',
         plainEnglish:
           'The pseudoinverse $A^+$ reverses every non-zero stretch ($1/\\sigma_i$) to find the minimum-norm least-squares fit even when $A$ is non-invertible, while $\\kappa$ measures how stretched (ill-conditioned) the optimization valley is.',
-        tinyExample: 'For SPD $B$ with eigenvalues $3$ and $1$, $\\kappa(B) = 3/1 = 3$ (a gently shaped ellipse).',
+        whyItExists:
+          'Real datasets are rectangular or nearly collinear so $A^{-1}$ does not exist or blows up; $A^+$ gives a universal safe inverse, and $\\kappa$ predicts how fast Gradient Descent converges.',
+        howItWorks: [
+          '**Building $\\Sigma^+$:** Transpose $\\Sigma$’s shape, invert every non-zero $\\sigma_i \\mapsto 1/\\sigma_i$, and leave all zero entries as $0$; then $A^+ = V \\Sigma^+ U^T$ gives $\\hat{x} = A^+ b$.',
+          '**Condition Number ($\\kappa \\ge 1$):** $\\kappa(A) = \\sigma_{\\max}/\\sigma_{\\min}$ (for SPD matrices, $\\lambda_{\\max}/\\lambda_{\\min}$); $\\kappa = 1$ is a perfect circle (orthogonal/identity), while huge $\\kappa$ creates a narrow canyon that makes Gradient Descent zig-zag!',
+          '**Ridge Cure:** Adding $+\\lambda I$ to $X^T X$ shifts every eigenvalue up by $+\\lambda$, dramatically shrinking $\\kappa$ and stabilizing inversion.',
+        ],
+        tinyExample:
+          'For SPD matrix $B$ with eigenvalues $3$ and $1$, $\\kappa(B) = 3/1 = 3$ (a gently shaped ellipse where Gradient Descent converges rapidly).',
+        howItConnects:
+          'Connects SVD directly to OLS/Ridge Regression stability and Gradient Descent convergence rates in Module 14 ML.',
+        prerequisiteTerms: ['Singular Value Decomposition (SVD)', 'Singular Values', 'Derivative, Gradient & Gradient Descent'],
       },
     ],
     generatorId: 'rank1-svd-gen',

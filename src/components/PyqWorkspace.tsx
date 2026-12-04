@@ -8,6 +8,13 @@ import type {
 } from '../types/curriculum'
 import type { SubjectTrackMeta } from '../data/subjectTracks'
 import { resolvePrimaryConceptIds } from '../utils/pyqCatalog'
+import {
+  collectPyqDeepDiveTerms,
+  lookupGlossaryTerm,
+  type GlossaryIndex,
+  type IndexedGlossaryTerm,
+} from '../utils/glossaryIndex'
+import { DeepDiveTermCard } from './DeepDiveTermCard'
 import { MathText } from './MathText'
 import { InteractiveSandbox } from './InteractiveSandboxes'
 import { InfiniteNumericalGenerator } from './NumericalGenerators'
@@ -34,6 +41,7 @@ import {
   FileText,
   FlaskConical,
   MessageSquarePlus,
+  Layers,
 } from 'lucide-react'
 
 export interface PyqWorkspaceProps {
@@ -43,10 +51,12 @@ export interface PyqWorkspaceProps {
   phase: 1 | 2
   question: PracticeQuestion
   topicQuestions: PracticeQuestion[]
+  glossaryIndex: GlossaryIndex
   progress: UserProgressState
   onBack: () => void
   onSelectQuestion: (chapterId: string, questionId: string, phase: 1 | 2) => void
   onNextUnsolved?: () => void
+  onOpenFullGlossary: (searchTerm?: string) => void
   onRecordAttempt: (questionId: string, correct: boolean, userAnswer: string) => void
   onToggleBookmark: (questionId: string) => void
   onSaveNote: (questionId: string, note: string) => void
@@ -376,10 +386,12 @@ export const PyqWorkspace: React.FC<PyqWorkspaceProps> = ({
   phase,
   question,
   topicQuestions,
+  glossaryIndex,
   progress,
   onBack,
   onSelectQuestion,
   onNextUnsolved,
+  onOpenFullGlossary,
   onRecordAttempt,
   onToggleBookmark,
   onSaveNote,
@@ -396,8 +408,12 @@ export const PyqWorkspace: React.FC<PyqWorkspaceProps> = ({
   const [stage2Unlocked, setStage2Unlocked] = useState<boolean>(Boolean(existingAttempt))
   const [expandedConcepts, setExpandedConcepts] = useState<Record<string, boolean>>({})
   const [neighborhoodTab, setNeighborhoodTab] = useState<
-    null | 'glossary' | 'playbook' | 'arsenal' | 'variations'
+    null | 'playbook' | 'arsenal' | 'variations'
   >(null)
+  const [deepDiveOpen, setDeepDiveOpen] = useState(false)
+  const [deepDiveScope, setDeepDiveScope] = useState<'foundations' | 'chapter'>('foundations')
+  const [activeDeepTermUid, setActiveDeepTermUid] = useState<string | null>(null)
+  const [deepDiveTrail, setDeepDiveTrail] = useState<IndexedGlossaryTerm[]>([])
   const [showNoteBox, setShowNoteBox] = useState(Boolean(savedNote))
   const [noteDraft, setNoteDraft] = useState(savedNote)
   const [elapsedSec, setElapsedSec] = useState(0)
@@ -428,6 +444,28 @@ export const PyqWorkspace: React.FC<PyqWorkspaceProps> = ({
     return chapter.questions.filter((q) => !anchorIds.has(q.id))
   }, [chapter.questions, topicQuestions])
 
+  const { chapterTerms, pyqFoundations } = useMemo(
+    () => collectPyqDeepDiveTerms(chapter, question, glossaryIndex),
+    [chapter, question, glossaryIndex]
+  )
+
+  const openDeepDiveTerm = (term: IndexedGlossaryTerm, fromTerm?: IndexedGlossaryTerm) => {
+    setDeepDiveOpen(true)
+    setDeepDiveScope(term.source === 'foundation' ? 'foundations' : 'chapter')
+    setActiveDeepTermUid(term.uid)
+    if (fromTerm) {
+      setDeepDiveTrail((prev) => [...prev, fromTerm])
+    } else {
+      setDeepDiveTrail([])
+    }
+  }
+
+  const handlePrerequisiteClick = (fromTerm: IndexedGlossaryTerm, prereqName: string) => {
+    const resolved = lookupGlossaryTerm(prereqName, glossaryIndex, chapter.id)
+    if (!resolved) return
+    openDeepDiveTerm(resolved, fromTerm)
+  }
+
   // Reset local workspace state whenever active question changes
   useEffect(() => {
     const prev = progress.questionAttempts[question.id]
@@ -439,6 +477,9 @@ export const PyqWorkspace: React.FC<PyqWorkspaceProps> = ({
     if (primaryConceptIds[0]) initExpanded[primaryConceptIds[0]] = true
     setExpandedConcepts(initExpanded)
     setNeighborhoodTab(null)
+    setDeepDiveOpen(false)
+    setActiveDeepTermUid(null)
+    setDeepDiveTrail([])
     setNoteDraft(progress.questionNotes[question.id] || '')
     setShowNoteBox(Boolean(progress.questionNotes[question.id]))
     setElapsedSec(0)
@@ -837,6 +878,162 @@ export const PyqWorkspace: React.FC<PyqWorkspaceProps> = ({
             </div>
           </section>
 
+          {/* =================================================================
+              DEEP-DIVE GLOSSARY & ZERO-PREREQUISITE FOUNDATIONS (Replaces Key Words)
+             ================================================================= */}
+          <section className="rounded-2xl border s-surface s-rail-formula p-4 sm:p-5 space-y-3.5 min-w-0">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div className="space-y-1 min-w-0 flex-1">
+                <div className="flex items-center gap-2 text-xs">
+                  <BookOpen className="w-4 h-4 shrink-0" style={{ color: 'var(--formula)' }} />
+                  <span
+                    className="font-bold uppercase tracking-wider text-[11px]"
+                    style={{ color: 'var(--formula-text)' }}
+                  >
+                    Deep-Dive Glossary &amp; Zero-Prerequisite Foundations
+                  </span>
+                </div>
+                <p className="text-xs s-text-secondary leading-relaxed">
+                  See an unfamiliar word in the solution above? Click any term below to unpack{' '}
+                  <strong>what it is</strong>, <strong>why it exists</strong>,{' '}
+                  <strong>how it works</strong>, a <strong>toy example</strong>, and every basic
+                  building block underneath it.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDeepDiveOpen((o) => !o)
+                    if (!deepDiveOpen && !activeDeepTermUid) {
+                      const first = pyqFoundations[0] || chapterTerms[0]
+                      if (first) {
+                        setDeepDiveScope(first.source === 'foundation' ? 'foundations' : 'chapter')
+                        setActiveDeepTermUid(first.uid)
+                      }
+                    }
+                  }}
+                  className="px-3 py-1.5 rounded-xl border s-btn-ghost text-xs font-semibold cursor-pointer inline-flex items-center gap-1"
+                >
+                  {deepDiveOpen ? (
+                    <>
+                      <ChevronDown className="w-3.5 h-3.5" /> Hide Deep-Dive
+                    </>
+                  ) : (
+                    <>
+                      <ChevronRight className="w-3.5 h-3.5" /> Open All (
+                      {pyqFoundations.length + chapterTerms.length})
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenFullGlossary()}
+                  className="px-3 py-1.5 rounded-xl border s-pill-formula text-xs font-semibold cursor-pointer"
+                >
+                  Full Glossary Tab →
+                </button>
+              </div>
+            </div>
+
+            {/* Instant Quick-Jump Chips for Foundations Used in THIS PYQ */}
+            {pyqFoundations.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-semibold s-text-muted mr-1">
+                  Basics used here:
+                </span>
+                {pyqFoundations.map((f) => {
+                  const isActive = deepDiveOpen && activeDeepTermUid === f.uid
+                  return (
+                    <button
+                      key={f.uid}
+                      type="button"
+                      onClick={() => openDeepDiveTerm(f)}
+                      className={`px-2.5 py-1 rounded-full border text-[11px] font-semibold cursor-pointer transition ${
+                        isActive ? 's-pill-accent' : 's-pill-formula hover:opacity-90'
+                      }`}
+                    >
+                      {f.term}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+
+            {/* Expanded Deep-Dive Browser */}
+            {deepDiveOpen && (
+              <div className="pt-3 border-t s-border space-y-3">
+                {/* Scope Switch + Prerequisite Breadcrumb */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex p-1 rounded-xl border s-inset gap-1">
+                    {pyqFoundations.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDeepDiveScope('foundations')
+                          setDeepDiveTrail([])
+                        }}
+                        className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
+                          deepDiveScope === 'foundations' ? 's-btn-primary' : 's-text-secondary'
+                        }`}
+                      >
+                        ★ Zero-Prereq Foundations ({pyqFoundations.length})
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDeepDiveScope('chapter')
+                        setDeepDiveTrail([])
+                      }}
+                      className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
+                        deepDiveScope === 'chapter' ? 's-btn-primary' : 's-text-secondary'
+                      }`}
+                    >
+                      This Topic&apos;s Terms ({chapterTerms.length})
+                    </button>
+                  </div>
+
+                  {deepDiveTrail.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const prev = deepDiveTrail[deepDiveTrail.length - 1]
+                        setDeepDiveTrail((t) => t.slice(0, -1))
+                        setDeepDiveScope(prev.source === 'foundation' ? 'foundations' : 'chapter')
+                        setActiveDeepTermUid(prev.uid)
+                      }}
+                      className="px-2.5 py-1 rounded-lg border s-pill-accent text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <Layers className="w-3 h-3" />
+                      <span>← Back to {deepDiveTrail[deepDiveTrail.length - 1].term}</span>
+                    </button>
+                  )}
+                </div>
+
+                {/* Term Cards */}
+                <div className="space-y-2.5">
+                  {(deepDiveScope === 'foundations' && pyqFoundations.length > 0
+                    ? pyqFoundations
+                    : chapterTerms
+                  ).map((term) => (
+                    <DeepDiveTermCard
+                      key={term.uid}
+                      term={term}
+                      isExpanded={activeDeepTermUid === term.uid}
+                      highlight={activeDeepTermUid === term.uid && deepDiveTrail.length > 0}
+                      onToggleExpand={() =>
+                        setActiveDeepTermUid((cur) => (cur === term.uid ? null : term.uid))
+                      }
+                      onSelectPrerequisite={(pName) => handlePrerequisiteClick(term, pName)}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+
           {/* 2B: Exact Primary Concept(s) Needed for THIS PYQ */}
           <section className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
@@ -895,18 +1092,6 @@ export const PyqWorkspace: React.FC<PyqWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={() =>
-                    setNeighborhoodTab((t) => (t === 'glossary' ? null : 'glossary'))
-                  }
-                  className={`px-2.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer inline-flex items-center gap-1 ${
-                    neighborhoodTab === 'glossary' ? 's-pill-accent' : 's-btn-ghost'
-                  }`}
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Key Words ({chapter.glossary.length})</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
                     setNeighborhoodTab((t) => (t === 'playbook' ? null : 'playbook'))
                   }
                   className={`px-2.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer inline-flex items-center gap-1 ${
@@ -944,39 +1129,6 @@ export const PyqWorkspace: React.FC<PyqWorkspaceProps> = ({
             </div>
 
             {/* Neighborhood Drawer Content */}
-            {neighborhoodTab === 'glossary' && (
-              <div className="rounded-2xl border s-surface p-4 sm:p-5 space-y-3">
-                <div className="text-xs font-bold uppercase tracking-wider s-text-muted">
-                  Key Words &amp; Symbols — Zero Assumed Knowledge
-                </div>
-                <div className="grid sm:grid-cols-2 gap-3">
-                  {chapter.glossary.map((g, idx) => (
-                    <div key={idx} className="rounded-xl border s-inset p-3.5 space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className="text-xs font-bold"
-                          style={{ color: 'var(--accent-text)' }}
-                        >
-                          <MathText text={g.term} />
-                        </span>
-                        {g.symbol && (
-                          <span className="px-2 py-0.5 rounded border s-pill-formula font-mono text-[11px]">
-                            <MathText text={g.symbol} />
-                          </span>
-                        )}
-                      </div>
-                      <div className="text-xs s-text-primary leading-relaxed">
-                        <MathText text={g.plainEnglish} />
-                      </div>
-                      <div className="text-[11px] s-text-muted">
-                        <strong>Ex:</strong> <MathText text={g.tinyExample} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
             {neighborhoodTab === 'playbook' && (
               <div className="rounded-2xl border s-surface p-4 sm:p-5 space-y-3">
                 <div className="text-xs font-bold uppercase tracking-wider s-text-muted">

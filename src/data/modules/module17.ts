@@ -34,72 +34,171 @@ export const MODULE_17_CHAPTERS: ChapterData[] = [
       {
         term: 'Positive-Definite Hessian & Strict Convexity',
         symbol: '$\\nabla^2 J(w) \\succ 0$',
+        category: 'General Aptitude',
         plainEnglish:
           'Think of a positive-definite Hessian as a smooth bowl curving strictly upward in every direction: the moment you find a flat spot where $\\nabla J(w^*) = 0$, you are guaranteed it is the one and only global minimum.',
+        whyItExists:
+          'Finding $\\nabla J(w^*) = 0$ alone could land you at a maximum, saddle point, or bad local dip; proving $\\nabla^2 J(w) \\succ 0$ locks in uniqueness and global optimality across Regression, Ridge, and Logistic models.',
+        howItWorks: [
+          '**Symbol Decoding:** $\\nabla^2 J(w)$ is the symmetric $d \\times d$ matrix of second partial derivatives; $H \\succ 0$ means $v^T H v > 0$ for all $v \\neq 0$ (equivalently, all eigenvalues $\\lambda_i > 0$).',
+          '**Uniqueness Guarantee:** Strict convexity ($\\nabla^2 J \\succ 0$) guarantees **at most one** stationary point—and if $\\nabla J(w^*) = 0$, $w^*$ is strictly the global minimum.',
+        ],
         tinyExample: 'In Ridge regression, $\\nabla^2 J(w) = 2(X^T X + \\lambda I) \\succeq 2\\lambda I \\succ 0$, ensuring a unique global minimum even when $X$ is rank-deficient.',
+        howItConnects:
+          'Unifies Calculus second-derivative tests (Module 1) with Linear Algebra PSD matrices and ML convexity (Module 14).',
+        prerequisiteTerms: ['Derivative, Gradient & Gradient Descent', 'Eigenvalue & Eigenvector'],
       },
       {
         term: 'Eigenvalue Shift in Regularization',
         symbol: '$\\mu_i \\mapsto 2(\\mu_i + \\lambda)$',
+        category: 'General Aptitude',
         plainEnglish:
           'Adding $+\\lambda \\|w\\|_2^2$ to a quadratic loss lifts every eigenvalue of $X^T X$ upward by $+\\lambda > 0$, turning zero eigenvalues (flat collinear directions) strictly positive so the matrix becomes cleanly invertible.',
+        whyItExists:
+          'Explains from first principles why a one-term $L_2$ penalty simultaneously fixes rank-deficient singular OLS matrices and shrinks variance along noisy directions.',
+        howItWorks: [
+          '**Eigenvector Invariance:** If $(X^T X)v = \\mu v$, then $(X^T X + \\lambda I)v = (\\mu + \\lambda)v$ — eigenvectors stay unchanged while every eigenvalue jumps up by $+\\lambda$.',
+          '**Determinant & Invertibility:** Since $\\mu_i \\ge 0$ and $\\lambda > 0$, every shifted eigenvalue satisfies $\\mu_i + \\lambda \\ge \\lambda > 0$, so $\\det(X^T X + \\lambda I) = \\prod_i (\\mu_i + \\lambda) > 0$.',
+        ],
         tinyExample: 'If $X^T X$ has eigenvalues $\\{10, 0\\}$, adding $\\lambda = 1$ shifts $X^T X + I$ to eigenvalues $\\{11, 1\\}$ with determinant $11 > 0$.',
+        howItConnects:
+          'Bridges Linear Algebra spectral shifts directly to Ridge Regression and strict convexity in GATE DA hybrid questions.',
+        prerequisiteTerms: ['Positive-Definite Hessian & Strict Convexity', 'Eigenvalue & Eigenvector'],
       },
       {
         term: 'Rayleigh Quotient & Spectral Optimization',
         symbol: '$\\max_{\\|x\\|_2 = 1} x^T A x = \\lambda_{\\max}(A)$',
+        category: 'General Aptitude',
         plainEnglish:
           'One master theorem powers three GATE sections: maximizing any real symmetric quadratic form $x^T A x$ over unit vectors NEVER needs Lagrange multipliers from scratch — the answer is always the largest eigenvalue $\\lambda_{\\max}(A)$.',
+        whyItExists:
+          'GATE DA repeatedly disguises the exact same spectral bound inside Linear Algebra, PCA variance maximization, and Fisher LDA—spotting it turns 5-minute derivations into 10-second lookups.',
+        howItWorks: [
+          '**Two-Sided Spectral Sandwich:** For any real symmetric $A$ and any unit vector $\\|x\\|_2 = 1$, $\\lambda_{\\min}(A) \\le x^T A x \\le \\lambda_{\\max}(A)$, with equality at the corresponding unit eigenvectors.',
+          '**Three GATE Disguises:** Linear Algebra centering matrix ($\\max x^T H x = 1$), PCA covariance ($\\max u^T S u = \\lambda_1$), and Fisher LDA generalized ratio ($\\max \\frac{u^T S_B u}{u^T S_W u}$).',
+        ],
         tinyExample: 'In PCA on centered data with covariance eigenvalues $\\lambda_i = 100^{2-i}$, the max projected variance is immediately $\\lambda_1 = 100$.',
+        howItConnects:
+          'Directly unifies **GATE DA 2024 Q.22 (LDA)**, **2025 Q.60 (PCA)**, and **2026 Q.65 (Centering Matrix Rayleigh max)**.',
+        prerequisiteTerms: ['Eigenvalue & Eigenvector', 'Vector, Norm & Dot Product'],
       },
       {
         term: 'Orthogonal Projection vs. Orthogonal Matrix',
         symbol: '$M^2 = M$ vs. $Q^T Q = I$',
+        category: 'General Aptitude',
         plainEnglish:
           'Do not mix up these two look-alike names! An orthogonal projection (like centering matrix $M = I_n - \\frac{1}{n}\\mathbf{1}\\mathbf{1}^T$) is symmetric, idempotent ($M^2 = M$), singular, and has eigenvalues in $\\{0, 1\\}$; an orthogonal matrix $Q$ preserves lengths ($Q^T Q = I$) and is always invertible.',
+        whyItExists:
+          'Because both names start with “orthogonal,” exam distractors love testing false equations like $M^2 = I$ or $\\det(M) = \\pm 1$ on projection matrices.',
+        howItWorks: [
+          '**Orthogonal Projection ($M$):** $M^T = M$, $M^2 = M$ (so $M^k = M$), eigenvalues strictly in $\\{0, 1\\}$, $\\text{rank}(M) = \\text{tr}(M)$, and $\\det(M) = 0$ unless $M = I$.',
+          '**Orthogonal Matrix ($Q$):** $Q^T Q = Q Q^T = I$ (so $Q^{-1} = Q^T$), preserves Euclidean norms ($\\|Qx\\|_2 = \\|x\\|_2$), $|\\det(Q)| = 1$, and all eigenvalues satisfy $|\\lambda_i| = 1$.',
+        ],
         tinyExample: 'For $n = 5$, centering matrix $M$ satisfies $M^3 = M$, $\\text{tr}(M) = 4$, and $M\\mathbf{1} = 0$.',
+        howItConnects:
+          'Directly protects against look-alike MSQ traps in **GATE DA 2026 Q.52** and **2026 Q.65**.',
+        prerequisiteTerms: ['Matrix as a Linear Transformation', 'Eigenvalue & Eigenvector'],
       },
       {
         term: 'Disguised CLT Limit',
         symbol: '$\\lim_{n\\to\\infty} P(S_n \\le n\\mu) = \\Phi(0) = 0.5$',
+        category: 'General Aptitude',
         plainEnglish:
           'When a Calculus limit sums a Poisson or Binomial PMF up to its own mean as $n \\to \\infty$, stop doing algebra and let the Central Limit Theorem finish it: the standardized sum approaches a symmetric bell curve centered at $0$, putting exactly $50\\%$ of the mass on each side.',
+        whyItExists:
+          'Sums like $e^{-n}\\sum_{k=0}^n \\frac{n^k}{k!}$ have no elementary closed form in pure Calculus; recognizing them as exact CDFs of i.i.d. sums solves them in 5 seconds via $\\Phi(0) = 0.5$.',
+        howItWorks: [
+          '**Spot the PMF Inside the Sum:** $\\frac{e^{-n} n^k}{k!}$ is $\\text{Poisson}(n) = \\sum_{i=1}^n X_i$ with $X_i \\stackrel{\\text{i.i.d.}}{\\sim} \\text{Poisson}(1)$ (mean $\\mu = 1$, sum mean $= n$).',
+          '**Apply CLT Standardization:** $\\lim_{n\\to\\infty} P\\!\\left(\\frac{S_n - n\\mu}{\\sigma\\sqrt{n}} \\le 0\\right) = \\Phi(0) = \\frac{1}{2} = 0.5$!',
+        ],
         tinyExample: '$\\lim_{n\\to\\infty} \\sum_{k=0}^n \\frac{e^{-n}n^k}{k!} = \\lim_{n\\to\\infty} P(\\text{Poisson}(n) \\le n) = \\Phi(0) = 0.5$.',
+        howItConnects:
+          'Directly solves **GATE DA 2026 Q.45** (one of the cleanest Calculus-meets-Probability rank-deciders in GATE DA history).',
+        prerequisiteTerms: ['Poisson Distribution', 'Central Limit Theorem (CLT)', 'Normal (Gaussian) Bell Curve & Standard Normal Φ(z)'],
       },
       {
         term: 'Law of Iterated Expectation (Tower Rule)',
         symbol: '$E[XY] = E\\big[X \\cdot E[Y \\mid X]\\big]$',
+        category: 'General Aptitude',
         plainEnglish:
           'To find an unconditional expectation involving two linked variables, first average out $Y$ while treating $X$ as fixed, then average the resulting expression over $X$.',
+        whyItExists:
+          'When a problem gives you $X$’s distribution and a conditional law for $Y \\mid X$ (rather than a tidy joint PDF), building the full 2D integral is slow—the Tower Rule collapses it into two simple 1D expectations.',
+        howItWorks: [
+          '**Two Standard Forms:** $E[Y] = E\\big[E[Y \\mid X]\\big]$, and for any function $g(X)$, “pull out what is known”: $E[g(X)Y \\mid X] = g(X)E[Y \\mid X]$, so $E[XY] = E\\big[X \\cdot E[Y \\mid X]\\big]$.',
+          '**Covariance Speedup:** Compute $E[XY]$ via Tower Rule, subtract $E[X]E[Y]$, and you get $\\text{Cov}(X, Y)$ in two lines!',
+        ],
         tinyExample: 'If $X \\sim U(-1,1)$ and $E[Y \\mid X=x] = x^2$, then $E[XY] = E[X \\cdot x^2] = E[X^3] = 0$.',
+        howItConnects:
+          'Pairs directly with odd-symmetry integration to crack **GATE DA 2026 Q.63** and multi-stage Probability NATs.',
+        prerequisiteTerms: ['Random Variable', 'Mean (Expected Value), Variance & Standard Deviation', 'Conditional Probability & Bayes’ Rule'],
       },
       {
         term: 'Odd-Symmetry Zero Covariance',
         symbol: '$\\rho(X, Y) = 0 \\not\\Rightarrow X \\perp Y$',
+        category: 'General Aptitude',
         plainEnglish:
           'Integrating an odd function over a symmetric interval $[-a, a]$ always cancels to $0$, killing linear correlation $\\rho(X, Y)$ — even when $Y$ depends nonlinearly on $X^2$! Zero correlation only means zero *linear* trend, never full independence.',
+        whyItExists:
+          'Tests two crucial exam instincts at once: using Calculus parity ($\\int_{-a}^a \\text{odd} = 0$) to evaluate moments instantly, and never confusing zero correlation with statistical independence.',
+        howItWorks: [
+          '**Calculus Odd-Integral Rule:** Whenever $f(-x) = -f(x)$ (such as $x, x^3, x\\cos x$) and $X$ has a symmetric PDF around $0$, $E[f(X)] = \\int_{-a}^a f(x)p(x)\\,dx = 0$.',
+          '**Independence Warning:** Independence always implies $\\text{Cov}(X, Y) = 0$, whereas $\\text{Cov}(X, Y) = 0$ does **NOT** imply independence (except for jointly Gaussian variables)!',
+        ],
         tinyExample: 'For $X \\sim U(-1,1)$ and $Y = X^2$, $\\text{Cov}(X, Y) = 0$ even though knowing $X = 0$ determines $Y = 0$ with $100\\%$ certainty.',
+        howItConnects:
+          'Directly tested in **GATE DA 2026 Q.63** (Calculus odd-function symmetry killing correlation despite deterministic nonlinear dependence).',
+        prerequisiteTerms: ['Law of Iterated Expectation (Tower Rule)', 'Mean (Expected Value), Variance & Standard Deviation'],
       },
       {
         term: 'Reverse-Topological DAG Dynamic Programming',
         symbol: '$V(u) = \\sum_{u \\to v} p(u,v)\\,[r(u,v) + V(v)]$',
+        category: 'General Aptitude',
         plainEnglish:
           'Because a DAG has no cycles, walking backward from terminal nodes in reverse topological order lets you compute shortest paths or expected future rewards in a single linear $O(V + E)$ sweep without ever revisiting a vertex.',
+        whyItExists:
+          'Enumerating every root-to-sink path separately can explode exponentially on diamond-shaped DAGs; computing each node’s value once from already-solved successors solves the whole graph cleanly in linear time.',
+        howItWorks: [
+          '**Base Case at Sinks:** Every terminal node $T$ with zero outgoing edges starts with $V(T) = 0$.',
+          '**Backward Bellman Sweep:** Process vertices in reverse topological order so every successor $v$ is finalized before computing $V(u) = \\sum_{u \\to v} p(u,v)[r(u,v) + V(v)]$ (or $\\min / \\max$ for deterministic paths).',
+        ],
         tinyExample: 'In a $4$-node DAG $S \\to A \\to B \\to T$, computing $V(T)=0$, then $V(B)$, $V(A)$, and $V(S)$ solves expected reward in 3 lines.',
+        howItConnects:
+          'Unites Module 10 DAG Topological Sort, Module 9 Dynamic Programming, and Module 2 Expected Value in GATE hybrid NATs.',
+        prerequisiteTerms: ['Asymptotic Complexity (Big-O, Ω, Θ)', 'Summation Notation (Sigma)', 'Mean (Expected Value), Variance & Standard Deviation'],
       },
       {
         term: 'Admissible Heuristic Closure in $A^*$',
         symbol: '$0 \\le h(n) \\le h^*(n)$',
+        category: 'General Aptitude',
         plainEnglish:
           'An admissible heuristic never overestimates the true remaining cost $h^*(n)$ to the goal. If both $h_1$ and $h_2$ are admissible, then $\\max(h_1, h_2)$, $\\min(h_1, h_2)$, and $|h_1 - h_2|$ stay safely admissible — whereas $h_1 + h_2$ can overshoot $h^*$!',
+        whyItExists:
+          'Designing stronger heuristics for $A^*$ means combining multiple lower bounds without accidentally breaking $A^*$’s guarantee of finding the globally optimal path.',
+        howItWorks: [
+          '**Safe Combinations:** Since $0 \\le h_1, h_2 \\le h^*$, we ALWAYS have $\\max(h_1, h_2) \\le h^*$ (best tighter bound!), $\\min(h_1, h_2) \\le h^*$, $\\alpha h_1 + (1-\\alpha)h_2 \\le h^*$ ($\\alpha \\in [0,1]$), and $|h_1 - h_2| \\le h^*$.',
+          '**Unsafe Combinations:** $h_1 + h_2$ can reach $2h^* > h^*$, and $h_1 \\cdot h_2$ can overshoot whenever $h_i > 1$ — breaking admissibility!',
+        ],
         tinyExample: 'If $h^*(n) = 5$ and $h_1 = h_2 = 4$, then $\\max(4,4)=4 \\le 5$ and $|4-4|=0 \\le 5$, while $h_1 + h_2 = 8 > 5$ breaks admissibility.',
+        howItConnects:
+          'Classic AI Search MSQ archetype (Module 10–11) testing algebraic closure properties of admissible heuristics.',
       },
       {
         term: 'Collider Descendant Unblocking',
         symbol: '$U \\to W \\leftarrow V,\\; W \\to Z \\implies U \\not\\perp V \\mid Z$',
+        category: 'General Aptitude',
         plainEnglish:
           'Remember this cross-topic favorite uniting Graphs, Probability, and AI: observing either a collider $W$ OR any downstream descendant $Z$ of $W$ opens the trail between $W$’s parents $U$ and $V$ via "explaining away."',
+        whyItExists:
+          'Even after memorizing basic chain/fork/collider blocking, students frequently overlook a descendant node $Z$ hanging below collider $W$—spotting that indirect activation unlocks the hardest d-separation MSQs.',
+        howItWorks: [
+          '**Why a Descendant Opens the Collider:** Observing downstream symptom $Z$ updates the probability of $W$, which indirectly couples $W$’s two competing causes $U$ and $V$.',
+          '**Quick Exam Checklist:** Whenever you hit a collider $U \\to W \\leftarrow V$ along a trail, ask: “Is $W$ OR **any descendant of $W$** in the evidence set?” If YES, that collider is **OPEN**!',
+        ],
         tinyExample: 'If Burglary ($U$) and Earthquake ($V$) both trigger Alarm ($W$), which makes Neighbor call ($Z$), hearing the call ($Z$) makes $U$ and $V$ dependent.',
+        howItConnects:
+          'Directly reinforces **GATE DA 2024 Q.24** (Bayes Net d-separation across DAG paths and descendants).',
+        prerequisiteTerms: ['Conditional Probability & Bayes’ Rule'],
       },
     ],
     generatorId: 'cross-topic-hybrid-gen',
@@ -645,70 +744,169 @@ export const MODULE_17_CHAPTERS: ChapterData[] = [
       {
         term: 'Negative Marking Expected Value (MCQ EV)',
         symbol: '$EV_{\\text{MCQ}}(m, k) = \\frac{k \\cdot m}{3(4 - k)}$',
+        category: 'General Aptitude',
         plainEnglish:
           'On an $m$-mark MCQ ($+m$ right, $-m/3$ wrong), a pure 1-in-4 blind guess ($k = 0$) has zero expected value. The moment you genuinely rule out $k \\ge 1$ impossible options, guessing among the survivors carries a strictly positive mathematical expectation!',
+        whyItExists:
+          'Emotional fear of negative marking makes candidates skip smart 50–50 educated guesses while impulsive blind guessing adds pure noise; computing exact EV turns guessing into a calm, mathematically profitable decision.',
+        howItWorks: [
+          '**Symbol Decoding:** $m \\in \\{1, 2\\}$ = question marks, $k \\in \\{0, 1, 2, 3\\}$ = number of truly eliminated wrong options, leaving $(4 - k)$ equally plausible survivors.',
+          '**Key EV Values:** $k = 0 \\implies EV = 0$ (skip!); $k = 1 \\implies EV = +\\frac{m}{9}$; $k = 2$ (true 50–50) $\\implies EV = +\\frac{m}{3}$ ($+0.67$ marks on a 2M MCQ!).',
+        ],
         tinyExample: 'Narrowing a 2-mark MCQ to a true 50–50 ($k = 2$) yields $EV = \\frac{1}{2}(2) - \\frac{1}{2}(\\frac{2}{3}) = +\\frac{2}{3} \\approx +0.67$ marks.',
+        howItConnects:
+          'Applies Probability Expected Value directly to maximize your 180-minute GATE DA CBT score.',
+        prerequisiteTerms: ['Mean (Expected Value), Variance & Standard Deviation'],
       },
       {
         term: 'MSQ All-or-Nothing Rule (Zero Negative Marking)',
         symbol: '$\\text{Penalty}_{\\text{MSQ}} = 0$',
+        category: 'General Aptitude',
         plainEnglish:
           'Multiple Select Questions award full marks only if your selected subset matches the exact answer key (no partial credit), yet they carry **zero negative marking**! Never leave an MSQ blank — your best reasoned subset always has $EV \\ge 0$ with zero downside.',
+        whyItExists:
+          'Because MSQs and NATs combined represented $48$–$51$ marks out of $100$ in GATE DA 2024–2026, skipping uncertain zero-penalty questions throws away free expected marks.',
+        howItWorks: [
+          '**All-or-Nothing Scoring:** Exact match to `correctOptions` earns $+m$; any missing or extra checkbox earns $0$ (never negative!).',
+          '**Independent Option Audit:** Evaluate each statement A, B, C, D strictly as its own True/False proof—never skip submitting your best subset before the clock ends.',
+        ],
         tinyExample: 'Even if you are only 50% sure about option B on a 2-mark MSQ, submitting your best subset beats leaving it blank ($0$ guaranteed).',
+        howItConnects:
+          'Directly governs how you handle the 15–20 zero-penalty MSQs across every GATE DA paper.',
+        prerequisiteTerms: ['Negative Marking Expected Value (MCQ EV)'],
       },
       {
         term: 'NAT Zero-Penalty & Rounding Tolerance',
         symbol: '$\\text{Penalty}_{\\text{NAT}} = 0$',
+        category: 'General Aptitude',
         plainEnglish:
           'Numerical Answer Type questions also have zero negative marking and accept answers within an official tolerance band. Keep 5+ decimal digits during intermediate steps on the Virtual Calculator, and round only at the very final entry.',
+        whyItExists:
+          'Premature intermediate rounding (rounding $1/3$ to $0.33$ mid-calculation) pushes otherwise perfect derivations right outside the official grading range $[\\min, \\max]$.',
+        howItWorks: [
+          '**Zero Downside Rule:** Just like MSQs, NEVER leave a NAT blank—even an order-of-magnitude bound or partial formula entry has $0$ penalty.',
+          '**Precision Discipline:** Read the prompt’s rounding instruction (“up to 2 decimal places” vs. “nearest integer”), carry $\\ge 5$ significant digits throughout, and round strictly once at the end.',
+        ],
         tinyExample: 'For $24 / 31 = 0.77419\\dots$, keep full precision until the final step so you safely enter `0.77` inside `[0.76, 0.78]`.',
+        howItConnects:
+          'Protects every Probability, Calculus, Linear Algebra, B+ Tree, and ML numerical calculation across the 20+ NATs on exam day.',
+        prerequisiteTerms: ['MSQ All-or-Nothing Rule (Zero Negative Marking)'],
       },
       {
         term: '3-Pass 180-Minute CBT Architecture',
         symbol: '$45\\text{m} + 85\\text{m} + 50\\text{m} = 180\\text{m}$',
+        category: 'General Aptitude',
         plainEnglish:
           'Instead of trudging linearly from Q.1 to Q.65 and running out of time, sweep the exam in three calm waves: Pass 1 banks GA and instant 1-mark wins (~45 min), Pass 2 harvests high-yield 2-mark core and NATs (~85 min), and Pass 3 resolves tricky MSQs, checks decimals, and fills every zero-penalty box (~50 min).',
+        whyItExists:
+          'GATE papers routinely hide 20-second 2-mark gifts at Q.55–Q.65 while placing 7-minute time sinks in the middle; a structured 3-pass loop guarantees you see every easy question before time runs out.',
+        howItWorks: [
+          '**Pass 1 (~45 min):** Finish GA (Q.1–Q.10) + fast 1-mark core wins; skip anything taking $> 2$ minutes immediately.',
+          '**Pass 2 (~85 min):** Harvest clean 2-mark Core DA MCQs and NATs across Q.36–Q.65; cap stubborn traces at $3.5$ minutes.',
+          '**Pass 3 (~50 min):** Crack flagged MSQs, double-check rounding/signs on NATs, and confirm zero blank MSQs/NATs.',
+        ],
         tinyExample: 'Reaching Q.55–Q.65 before minute 120 ensures you bank 20-second 2-mark identity NATs like PCA $\\lambda_1 = 100$ or Rayleigh $\\max = 1$.',
+        howItConnects:
+          'The operational blueprint for full-length Jan–Feb 2027 CBT mocks and GATE DA exam day.',
+        prerequisiteTerms: ['Expected Marks per Minute (Knapsack Triage)'],
       },
       {
         term: 'Expected Marks per Minute (Knapsack Triage)',
         symbol: '$\\text{Priority} = \\frac{E[\\text{Marks}_i]}{t_i}$',
+        category: 'General Aptitude',
         plainEnglish:
           'Think of the 180-minute timer as a Fractional Knapsack problem: a 2-mark question solved in 1 minute earns $2.0$ marks/min, while fighting a stubborn 8-minute trace earns $0.25$ marks/min. Flagging a tough item after 3.5 minutes is smart banking, not quitting!',
+        whyItExists:
+          'Sunk-cost ego (“I already spent 4 minutes on this Python trace, I MUST finish it!”) destroys exam scores by starving four quick 2-mark questions waiting later in the paper.',
+        howItWorks: [
+          '**Greedy Ratio Rule:** Always invest your next minute into the untouched question with the highest $\\frac{E[\\text{Marks}_i]}{t_i}$ density.',
+          '**Hard 3.5-Minute Circuit Breaker:** If a 2-mark question still lacks a clear path after $3.5$ minutes, mark it for review, move on, and revisit it in Pass 3 with fresh eyes.',
+        ],
         tinyExample: 'With 12 minutes left, bank a 10-second 50–50 MCQ ($+0.67$ EV) and a 15-second MSQ before starting a 7-minute SQL trace.',
+        howItConnects:
+          'Directly connects Module 9 Greedy Knapsack optimization to real-time 180-minute exam decision-making.',
+        prerequisiteTerms: ['Negative Marking Expected Value (MCQ EV)'],
       },
       {
         term: 'CBT Palette Status ("Answered & Marked for Review")',
+        category: 'General Aptitude',
         plainEnglish:
           'In the GATE computer-based interface, purple with a green dot ("Answered & Marked for Review") IS graded automatically when time expires, whereas plain purple ("Marked for Review" without an answer) is NOT graded.',
+        whyItExists:
+          'Every year candidates lose marks either by panicking to “un-mark” green-dot answers at minute 179 or by leaving plain-purple MSQs un-saved when the timer hits zero.',
+        howItWorks: [
+          '**Graded States:** **Green** (“Answered”) and **Purple + Green Dot** (“Answered & Marked for Review”) BOTH count toward your final score.',
+          '**Ungraded States:** **Red** (“Not Answered”), **Grey** (“Not Visited”), and **Plain Purple** (“Marked for Review” with no saved answer) score $0$.',
+        ],
         tinyExample: 'At minute 178, glance at the palette summary and make sure zero MSQs or NATs sit in un-answered red or plain purple.',
+        howItConnects:
+          'Essential CBT execution check at the end of Pass 3 during mocks and the official IIT Madras GATE DA exam.',
+        prerequisiteTerms: ['3-Pass 180-Minute CBT Architecture'],
       },
       {
         term: 'Single-Option MSQ Trap',
         symbol: '$|\\text{correctOptions}| \\in \\{1, 2, 3, 4\\}$',
+        category: 'General Aptitude',
         plainEnglish:
           'Never assume an MSQ MUST have two or more true boxes! GATE DA repeatedly places 1-correct-option questions inside the MSQ block to test whether you check each statement independently on its own merits.',
+        whyItExists:
+          'Because MSQs are all-or-nothing, forcing yourself to tick a doubtful second option when only one statement is mathematically true instantly drops a 2-mark question to $0$.',
+        howItWorks: [
+          '**Official GATE Rule:** Any non-empty subset of `{A, B, C, D}`—size $1, 2, 3$, or $4$—is a completely valid MSQ answer key.',
+          '**Anti-Trap Habit:** Prove or find a counterexample for each option independently; if $3$ options have solid counterexamples, confidently submit that $1$ lone true box!',
+        ],
         tinyExample: 'GATE DA 2025 Q.27 (sorted array for $O(\\log n)$ binary search) sat inside the MSQ section with ONLY option `C` true.',
+        howItConnects:
+          'Directly prevented errors on **GATE DA 2025 Q.27**, **2026 Q.23**, and **2026 Q.51** (all 1-option official MSQs).',
+        prerequisiteTerms: ['MSQ All-or-Nothing Rule (Zero Negative Marking)'],
       },
       {
         term: 'Literalism Diff Audit',
+        category: 'General Aptitude',
         plainEnglish:
           'Before touching the calculator on a "familiar-looking" question, take 3 seconds to compare the exact prompt text against your textbook template for four classic twists: $|\\cdot|$ vs $(\\cdot)^2$, non-leaf vs leaf node, closed `[a, b]` endpoints, and "without biases."',
+        whyItExists:
+          'Well-prepared students rarely miss concepts—they lose 6–10 marks to pattern-matching autopilot when IIT professors swap one word (like MAE for MSE or “without bias” for “with bias”).',
+        howItWorks: [
+          '**4 High-Frequency Diff Checks:** (1) Loss norm (`|·|` vs `(·)^2`, `1/n` vs sum), (2) Boundary type (closed `[a, b]` vs open `(a, b)`), (3) Parameter exclusions (“without biases”, “non-leaf node”), (4) Units/metric (`L1` Manhattan vs `L2` Euclidean).',
+          '**3-Second Pause Rule:** Re-read the final sentence (“Find the ___”) right BEFORE typing your final NAT answer to verify you aren’t entering $r$ when it asked for $2r$ or variance when it asked for standard deviation!',
+        ],
         tinyExample: 'GATE DA 2026 Q.55 wrote MAE $|y - w^T x| + 0.20\\|w\\|_2^2 = 7$, catching anyone who auto-piloted squared error ($= 9$).',
+        howItConnects:
+          'Protects marks across **GATE DA 2025 Q.49 (closed endpoints)**, **2026 Q.32 (non-leaf B+ tree)**, **2026 Q.55 (MAE)**, and **2026 Q.56 (no biases)**.',
       },
       {
         term: 'Sleeping Giants (0-Mark Rotation Radar)',
         symbol: '$z,\\; t,\\; \\chi^2,\\; A = LU$',
+        category: 'General Aptitude',
         plainEnglish:
           'Sleeping Giants are official syllabus subtopics that scored zero marks in recent papers and are prime candidates to rotate back in under IIT Madras 2027 — especially Hypothesis Testing & CIs ($z, t, \\chi^2$), LU Decomposition, and Star/Snowflake Warehouse schemas.',
+        whyItExists:
+          'Studying ONLY topics that appeared in 2024–2026 leaves blind spots whenever a new organizing institute rotates untouched official syllabus topics into 2027.',
+        howItWorks: [
+          '**Top 2027 Rotation Watchlist:** Hypothesis testing & confidence intervals ($z, t, \\chi^2$ statistics), $A = LU$ triangular factorization, and Data Warehouse Star/Snowflake & additivity schemas.',
+          '**20% Revision Allocation:** Keep 80% of practice on proven core pillars while dedicating a crisp 20% maintenance loop to Sleeping Giants so zero syllabus topics can ambush you.',
+        ],
         tinyExample: 'Dedicating 20% of final revision to crisp drills on $\\chi^2 = \\sum\\frac{(O_i-E_i)^2}{E_i}$ and $A = LU$ prevents any exam-day ambush.',
+        howItConnects:
+          'Guides your final 5-week revision balance across Modules 5, 7, and 13 heading into GATE DA 2027.',
       },
       {
         term: 'Cross-Topic Invariant Anchors',
         symbol: '$pP_n + (p-1)K \\le B,\\; \\prod(|D_i|+1)$',
+        category: 'General Aptitude',
         plainEnglish:
           'These are the high-yield 1-line boundary formulas you review every 3 days during mock season so exam adrenaline never blurs look-alikes (such as B+ Tree non-leaf vs leaf pointers, or `CUBE` tuples vs concept-hierarchy cuboids).',
+        whyItExists:
+          'Under exam stress, closely related formulas blur together (like forgetting $+1$ in $\\prod(L_i+1)$ or sneaking $P_r$ into a B+ Tree internal node); short spaced-repetition anchor checks keep every boundary razor-sharp.',
+        howItWorks: [
+          '**High-Leverage Anchor Set:** B+ Tree internal $pP_n + (p-1)K \\le B$, OLAP cuboids $\\prod(L_i+1)$, CUBE max tuples $\\prod(|D_i|+1)$, Naive Bayes binary params $2K+1$, Bayes Net binary CPTs $\\sum 2^{|\\text{Pa}(X_i)|}$, and SVM street width $2/\\|w\\|_2$.',
+          '**Spaced Error-Log Loop:** Every time a mock reveals a formula slip, promote that exact boundary check into your 3-day anchor sheet.',
+        ],
         tinyExample: 'Ignore record pointer $P_r$ inside a B+ Tree non-leaf node: $10p + 11(p-1) \\le 4096 \\implies p = 195$ (2026 Q.32).',
+        howItConnects:
+          'Consolidates all 17 modules into a 10-minute pre-mock recall ritual.',
+        prerequisiteTerms: ['Literalism Diff Audit', 'Sleeping Giants (0-Mark Rotation Radar)'],
       },
     ],
     generatorId: 'cross-topic-hybrid-gen',

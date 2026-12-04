@@ -4,8 +4,10 @@ import { loadAllModulesWithChapters } from './data/modulesRegistry'
 import type { SubjectTrackId } from './data/subjectTracks'
 import type { ChapterData, PilotFeedbackItem, UserProgressState } from './types/curriculum'
 import { buildPyqCatalog, getTodayDateKey } from './utils/pyqCatalog'
+import { buildGlossaryIndex } from './utils/glossaryIndex'
 import { PyqMasterSheet } from './components/PyqMasterSheet'
 import { PyqWorkspace } from './components/PyqWorkspace'
+import { DeepDiveGlossaryView } from './components/DeepDiveGlossaryView'
 import { ScoreboardPlanView } from './components/ScoreboardPlanView'
 import { VaultAndArsenalView } from './components/VaultAndArsenalView'
 import { GateCalculator } from './components/GateCalculator'
@@ -25,6 +27,7 @@ import {
 } from './utils/cloudSync'
 import {
   ListChecks,
+  BookOpen,
   Flame,
   Bookmark,
   Calculator,
@@ -52,7 +55,8 @@ const LOCAL_FEEDBACK_KEY = 'gate_da_2027_pyq_feedback'
 const THEME_STORAGE_KEY = 'gate_da_2027_study_theme'
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'sheet' | 'plan' | 'vault'>('sheet')
+  const [activeTab, setActiveTab] = useState<'sheet' | 'glossary' | 'plan' | 'vault'>('sheet')
+  const [glossaryInitialSearch, setGlossaryInitialSearch] = useState('')
   const [phase, setPhase] = useState<1 | 2>(1)
   const [selectedSubject, setSelectedSubject] = useState<SubjectTrackId | 'all'>('all')
   const [openPyq, setOpenPyq] = useState<{
@@ -176,6 +180,10 @@ export const App: React.FC = () => {
   }, [])
 
   const catalog = useMemo(() => buildPyqCatalog(chaptersById), [chaptersById])
+  const glossaryIndex = useMemo(
+    () => buildGlossaryIndex(catalog.allChaptersOrdered),
+    [catalog.allChaptersOrdered]
+  )
 
   // Persist locally & schedule debounced private GitHub Gist sync
   const persistProgress = useCallback((next: UserProgressState, immediate = false) => {
@@ -690,13 +698,14 @@ export const App: React.FC = () => {
             </div>
           </button>
 
-          {/* 3 Core Navigation Tabs */}
-          <nav className="flex items-center gap-1 p-1 rounded-xl border s-surface">
+          {/* 4 Core Navigation Tabs */}
+          <nav className="flex items-center gap-0.5 sm:gap-1 p-1 rounded-xl border s-surface">
             {(
               [
                 ['sheet', 'PYQ Sheet', ListChecks],
-                ['plan', 'Scoreboard & Plan', Flame],
-                ['vault', 'Vault & Arsenal', Bookmark],
+                ['glossary', 'Glossary', BookOpen],
+                ['plan', 'Plan', Flame],
+                ['vault', 'Vault', Bookmark],
               ] as const
             ).map(([id, label, Icon]) => {
               const active = activeTab === id
@@ -704,11 +713,13 @@ export const App: React.FC = () => {
                 <button
                   key={id}
                   type="button"
+                  title={label}
                   onClick={() => {
                     setActiveTab(id)
                     if (id !== 'sheet') setOpenPyq(null)
+                    if (id === 'glossary') setGlossaryInitialSearch('')
                   }}
-                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition ${
+                  className={`px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition ${
                     active ? 's-btn-primary' : 's-text-secondary hover:s-text-primary'
                   }`}
                 >
@@ -828,10 +839,17 @@ export const App: React.FC = () => {
               phase={openPyq?.phase || 1}
               question={activeWorkspace.question}
               topicQuestions={activeWorkspace.topicQuestions}
+              glossaryIndex={glossaryIndex}
               progress={progress}
               onBack={handleCloseWorkspace}
               onSelectQuestion={handleOpenPyq}
               onNextUnsolved={handleNextUnsolved}
+              onOpenFullGlossary={(searchTerm) => {
+                setGlossaryInitialSearch(searchTerm || '')
+                setOpenPyq(null)
+                setActiveTab('glossary')
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }}
               onRecordAttempt={handleRecordAttempt}
               onToggleBookmark={handleToggleBookmark}
               onSaveNote={handleSaveNote}
@@ -856,6 +874,13 @@ export const App: React.FC = () => {
               resumeTarget={resumeTarget}
             />
           ))}
+
+        {activeTab === 'glossary' && (
+          <DeepDiveGlossaryView
+            glossaryIndex={glossaryIndex}
+            initialSearch={glossaryInitialSearch}
+          />
+        )}
 
         {activeTab === 'plan' && (
           <ScoreboardPlanView

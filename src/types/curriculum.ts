@@ -185,10 +185,30 @@ export interface PracticeQuestion {
 }
 
 export interface GlossaryTerm {
+  id?: string
   term: string
   symbol?: string
+  category?:
+    | 'Foundations'
+    | 'Calculus'
+    | 'Probability & Stats'
+    | 'Linear Algebra'
+    | 'Python & DSA'
+    | 'AI & Logic'
+    | 'DBMS & DW'
+    | 'Machine Learning'
+    | 'General Aptitude'
   plainEnglish: string
+  /** Why does this concept exist / what real problem does it solve? */
+  whyItExists?: string
+  /** Step-by-step ground-truth rules & symbol decoding (assuming zero prior knowledge) */
+  howItWorks?: string[]
+  /** Concrete worked numerical or real-world example */
   tinyExample: string
+  /** How this term connects directly to GATE DA chapters & PYQs */
+  howItConnects?: string
+  /** Exact names of prerequisite terms the student can click to unpack from scratch */
+  prerequisiteTerms?: string[]
 }
 
 export interface ChapterData {
