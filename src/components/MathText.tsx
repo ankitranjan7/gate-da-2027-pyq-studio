@@ -151,7 +151,7 @@ export const MathText: React.FC<MathTextProps> = ({ text, className = '', block 
 
   const renderInlineSegment = (segment: string, keyPrefix: string): React.ReactNode[] => {
     const inlineParts: React.ReactNode[] = []
-    const inlineRegex = /\$([^\n$]+?)\$|\*\*([^*]+?)\*\*|\*([^*\n]+?)\*|`([^`]+?)`/g
+    const inlineRegex = /\$([^\n$]+?)\$|`([^`]+?)`|\*\*((?:`[^`]+`|\$[^\n$]+\$|(?!\*\*).)+?)\*\*|\*([^*\n]+?)\*/g
     let idx = 0
     let m: RegExpExecArray | null
     let count = 0
@@ -175,24 +175,24 @@ export const MathText: React.FC<MathTextProps> = ({ text, className = '', block 
         )
       } else if (m[2] !== undefined) {
         inlineParts.push(
-          <strong key={`${keyPrefix}-b-${count++}`} className="font-semibold s-text-primary">
-            {renderInlineSegment(m[2], `${keyPrefix}-bi-${count}`)}
-          </strong>
-        )
-      } else if (m[3] !== undefined) {
-        inlineParts.push(
-          <em key={`${keyPrefix}-i-${count++}`} className="italic">
-            {renderInlineSegment(m[3], `${keyPrefix}-ii-${count}`)}
-          </em>
-        )
-      } else if (m[4] !== undefined) {
-        inlineParts.push(
           <code
             key={`${keyPrefix}-c-${count++}`}
             className="px-1.5 py-0.5 rounded border s-pill-accent text-[0.85em] font-mono break-words"
           >
-            {m[4]}
+            {m[2]}
           </code>
+        )
+      } else if (m[3] !== undefined) {
+        inlineParts.push(
+          <strong key={`${keyPrefix}-b-${count++}`} className="font-semibold s-text-primary">
+            {renderInlineSegment(m[3], `${keyPrefix}-bi-${count}`)}
+          </strong>
+        )
+      } else if (m[4] !== undefined) {
+        inlineParts.push(
+          <em key={`${keyPrefix}-i-${count++}`} className="italic">
+            {renderInlineSegment(m[4], `${keyPrefix}-ii-${count}`)}
+          </em>
         )
       }
       idx = m.index + m[0].length

@@ -180,6 +180,8 @@ export interface PracticeQuestion {
   }
   triggerHint: string
   intuitiveSolution: string[]
+  /** Reusable 3–4 bullet mental checklist ("How to Think About These Questions") */
+  howToThink?: string[]
   directShortcutUsed: string
   primaryConceptIds?: string[]
 }

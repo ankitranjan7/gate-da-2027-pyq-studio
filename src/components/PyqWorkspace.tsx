@@ -846,8 +846,8 @@ export const PyqWorkspace: React.FC<PyqWorkspaceProps> = ({
         </div>
       ) : (
         <div className="space-y-6">
-          {/* 2A: Direct Solution & Shortcut */}
-          <section className="rounded-2xl border s-surface p-4 sm:p-6 space-y-4">
+          {/* 2A: Direct Solution, How-to-Think Checklist & Shortcut */}
+          <section className="rounded-2xl border s-surface p-4 sm:p-6 space-y-4 min-w-0 overflow-x-clip">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="px-2.5 py-0.5 rounded-full border s-pill-ok text-[11px] font-bold uppercase tracking-wider">
                 Stage 2A · Exact Solution for This PYQ
@@ -859,20 +859,53 @@ export const PyqWorkspace: React.FC<PyqWorkspaceProps> = ({
               </span>
             </div>
 
-            <ol className="space-y-2.5 text-sm s-text-primary leading-relaxed">
+            <ol className="space-y-3.5 text-sm s-text-primary leading-relaxed min-w-0">
               {question.intuitiveSolution.map((step, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
+                <li key={idx} className="flex items-start gap-2.5 sm:gap-3 min-w-0">
                   <span className="w-5 h-5 rounded-full border s-pill-ok font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                     {idx + 1}
                   </span>
-                  <div className="min-w-0 flex-1">
-                    <MathText text={step.replace(/^\s*(?:Step\s*)?\d+[.):]\s+/i, '')} />
+                  <div className="min-w-0 flex-1 whitespace-pre-line break-words">
+                    <MathText
+                      text={step
+                        .replace(/^\s*\*\*Step\s+\d+[.):—–·-]?\*\*\s*[—–·:-]?\s*/i, '')
+                        .replace(/^\s*Step\s+\d+\s*[.):—–·-]\s*/i, '')
+                        .replace(/^\s*\d+[.):]\s+/, '')
+                        .replace(/^\s*\*\*Step\s+\d+\s*[.):—–·-]\s*/i, '**')}
+                    />
                   </div>
                 </li>
               ))}
             </ol>
 
-            <div className="rounded-xl border s-rail-formula p-3.5 text-xs sm:text-sm s-text-primary leading-relaxed">
+            {question.howToThink && question.howToThink.length > 0 && (
+              <div className="rounded-xl border s-border s-rail-accent p-3.5 sm:p-4 space-y-2.5 min-w-0">
+                <div
+                  className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
+                  style={{ color: 'var(--accent-text)' }}
+                >
+                  <Compass className="w-3.5 h-3.5 shrink-0" />
+                  <span>How to Think About These Questions</span>
+                </div>
+                <ul className="space-y-2 text-xs sm:text-sm s-text-primary leading-relaxed min-w-0">
+                  {question.howToThink.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5 min-w-0">
+                      <span
+                        className="font-mono text-xs font-bold mt-0.5 shrink-0"
+                        style={{ color: 'var(--accent-text)' }}
+                      >
+                        {idx + 1}.
+                      </span>
+                      <div className="min-w-0 flex-1 whitespace-pre-line break-words">
+                        <MathText text={item} />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="rounded-xl border s-border s-rail-formula p-3.5 text-xs sm:text-sm s-text-primary leading-relaxed min-w-0 break-words">
               <strong style={{ color: 'var(--formula-text)' }}>⚡ Direct Exam Shortcut: </strong>
               <MathText text={question.directShortcutUsed} />
             </div>
