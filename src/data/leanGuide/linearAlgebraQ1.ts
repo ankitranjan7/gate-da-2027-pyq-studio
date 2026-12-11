@@ -15,6 +15,15 @@ export interface LeanPrereqNode {
   dependsOn: string[]
 }
 
+export interface QuestionPiece {
+  /** Exact symbol or phrase copied straight from the question stem (in left-to-right order) */
+  piece: string
+  /** Plain-English translation assuming zero prior knowledge */
+  meaning: string
+  /** Clickable prerequisite nodes if the reader wants to unpack this term deeper */
+  unpackNodeIds?: string[]
+}
+
 export interface LeanRequirement {
   id: string
   label: string
@@ -32,6 +41,10 @@ export interface LeanQuestionEntry {
   questionNumber: number
   subject: string
   question: PracticeQuestion
+  /** Step 0: Left-to-right breakdown of every symbol & term in the question itself */
+  questionBreakdown: QuestionPiece[]
+  /** One-sentence plain-English translation of what we are actually solving for */
+  whatWeAreSolvingFor: string
   /** Exact minimal list of things you must know to solve THIS question */
   requirements: LeanRequirement[]
   /** Reusable 3–4 line mental takeaway */
@@ -52,7 +65,7 @@ export const LA_Q1_PREREQ_NODES: Record<string, LeanPrereqNode> = {
     definition:
       'A **vector** in $\\mathbb{R}^n$ is simply an ordered list of $n$ real numbers — geometrically, a point (or arrow from the origin) in $n$-dimensional space. By convention in Linear Algebra, every vector $x$ is written as a **column** of numbers.',
     formulaOrRules: [
-      '$\\mathbb{R}^2$ = flat 2D plane (points $(x_1, x_2)$); $\\mathbb{R}^3$ = ordinary 3D space (points $(x_1, x_2, x_3)$).',
+      '$\\mathbb{R}$ = all real numbers on a line; $\\mathbb{R}^2$ = flat 2D plane $(x_1, x_2)$; $\\mathbb{R}^3$ = ordinary 3D space $(x_1, x_2, x_3)$.',
       'The **origin** (zero vector) is $\\mathbf{0} = [0, 0, 0]^T$.',
       'Writing $[x_1, x_2, x_3]^T$ saves vertical space — the superscript $^T$ means "flip this horizontal row into a vertical column."',
     ],
@@ -76,6 +89,23 @@ export const LA_Q1_PREREQ_NODES: Record<string, LeanPrereqNode> = {
     miniExample:
       'If $S_1$ is a solid orange (3D ball) and $S_2$ is a flat knife blade (2D plane), then $S_1 \\cap S_2$ is the flat circular slice of orange touching the blade.',
     dependsOn: [],
+  },
+
+  'vector-space': {
+    id: 'vector-space',
+    level: 0,
+    title: 'Vector Space (e.g., ℝ² and ℝ³)',
+    symbol: '$V$ (such as $\\mathbb{R}^3$)',
+    definition:
+      'A **vector space** $V$ is a complete "playground" of vectors where you can **add any two vectors** ($u + v$) and **stretch/shrink/flip any vector by any real number** ($c \\cdot v$), and you ALWAYS stay inside the playground — with a zero vector $\\mathbf{0}$ sitting at the center.',
+    formulaOrRules: [
+      'The most common vector spaces in GATE DA are $\\mathbb{R}^2$ (all 2D points) and $\\mathbb{R}^3$ (all 3D points).',
+      'Core closure rules: for any $u, v \\in V$ and any scalar $c \\in \\mathbb{R}$, both $u + v \\in V$ and $c v \\in V$.',
+      'Setting $c = 0$ forces $0 \\cdot v = \\mathbf{0} \\in V$ — every vector space MUST contain the origin $\\mathbf{0}$!',
+    ],
+    miniExample:
+      '$\\mathbb{R}^3$ is a vector space: take $[1, 2, 0]^T$ and $[3, -1, 4]^T$, add them → $[4, 1, 4]^T$ (still in $\\mathbb{R}^3$), multiply by $-2$ → $[-2, -4, 0]^T$ (still in $\\mathbb{R}^3$).',
+    dependsOn: ['vec-rn'],
   },
 
   'dot-product': {
@@ -115,10 +145,10 @@ export const LA_Q1_PREREQ_NODES: Record<string, LeanPrereqNode> = {
   subspace: {
     id: 'subspace',
     level: 1,
-    title: 'Subspace (The 3 Rules & Why 0 MUST Be Inside)',
+    title: 'Subspace (A Mini Vector Space Inside ℝ³)',
     symbol: '$\\mathbf{0} \\in S,\\; u+v \\in S,\\; c u \\in S$',
     definition:
-      'A **subspace** $S$ of $\\mathbb{R}^n$ is a flat slice of space that stays closed under vector addition and scalar multiplication. The #1 exam consequence: **every subspace MUST contain the origin $\\mathbf{0}$** (because multiplying any vector $v \\in S$ by the scalar $c = 0$ produces $0 \\cdot v = \\mathbf{0} \\in S$).',
+      'A **subspace** $S$ of a vector space (like $\\mathbb{R}^3$) is a smaller slice living inside $\\mathbb{R}^3$ that is **still a valid vector space on its own**. The #1 exam consequence: **every subspace MUST contain the origin $\\mathbf{0}$** (because multiplying any vector $v \\in S$ by $c = 0$ forces $0 \\cdot v = \\mathbf{0} \\in S$).',
     formulaOrRules: [
       '**Rule 1 (Origin lock):** $\\mathbf{0} \\in S$ ALWAYS. Any line or plane shifted away from $(0,0,0)$ is NOT a subspace!',
       '**Rule 2 (Closed under addition):** If $u, v \\in S$, then $u + v \\in S$.',
@@ -126,7 +156,7 @@ export const LA_Q1_PREREQ_NODES: Record<string, LeanPrereqNode> = {
     ],
     miniExample:
       'In $\\mathbb{R}^3$: the plane $z = 0$ passes through $(0,0,0)$ → **subspace**. The plane $z = 2$ misses $(0,0,0)$ → **NOT a subspace**!',
-    dependsOn: ['vec-rn'],
+    dependsOn: ['vector-space', 'vec-rn'],
   },
 
   'span-dim': {
@@ -135,7 +165,7 @@ export const LA_Q1_PREREQ_NODES: Record<string, LeanPrereqNode> = {
     title: 'Linear Combination, Basis & Dimension',
     symbol: '$x = c_1 v_1 + c_2 v_2,\\; \\dim(S) = 2$',
     definition:
-      'A **basis** of a subspace $S$ is a minimal set of non-redundant direction vectors that can reach every point in $S$ via **linear combinations** ($c_1 v_1 + c_2 v_2 + \\dots$). The **dimension** $\\dim(S)$ is simply **how many basis vectors you need**.',
+      'A **basis** of a subspace $S$ is a minimal set of non-redundant direction vectors that can reach every point in $S$ via **linear combinations** ($c_1 v_1 + c_2 v_2 + \\dots$). The **dimension** $\\dim(S)$ is simply **how many independent directions (basis vectors) you need**.',
     formulaOrRules: [
       'In $\\mathbb{R}^3$, all subspaces are completely classified by dimension:\n• $\\dim = 0$: just the origin $\\{\\mathbf{0}\\}$\n• $\\dim = 1$: a straight line through $\\mathbf{0}$\n• **$\\dim = 2$: a flat plane through $\\mathbf{0}$**\n• $\\dim = 3$: all of $\\mathbb{R}^3$.',
       'For any $2$-D subspace $S_2$, pick 2 independent basis vectors $\\{v_1, v_2\\}$: every point in $S_2$ is uniquely $x = c_1 v_1 + c_2 v_2$ with $(c_1, c_2) \\in \\mathbb{R}^2$.',
@@ -227,6 +257,34 @@ export const LINEAR_ALGEBRA_LEAN_QUESTIONS: LeanQuestionEntry[] = [
       directShortcutUsed:
         'Centered ball $\\{x : x^T x \\le R^2\\} \\cap$ any 2D subspace (always contains $\\mathbf{0}$) $=$ full disk of radius $R \\implies \\text{Area} = \\pi R^2 = 16\\pi$.',
     },
+    questionBreakdown: [
+      {
+        piece: '$x \\in \\mathbb{R}^3$',
+        meaning:
+          'Pick a 3D point (column vector) $x = [x_1, x_2, x_3]^T$ living in ordinary 3D space ($\\mathbb{R}^3$, which is a **vector space**).',
+        unpackNodeIds: ['vec-rn', 'vector-space'],
+      },
+      {
+        piece: '$S_1 = \\{ \\dots \\mid x^T x \\le 16 \\}$',
+        meaning:
+          '"$S_1$ is the set of all 3D points **such that** ($\\mid$) $x^T x \\le 16$." Here $x^T x = x_1^2 + x_2^2 + x_3^2$ is the **squared distance** from $(0,0,0)$ — so $S_1$ is a solid 3D ball of radius $\\sqrt{16} = 4$ centered at $(0,0,0)$.',
+        unpackNodeIds: ['set-notation', 'dot-product', 'l2-norm'],
+      },
+      {
+        piece: '$S_2$ is a $2$-dimensional subspace of $\\mathbb{R}^3$',
+        meaning:
+          '"$S_2$ is a flat 2D sheet inside 3D space that obeys the subspace rules" — which forces $S_2$ to pass straight through the origin $(0,0,0)$.',
+        unpackNodeIds: ['subspace', 'vector-space', 'span-dim'],
+      },
+      {
+        piece: 'area of $S_1 \\cap S_2$',
+        meaning:
+          '$\\cap$ means **overlap (intersection)**. We want the **2D area** (in square units) of the flat cross-section where the 3D ball $S_1$ and the flat plane $S_2$ intersect.',
+        unpackNodeIds: ['set-notation'],
+      },
+    ],
+    whatWeAreSolvingFor:
+      'Take a solid 3D ball of radius $4$ centered at $(0,0,0)$, slice it straight through its center $(0,0,0)$ with ANY flat 2D plane, and find the **area** of the circular flat slice you get.',
     requirements: [
       {
         id: 'req-1',
@@ -246,7 +304,7 @@ export const LINEAR_ALGEBRA_LEAN_QUESTIONS: LeanQuestionEntry[] = [
         formulaLatex: '0 \\cdot v = \\mathbf{0} \\in S_2 \\quad \\text{and} \\quad \\dim(S_2) = 2 \\implies \\text{plane through } (0,0,0)',
         tinyExample:
           '$x + y + z = 0$ is a 2D subspace (passes through $(0,0,0)$). $x + y + z = 3$ is NOT a subspace (misses $(0,0,0)$).',
-        prereqNodeIds: ['span-dim', 'subspace', 'vec-rn'],
+        prereqNodeIds: ['span-dim', 'subspace', 'vector-space'],
       },
       {
         id: 'req-3',
