@@ -7,6 +7,7 @@ import { buildPyqCatalog, getTodayDateKey } from './utils/pyqCatalog'
 import { buildGlossaryIndex } from './utils/glossaryIndex'
 import { PyqMasterSheet } from './components/PyqMasterSheet'
 import { PyqWorkspace } from './components/PyqWorkspace'
+import { LeanGuideView } from './components/LeanGuideView'
 import { DeepDiveGlossaryView } from './components/DeepDiveGlossaryView'
 import { ScoreboardPlanView } from './components/ScoreboardPlanView'
 import { VaultAndArsenalView } from './components/VaultAndArsenalView'
@@ -27,6 +28,7 @@ import {
 } from './utils/cloudSync'
 import {
   ListChecks,
+  Target,
   BookOpen,
   Flame,
   Bookmark,
@@ -55,7 +57,7 @@ const LOCAL_FEEDBACK_KEY = 'gate_da_2027_pyq_feedback'
 const THEME_STORAGE_KEY = 'gate_da_2027_study_theme'
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'sheet' | 'glossary' | 'plan' | 'vault'>('sheet')
+  const [activeTab, setActiveTab] = useState<'sheet' | 'lean' | 'glossary' | 'plan' | 'vault'>('sheet')
   const [glossaryInitialSearch, setGlossaryInitialSearch] = useState('')
   const [phase, setPhase] = useState<1 | 2>(1)
   const [selectedSubject, setSelectedSubject] = useState<SubjectTrackId | 'all'>('all')
@@ -698,11 +700,12 @@ export const App: React.FC = () => {
             </div>
           </button>
 
-          {/* 4 Core Navigation Tabs */}
+          {/* 5 Core Navigation Tabs */}
           <nav className="flex items-center gap-0.5 sm:gap-1 p-1 rounded-xl border s-surface">
             {(
               [
                 ['sheet', 'PYQ Sheet', ListChecks],
+                ['lean', 'Lean Guide', Target],
                 ['glossary', 'Glossary', BookOpen],
                 ['plan', 'Plan', Flame],
                 ['vault', 'Vault', Bookmark],
@@ -714,17 +717,18 @@ export const App: React.FC = () => {
                   key={id}
                   type="button"
                   title={label}
+                  aria-label={label}
                   onClick={() => {
                     setActiveTab(id)
                     if (id !== 'sheet') setOpenPyq(null)
                     if (id === 'glossary') setGlossaryInitialSearch('')
                   }}
-                  className={`px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition ${
+                  className={`px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition ${
                     active ? 's-btn-primary' : 's-text-secondary hover:s-text-primary'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 shrink-0" />
-                  <span className="hidden sm:inline">{label}</span>
+                  <span className="hidden md:inline">{label}</span>
                 </button>
               )
             })}
@@ -874,6 +878,8 @@ export const App: React.FC = () => {
               resumeTarget={resumeTarget}
             />
           ))}
+
+        {activeTab === 'lean' && <LeanGuideView />}
 
         {activeTab === 'glossary' && (
           <DeepDiveGlossaryView
