@@ -127,7 +127,7 @@ export const LEAN_PREREQ_NODES: Record<string, LeanPrereqNode> = {
       '**Why restricted weights break it:** If weights are forced to be non-negative (like $\\alpha^2, \\beta^2 \\ge 0$), you only get a one-sided wedge/cone — flipping a vector by $c = -1$ kicks you OUT of the set!',
     ],
     miniExample:
-      'For $u = [1, 0, 0]^T$ and $v = [0, 1, 0]^T$: $\\text{span}(u, v) = \\{[\alpha, \beta, 0]^T\\}$ is the entire $xy$-plane (subspace). With $\\alpha^2, \\beta^2$, you only get the top-right quadrant $x_1 \\ge 0, x_2 \\ge 0$ (NOT a subspace!).',
+      'For $u = [1, 0, 0]^T$ and $v = [0, 1, 0]^T$: $\\text{span}(u, v) = \\{[\\alpha, \\beta, 0]^T\\}$ is the entire $xy$-plane (subspace). With $\\alpha^2, \\beta^2$, you only get the top-right quadrant $x_1 \\ge 0, x_2 \\ge 0$ (NOT a subspace!).',
     dependsOn: ['subspace', 'scalar-mult', 'set-notation'],
   },
 
