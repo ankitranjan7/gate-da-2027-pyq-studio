@@ -7,6 +7,7 @@ import {
   stripPreviewText,
   type PyqHeadingEntry,
 } from '../utils/pyqCatalog'
+import { getLeanGuideForQuestion } from '../data/leanGuide'
 import { MathText } from './MathText'
 import {
   Play,
@@ -48,7 +49,6 @@ export interface PyqMasterSheetProps {
   }
   progress: UserProgressState
   onOpenPyq: (chapterId: string, questionId: string, phase: 1 | 2) => void
-  onToggleConcept: (conceptId: string) => void
   resumeTarget: {
     chapterId: string
     questionId: string
@@ -68,7 +68,6 @@ export const PyqMasterSheet: React.FC<PyqMasterSheetProps> = ({
   totals,
   progress,
   onOpenPyq,
-  onToggleConcept,
   resumeTarget,
 }) => {
   const [filterMode, setFilterMode] = useState<SheetFilterMode>('all')
@@ -159,7 +158,7 @@ export const PyqMasterSheet: React.FC<PyqMasterSheetProps> = ({
     <div className="max-w-5xl mx-auto space-y-5 min-w-0">
       {/* Live Scoreboard + Resume Strip */}
       <section className="rounded-2xl border s-surface s-rail-accent p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 flex-1 min-w-0">
+        <div className="grid grid-cols-3 gap-3 sm:gap-5 flex-1 min-w-0">
           <div className="min-w-0">
             <div className="text-[11px] font-semibold uppercase tracking-wider s-text-muted">
               PYQs Solved
@@ -167,16 +166,6 @@ export const PyqMasterSheet: React.FC<PyqMasterSheetProps> = ({
             <div className="text-lg sm:text-xl font-bold font-mono s-text-primary tabular-nums mt-0.5">
               {stats.p1Solved}
               <span className="text-xs font-normal s-text-muted"> / {stats.p1Total}</span>
-            </div>
-          </div>
-
-          <div className="min-w-0">
-            <div className="text-[11px] font-semibold uppercase tracking-wider s-text-muted">
-              Concepts Mastered
-            </div>
-            <div className="text-lg sm:text-xl font-bold font-mono s-text-primary tabular-nums mt-0.5">
-              {stats.conceptsMastered}
-              <span className="text-xs font-normal s-text-muted"> / {stats.totalConcepts}</span>
             </div>
           </div>
 
@@ -400,17 +389,7 @@ export const PyqMasterSheet: React.FC<PyqMasterSheetProps> = ({
             ).length
             const totalAnchorCount = entry.anchorQuestions.length
 
-            const relevantConcepts =
-              phase === 2 && entry.sleepingGiantConcepts.length > 0
-                ? entry.sleepingGiantConcepts
-                : chapter.concepts
-            const masteredConceptsCount = relevantConcepts.filter(
-              (c) => progress.completedConcepts[c.id]
-            ).length
-            const allMastered =
-              totalAnchorSolved === totalAnchorCount &&
-              masteredConceptsCount === relevantConcepts.length &&
-              totalAnchorCount > 0
+            const allMastered = totalAnchorSolved === totalAnchorCount && totalAnchorCount > 0
 
             return (
               <article
@@ -443,27 +422,18 @@ export const PyqMasterSheet: React.FC<PyqMasterSheetProps> = ({
                     )}
                   </div>
 
-                  {/* Dual Mastery Badges */}
+                  {/* PYQ Progress Badge */}
                   <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                     <span
                       className={`px-2.5 py-1 rounded-lg border text-[11px] font-mono font-semibold ${
-                        totalAnchorSolved === totalAnchorCount ? 's-pill-ok' : 's-pill-neutral'
+                        allMastered ? 's-pill-ok' : 's-pill-neutral'
                       }`}
                     >
                       {phase === 1 ? 'PYQs' : 'Anchors'} {totalAnchorSolved}/{totalAnchorCount}
                     </span>
-                    <span
-                      className={`px-2.5 py-1 rounded-lg border text-[11px] font-mono font-semibold ${
-                        masteredConceptsCount === relevantConcepts.length
-                          ? 's-pill-ok'
-                          : 's-pill-neutral'
-                      }`}
-                    >
-                      Concepts {masteredConceptsCount}/{relevantConcepts.length}
-                    </span>
                     {allMastered && (
                       <span className="px-2.5 py-1 rounded-lg border s-pill-ok text-[11px] font-semibold inline-flex items-center gap-1">
-                        <Award className="w-3 h-3" /> Mastered
+                        <Award className="w-3 h-3" /> Done
                       </span>
                     )}
                   </div>
@@ -480,6 +450,7 @@ export const PyqMasterSheet: React.FC<PyqMasterSheetProps> = ({
                       : 'unseen'
                     const isBookmarked = Boolean(progress.bookmarkedQuestions[q.id])
                     const isLastVisited = progress.lastVisitedPyqId === q.id
+                    const hasLean = Boolean(getLeanGuideForQuestion(q.id))
                     const preview = stripPreviewText(q.stem)
 
                     return (
@@ -516,6 +487,11 @@ export const PyqMasterSheet: React.FC<PyqMasterSheetProps> = ({
                               <span className="px-1.5 py-0.5 rounded border s-pill-neutral text-[10px] font-mono">
                                 {q.marks}M · {q.type}
                               </span>
+                              {hasLean && (
+                                <span className="px-1.5 py-0.5 rounded border s-pill-ok text-[10px] font-semibold">
+                                  Lean Guide
+                                </span>
+                              )}
                               {isBookmarked && (
                                 <span className="px-1.5 py-0.5 rounded border s-pill-formula text-[10px] font-semibold inline-flex items-center gap-0.5">
                                   <Bookmark className="w-2.5 h-2.5" /> Vault
@@ -542,37 +518,6 @@ export const PyqMasterSheet: React.FC<PyqMasterSheetProps> = ({
                             {status === 'unseen' ? 'Solve First' : 'Open'}
                           </span>
                           <ChevronRight className="w-4 h-4" />
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-
-                {/* Surrounding Concept Neighborhood Strip */}
-                <div className="px-4 sm:px-5 py-2.5 s-inset border-t s-border flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-semibold s-text-muted mr-1">
-                    {phase === 2 ? 'Sleeping Giant Concepts:' : 'Surrounding Concepts:'}
-                  </span>
-                  {chapter.concepts.map((concept) => {
-                    const done = Boolean(progress.completedConcepts[concept.id])
-                    const isSg = concept.priority === 'sleeping-giant'
-                    return (
-                      <button
-                        key={concept.id}
-                        type="button"
-                        onClick={() => onToggleConcept(concept.id)}
-                        title="Click to check/uncheck concept mastery"
-                        className={`px-2.5 py-1 rounded-full border text-[11px] font-medium cursor-pointer transition inline-flex items-center gap-1 max-w-full ${
-                          done
-                            ? 's-pill-ok'
-                            : isSg && phase === 2
-                              ? 's-pill-formula'
-                              : 's-pill-neutral'
-                        }`}
-                      >
-                        <span>{done ? '✓' : '○'}</span>
-                        <span className="truncate max-w-[230px] sm:max-w-[280px]">
-                          <MathText text={concept.title} />
                         </span>
                       </button>
                     )

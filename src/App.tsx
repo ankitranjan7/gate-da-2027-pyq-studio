@@ -7,7 +7,6 @@ import { buildPyqCatalog, getTodayDateKey } from './utils/pyqCatalog'
 import { buildGlossaryIndex } from './utils/glossaryIndex'
 import { PyqMasterSheet } from './components/PyqMasterSheet'
 import { PyqWorkspace } from './components/PyqWorkspace'
-import { LeanGuideView } from './components/LeanGuideView'
 import { DeepDiveGlossaryView } from './components/DeepDiveGlossaryView'
 import { ScoreboardPlanView } from './components/ScoreboardPlanView'
 import { VaultAndArsenalView } from './components/VaultAndArsenalView'
@@ -28,7 +27,6 @@ import {
 } from './utils/cloudSync'
 import {
   ListChecks,
-  Target,
   BookOpen,
   Flame,
   Bookmark,
@@ -57,7 +55,7 @@ const LOCAL_FEEDBACK_KEY = 'gate_da_2027_pyq_feedback'
 const THEME_STORAGE_KEY = 'gate_da_2027_study_theme'
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'sheet' | 'lean' | 'glossary' | 'plan' | 'vault'>('sheet')
+  const [activeTab, setActiveTab] = useState<'sheet' | 'glossary' | 'plan' | 'vault'>('sheet')
   const [glossaryInitialSearch, setGlossaryInitialSearch] = useState('')
   const [phase, setPhase] = useState<1 | 2>(1)
   const [selectedSubject, setSelectedSubject] = useState<SubjectTrackId | 'all'>('all')
@@ -700,12 +698,11 @@ export const App: React.FC = () => {
             </div>
           </button>
 
-          {/* 5 Core Navigation Tabs */}
+          {/* 4 Clean Navigation Tabs */}
           <nav className="flex items-center gap-0.5 sm:gap-1 p-1 rounded-xl border s-surface">
             {(
               [
                 ['sheet', 'PYQ Sheet', ListChecks],
-                ['lean', 'Lean Guide', Target],
                 ['glossary', 'Glossary', BookOpen],
                 ['plan', 'Plan', Flame],
                 ['vault', 'Vault', Bookmark],
@@ -723,12 +720,12 @@ export const App: React.FC = () => {
                     if (id !== 'sheet') setOpenPyq(null)
                     if (id === 'glossary') setGlossaryInitialSearch('')
                   }}
-                  className={`px-1.5 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition ${
+                  className={`px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition ${
                     active ? 's-btn-primary' : 's-text-secondary hover:s-text-primary'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 shrink-0" />
-                  <span className="hidden md:inline">{label}</span>
+                  <span className="hidden sm:inline">{label}</span>
                 </button>
               )
             })}
@@ -843,25 +840,13 @@ export const App: React.FC = () => {
               phase={openPyq?.phase || 1}
               question={activeWorkspace.question}
               topicQuestions={activeWorkspace.topicQuestions}
-              glossaryIndex={glossaryIndex}
               progress={progress}
               onBack={handleCloseWorkspace}
               onSelectQuestion={handleOpenPyq}
               onNextUnsolved={handleNextUnsolved}
-              onOpenFullGlossary={(searchTerm) => {
-                setGlossaryInitialSearch(searchTerm || '')
-                setOpenPyq(null)
-                setActiveTab('glossary')
-                window.scrollTo({ top: 0, behavior: 'smooth' })
-              }}
               onRecordAttempt={handleRecordAttempt}
               onToggleBookmark={handleToggleBookmark}
               onSaveNote={handleSaveNote}
-              onToggleConcept={handleToggleConcept}
-              onOpenFeedback={(ctx) => {
-                setFeedbackCtx(ctx)
-                setFeedbackOpen(true)
-              }}
             />
           ) : (
             <PyqMasterSheet
@@ -874,12 +859,9 @@ export const App: React.FC = () => {
               totals={catalog.totals}
               progress={progress}
               onOpenPyq={handleOpenPyq}
-              onToggleConcept={handleToggleConcept}
               resumeTarget={resumeTarget}
             />
           ))}
-
-        {activeTab === 'lean' && <LeanGuideView />}
 
         {activeTab === 'glossary' && (
           <DeepDiveGlossaryView
